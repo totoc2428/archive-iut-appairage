@@ -1,3 +1,5 @@
+package devOO;
+
 public enum CriterionName {
     GUEST_ANIMAL_ALLERGY ('B'), HOST_HAS_ANIMAL ('B'),
     GUEST_FOOD ('T'), HOST_FOOD ('T'),

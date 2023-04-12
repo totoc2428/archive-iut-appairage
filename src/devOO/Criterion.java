@@ -1,3 +1,5 @@
+package devOO;
+
 public class Criterion {
     private String value;
     private CriterionName label;
