@@ -1,3 +1,4 @@
+package POO;
 import java.util.Objects;
 
 public class Criterion {
