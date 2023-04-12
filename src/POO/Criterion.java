@@ -1,4 +1,4 @@
-package devOO;
+package POO;
 
 public class Criterion {
     private String value;

@@ -1,4 +1,4 @@
-package devOO;
+package POO;
 
 import java.util.ArrayList;
 import java.util.HashMap;
