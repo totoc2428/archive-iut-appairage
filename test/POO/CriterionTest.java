@@ -1,15 +1,10 @@
 package POO;
 
-import POO.*;
-
-/*Import en salle TP */
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-/*Import pc perso */
 
 
 
