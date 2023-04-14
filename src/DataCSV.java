@@ -4,6 +4,8 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
+//class de trie
+
 public class DataCSV {
     private final String SEPARATEUR = ";";
     private ArrayList<ArrayList<String>> tab;
