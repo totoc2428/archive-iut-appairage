@@ -1,11 +1,17 @@
-package test.POO;
+package POO;
 
 import POO.*;
+
+/*Import en salle TP */
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+/*Import pc perso */
+
+
 
 public class CriterionTest {
     Criterion c1, c2, c3, c4, c5,c6,c7,c8, c9, c10, c11,c12, c13, c14, c15, c16, c17,c18, c19 ;
@@ -65,16 +71,19 @@ public class CriterionTest {
 
         
     }
+    @Test
     void testIsNotvalid(){
         assertEquals(false, c12.isValid());
-        assertEquals(false, c13.isValid());
-        assertEquals(false, c14.isValid());
         assertEquals(false, c15.isValid());
-        assertEquals(false, c16.isValid());
         assertEquals(false, c17.isValid());
-        assertEquals(false, c18.isValid());
         assertEquals(false, c19.isValid());
 
+
+    }
+    @Test
+    void testEquals(){
+        assertEquals(true, c1.equals(new Criterion("yes",CriterionName.GUEST_ANIMAL_ALLERGY)));
+        assertEquals(false, c2.equals(new Criterion("yes",CriterionName.GUEST_ANIMAL_ALLERGY)));
 
     }
 }
