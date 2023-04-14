@@ -1,3 +1,4 @@
+package POO;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -13,13 +14,19 @@ public class Teenager {
     }
 
     public boolean compatibleWithGuest(Teenager teenager) {
-
+        boolean compatible = true;
+        for(Criterion criterion: this.requirements.keySet()){// rentre le critères dans le même ordres ? 
+            if (!criterion.equals((Object) teenager.requirements.get(criterion))) {
+                compatible = false;
+            }
+        }
+        return compatible;
     }
 
     public void purgeInvalidRequirements () {
         ArrayList<Criterion> tmp = new ArrayList<>();
         for (Criterion criterion: requirements.keySet()) {
-            if (!criterion.isValid()) tmp.add(criterion);
+            if (!criterion.isValid()) tmp.add(criterion);// is not ?
         }
         for (Criterion criterion: tmp) {
             requirements.remove(criterion);
