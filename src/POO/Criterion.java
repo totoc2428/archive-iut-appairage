@@ -1,3 +1,7 @@
+package POO;
+
+import java.util.Objects;
+
 public class Criterion {
     private String value;
     private CriterionName label;
