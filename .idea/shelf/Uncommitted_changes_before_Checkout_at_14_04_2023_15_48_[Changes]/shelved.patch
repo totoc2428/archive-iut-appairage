@@ -1,0 +1,189 @@
+Index: src/POO/CriterionName.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package POO;\n\npublic enum CriterionName {\n    GUEST_ANIMAL_ALLERGY ('B'), HOST_HAS_ANIMAL ('B'),\n    GUEST_FOOD ('T'), HOST_FOOD ('T'),\n    HOBBIES ('T'),\n    GENDER ('T'), PAIR_GENDER ('T'),\n    HISTORY ('T');\n    private final char TYPE;\n\n    CriterionName (char TYPE) {\n        this.TYPE = TYPE;\n    }\n\n    public char getType () {\n        return TYPE;\n    }\n}\n
+===================================================================
+diff --git a/src/POO/CriterionName.java b/src/POO/CriterionName.java
+--- a/src/POO/CriterionName.java	
++++ b/src/POO/CriterionName.java	
+@@ -1,10 +1,40 @@
+ package POO;
+ 
++/**
++ * The enum Criterion name.
++ */
+ public enum CriterionName {
+-    GUEST_ANIMAL_ALLERGY ('B'), HOST_HAS_ANIMAL ('B'),
+-    GUEST_FOOD ('T'), HOST_FOOD ('T'),
++    /**
++     * Guest animal allergy criterion name.
++     */
++    GUEST_ANIMAL_ALLERGY ('B'),
++    /**
++     * Host has animal criterion name.
++     */
++    HOST_HAS_ANIMAL ('B'),
++    /**
++     * Guest food criterion name.
++     */
++    GUEST_FOOD ('T'),
++    /**
++     * Host food criterion name.
++     */
++    HOST_FOOD ('T'),
++    /**
++     * Hobbies criterion name.
++     */
+     HOBBIES ('T'),
+-    GENDER ('T'), PAIR_GENDER ('T'),
++    /**
++     * Gender criterion name.
++     */
++    GENDER ('T'),
++    /**
++     * Pair gender criterion name.
++     */
++    PAIR_GENDER ('T'),
++    /**
++     * History criterion name.
++     */
+     HISTORY ('T');
+     private final char TYPE;
+ 
+@@ -12,6 +42,11 @@
+         this.TYPE = TYPE;
+     }
+ 
++    /**
++     * Gets type.
++     *
++     * @return the type
++     */
+     public char getType () {
+         return TYPE;
+     }
+Index: src/POO/Criterion.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package POO;\n\npublic class Criterion {\n    private String value;\n    private CriterionName label;\n\n    public Criterion(String value, CriterionName label) {\n        this.value = value;\n        this.label = label;\n    }\n\n    public boolean isValid () {\n        if ((this.label == CriterionName.GUEST_ANIMAL_ALLERGY || this.label == CriterionName.HOST_HAS_ANIMAL) && (!this.value.equals(\"yes\") && !this.value.equals(\"no\"))) return false;\n        if (this.label == CriterionName.GENDER && !(this.value.equals(\"male\") || this.value.equals(\"female\") || this.value.equals(\"other\"))) return false;\n        if (this.label == CriterionName.PAIR_GENDER && !(this.value == null || this.value.equals(\"male\") || this.value.equals(\"female\") || this.value.equals(\"other\"))) return false;\n        return this.label != CriterionName.HISTORY || (this.value == null || this.value.equals(\"same\") || this.value.equals(\"other\"));\n    }\n}\n
+===================================================================
+diff --git a/src/POO/Criterion.java b/src/POO/Criterion.java
+--- a/src/POO/Criterion.java	
++++ b/src/POO/Criterion.java	
+@@ -1,18 +1,68 @@
+ package POO;
+ 
++import java.util.ArrayList;
++import java.util.Objects;
++
++/**
++ * The type Criterion.
++ */
+ public class Criterion {
+     private String value;
+     private CriterionName label;
+ 
++    /**
++     * Instantiates a new Criterion.
++     *
++     * @param value the value
++     * @param label the label
++     */
+     public Criterion(String value, CriterionName label) {
+         this.value = value;
+         this.label = label;
+     }
+ 
++    /**
++     * Is valid boolean.
++     *
++     * @return the boolean
++     */
+     public boolean isValid () {
+         if ((this.label == CriterionName.GUEST_ANIMAL_ALLERGY || this.label == CriterionName.HOST_HAS_ANIMAL) && (!this.value.equals("yes") && !this.value.equals("no"))) return false;
+         if (this.label == CriterionName.GENDER && !(this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) return false;
+         if (this.label == CriterionName.PAIR_GENDER && !(this.value == null || this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) return false;
+         return this.label != CriterionName.HISTORY || (this.value == null || this.value.equals("same") || this.value.equals("other"));
+     }
++
++    /**
++     * String separator array list.
++     *
++     * @return the array list
++     */
++    public ArrayList<String> stringSeparator () {
++        int idxStart = 0;
++        ArrayList<String> result = new ArrayList<>();
++        for (int i = 0; i < this.value.length(); i++) {
++            if (this.value.charAt(i) == ',') {
++                result.add(this.value.substring(idxStart, i));
++                idxStart = i+1;
++            }
++        }
++        return result;
++    }
++
++    @Override
++    public boolean equals(Object o) {
++        if (this == o) return true;
++        if (!(o instanceof Criterion criterion)) return false;
++
++        if (!Objects.equals(value, criterion.value)) return false;
++        return label == criterion.label;
++    }
++
++    @Override
++    public int hashCode() {
++        int result = value != null ? value.hashCode() : 0;
++        result = 31 * result + label.hashCode();
++        return result;
++    }
+ }
+Index: src/POO/Teenager.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package POO;\n\nimport java.util.ArrayList;\nimport java.util.HashMap;\n\npublic class Teenager {\n    private int id;\n    private String name;\n    private HashMap<Criterion, String> requirements;\n\n    public Teenager(int id, String name) {\n        this.id = id;\n        this.name = name;\n        this.requirements = new HashMap<>();\n    }\n\n    public boolean compatibleWithGuest(Teenager teenager) {\n\n    }\n\n    public void purgeInvalidRequirements () {\n        ArrayList<Criterion> tmp = new ArrayList<>();\n        for (Criterion criterion: requirements.keySet()) {\n            if (!criterion.isValid()) tmp.add(criterion);\n        }\n        for (Criterion criterion: tmp) {\n            requirements.remove(criterion);\n        }\n    }\n}\n
+===================================================================
+diff --git a/src/POO/Teenager.java b/src/POO/Teenager.java
+--- a/src/POO/Teenager.java	
++++ b/src/POO/Teenager.java	
+@@ -3,21 +3,39 @@
+ import java.util.ArrayList;
+ import java.util.HashMap;
+ 
++/**
++ * The type Teenager.
++ */
+ public class Teenager {
+     private int id;
+     private String name;
+     private HashMap<Criterion, String> requirements;
+ 
++    /**
++     * Instantiates a new Teenager.
++     *
++     * @param id   the id
++     * @param name the name
++     */
+     public Teenager(int id, String name) {
+         this.id = id;
+         this.name = name;
+         this.requirements = new HashMap<>();
+     }
+ 
++    /**
++     * Compatible with guest boolean.
++     *
++     * @param teenager the teenager
++     * @return the boolean
++     */
+     public boolean compatibleWithGuest(Teenager teenager) {
+ 
+     }
+ 
++    /**
++     * Purge invalid requirements.
++     */
+     public void purgeInvalidRequirements () {
+         ArrayList<Criterion> tmp = new ArrayList<>();
+         for (Criterion criterion: requirements.keySet()) {
