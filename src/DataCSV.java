@@ -1,0 +1,45 @@
+import java.util.ArrayList;
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class DataCSV {
+    private final String SEPARATEUR = ";";
+    private ArrayList<ArrayList<String>> tab;
+    private String fileName;
+     
+    public DataCSV(String fileName){
+        this.fileName = fileName;
+        this.tab = new ArrayList<ArrayList<String>>();
+        this.load();
+    }
+    public void load(){
+        String line = " ";
+        try{
+            try (BufferedReader br = new BufferedReader(new FileReader(this.fileName))) {
+                while( ( line =br.readLine() ) !=null ){
+                    ArrayList<String> arrayLigne = new ArrayList<String>();
+                    String[] tabline = line.split(SEPARATEUR);
+                    for(int i = 0; tabline.length > i; i++){
+                        arrayLigne.add(i, tabline[i]);
+                    }
+                    this.tab.add(arrayLigne);
+                                    
+                }
+            }
+        }
+        catch(FileNotFoundException e){
+            e.printStackTrace();
+            System.out.println("File not Found");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+    @Override
+    public String toString() {
+        return "DataCSV [SEPARATEUR=" + SEPARATEUR + ", fileName=" + fileName + ", =" +  tab.toString() + "]";
+    }
+
+}
