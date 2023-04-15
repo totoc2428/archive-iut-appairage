@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="3c478ea6-fdf6-4e8e-a69d-b1291bb3aa11" name="Changes" comment="Added a directory in .gitignore and hashCode() et equals() dans Criterion.java">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/POO/CriterionTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/POO/CriterionTest.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+        <option value="Enum" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="Pierre" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectId" id="2NxghrzK0mFRyvcawEWOuK40eOK" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "database.data.extractors.current.export.id": "Comma-separated (CSV)_id",
+    "database.data.extractors.current.id": "Comma-separated (CSV)_id",
+    "git-widget-placeholder": "Common",
+    "jdk.selected.JAVA_MODULE": "corretto-17",
+    "jdk.selected.com.intellij.ui.dsl.builder.impl.RowImpl.sdk": "corretto-17",
+    "last_opened_file_path": "/Users/pierrecamplin/IdeaProjects/sae201-02",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.17553191",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "jdk.preference.com.intellij.ui.dsl.builder.impl.RowImpl.sdk": [
+      "17=/Library/Java/JavaVirtualMachines/amazon-corretto-17.jdk/Contents/Home"
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/lib" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="CriterionTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="sae201-02" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="POO.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="POO" />
+      <option name="MAIN_CLASS_NAME" value="POO.CriterionTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="sae201-02" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="sae201-02" />
+      <option name="filePath" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.CriterionTest" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3c478ea6-fdf6-4e8e-a69d-b1291bb3aa11" name="Changes" comment="" />
+      <created>1680611269993</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1680611269993</updated>
+      <workItem from="1680611272160" duration="659000" />
+      <workItem from="1680611947537" duration="1391000" />
+      <workItem from="1680689411489" duration="1083000" />
+      <workItem from="1680871703429" duration="2824000" />
+      <workItem from="1681198055703" duration="1418000" />
+      <workItem from="1681305321524" duration="6184000" />
+      <workItem from="1681479820283" duration="615000" />
+      <workItem from="1681480441217" duration="33000" />
+      <workItem from="1681480477671" duration="225000" />
+      <workItem from="1681480706014" duration="115000" />
+      <workItem from="1681480824321" duration="71000" />
+      <workItem from="1681480899868" duration="188000" />
+      <workItem from="1681481091664" duration="101000" />
+      <workItem from="1681481196609" duration="13000" />
+      <workItem from="1681481212231" duration="315000" />
+    </task>
+    <task id="LOCAL-00001" summary="Initial commit">
+      <created>1680611520745</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1680611520745</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Ajout des librairies">
+      <created>1680611735718</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1680611735718</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Création du .gitignore du projet">
+      <created>1680611890476</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1680611890476</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Ajout de junit-platform-console-standalone-1.7.0-M1.jar pour de futurs tests">
+      <created>1680689891899</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1680689891899</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Création de la base à respecter">
+      <created>1680873918432</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1680873918432</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Modification de .gitignore ajout de la fonction isValid() dans Criterion.java et de purgeInvalidRequirements() dans Teenager.java">
+      <created>1681306145987</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1681306145987</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Retrait d'un import dans Criterion.java">
+      <created>1681306956558</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1681306956558</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Création du package devOO">
+      <created>1681309439359</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1681309439359</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Rename de devOO en POO">
+      <created>1681309496621</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1681309496621</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Added a directory in .gitignore">
+      <created>1681480258725</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1681480258725</updated>
+    </task>
+    <task id="LOCAL-00011" summary="Added a directory in .gitignore and hashCode() et equals() dans Criterion.java">
+      <created>1681480658179</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1681480658179</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="CUSTOM_BOOLEAN_PROPERTIES">
+                <map>
+                  <entry key="Show.Git.Branches" value="true" />
+                </map>
+              </option>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/Common" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+    <MESSAGE value="Initial commit" />
+    <MESSAGE value="Ajout des librairies" />
+    <MESSAGE value="Création du .gitignore du projet" />
+    <MESSAGE value="Ajout de junit-platform-console-standalone-1.7.0-M1.jar pour de futurs tests" />
+    <MESSAGE value="Création de la base à respecter" />
+    <MESSAGE value="Modification de .gitignore ajout de la fonction isValid() dans Criterion.java et de purgeInvalidRequirements() dans Teenager.java" />
+    <MESSAGE value="Retrait d'un import dans Criterion.java" />
+    <MESSAGE value="Création du package devOO" />
+    <MESSAGE value="Rename de devOO en POO" />
+    <MESSAGE value="Added a directory in .gitignore" />
+    <MESSAGE value="Added a directory in .gitignore and hashCode() et equals() dans Criterion.java" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added a directory in .gitignore and hashCode() et equals() dans Criterion.java" />
+  </component>
+</project>
