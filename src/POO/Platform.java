@@ -1,7 +1,5 @@
-<<<<<<< HEAD:src/POO/Platform.java
 package POO;
-<<<<<<< HEAD
-=======
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -9,10 +7,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
  
->>>>>>> Anthony:src/Platform.java
-=======
-
->>>>>>> e1b36fb5042d02f0cc9e229bf7701165b440b4be
 public class Platform {
  
 	public static void main(String[] args) {
