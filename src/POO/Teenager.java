@@ -15,7 +15,6 @@ public class Teenager {
     }
 
     public boolean compatibleWithGuest(Teenager teenager) {
-<<<<<<< HEAD:src/POO/Teenager.java
         boolean compatible = true;
         for(Criterion criterion: this.requirements.keySet()){// rentre le critères dans le même ordres ?
             if (!criterion.equals((Object) teenager.requirements.get(criterion))) {
@@ -23,9 +22,7 @@ public class Teenager {
             }
         }
         return compatible;
-=======
-        return true;
->>>>>>> Anthony:src/Teenager.java
+
     }
 
     public void purgeInvalidRequirements () {
