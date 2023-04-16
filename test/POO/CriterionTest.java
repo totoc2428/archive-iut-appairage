@@ -1,12 +1,19 @@
 package POO;
 
+<<<<<<< HEAD
+=======
+/*Import en salle TP */
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+>>>>>>> Charles
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 
-public class CriterionTest {
+public class CriterionTest{
     Criterion c1, c2, c3, c4, c5,c6,c7,c8, c9, c10, c11,c12, c13, c14, c15, c16, c17,c18, c19 ;
     @BeforeEach// Lancement avant chaque test
     public void initialization() {
