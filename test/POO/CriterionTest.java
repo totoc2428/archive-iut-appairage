@@ -1,12 +1,9 @@
 package POO;
 
-<<<<<<< HEAD
-=======
 /*Import en salle TP */
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
->>>>>>> Charles
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
