@@ -17,7 +17,7 @@ public class Teenager {
     public boolean compatibleWithGuest(Teenager teenager) {
         boolean compatible = true;
         for(Criterion criterion: this.requirements.keySet()){// rentre le critères dans le même ordres ?
-            if (!criterion.equals((Object) teenager.requirements.get(criterion))) {
+            if (!criterion.equals(teenager.requirements.get(criterion))) {
                 compatible = false;
             }
         }
