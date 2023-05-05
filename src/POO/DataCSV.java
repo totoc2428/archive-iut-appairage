@@ -1,7 +1,4 @@
 import java.util.ArrayList;
-
-import POO.Teenager;
-
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
