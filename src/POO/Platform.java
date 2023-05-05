@@ -10,7 +10,8 @@ import java.util.zip.DataFormatException;
 
 public class Platform {
 	public static void main(String[] args) {
-        DataCSV
+        ArrayList<ArrayList<String>> databrut = new DataCSV("adosAleatoires.csv").getTab();
+        //A faire list de tableau de teenager.
     }
  
 }
