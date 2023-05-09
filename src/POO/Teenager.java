@@ -1,22 +1,29 @@
 package POO;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Teenager {
     private int id;
     private String name;
+    private String forename;
+    private LocalDate birthDate;
     private HashMap<Criterion, String> requirements;
+    //private ArrayList<String> hobbyList;
 
-    public Teenager(int id, String name) {
+    public Teenager(int id, String name, String forename, LocalDate birthDate) {
         this.id = id;
         this.name = name;
+        this.forename = forename;
+        this.birthDate = birthDate;
         this.requirements = new HashMap<>();
+        //this.hobbyList = new ArrayList<String>();
     }
 
     public boolean compatibleWithGuest(Teenager teenager) {
         boolean compatible = true;
-        for(Criterion criterion: this.requirements.keySet()){// rentre le critères dans le même ordres ?
+        for(Criterion criterion: this.requirements.keySet()){
             if (!criterion.equals(teenager.requirements.get(criterion))) {
                 compatible = false;
             }
@@ -28,7 +35,7 @@ public class Teenager {
     public void purgeInvalidRequirements () {
         ArrayList<Criterion> tmp = new ArrayList<>();
         for (Criterion criterion: requirements.keySet()) {
-            if (!criterion.isValid()) tmp.add(criterion);// is not ?
+            if (!criterion.isValid()) tmp.add(criterion);
         }
         for (Criterion criterion: tmp) {
             requirements.remove(criterion);
@@ -62,5 +69,32 @@ public class Teenager {
             return false;
         return true;
     }
+
+    public void setRequirements(HashMap<Criterion, String> requirements) {
+        this.requirements = requirements;
+        this.purgeInvalidRequirements();
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public String getForename() {
+        return forename;
+    }
     
+    public HashMap<Criterion, String> getRequirements() {
+        return requirements;
+    }
+    
+    public boolean isCompatible(Teenager teenager){
+        if(!this.equals(teenager)){
+            for ( Criterion tmp  : requirements.keySet()) {
+                if(teenager.getRequirements().containsKey(tmp)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }

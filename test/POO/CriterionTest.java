@@ -16,38 +16,38 @@ public class CriterionTest{
     public void initialization() {
         // Valide
         //Allergies :
-        c1 = new Criterion("yes",CriterionName.GUEST_ANIMAL_ALLERGY);
-        c2 = new Criterion("no", CriterionName.GUEST_ANIMAL_ALLERGY);
+        c1 = new Criterion("yes","GUEST_ANIMAL_ALLERGY");
+        c2 = new Criterion("no", "GUEST_ANIMAL_ALLERGY");
         //Animal :
-        c3 = new Criterion("yes",CriterionName.HOST_HAS_ANIMAL);
-        c4 = new Criterion("no", CriterionName.HOST_HAS_ANIMAL);
+        c3 = new Criterion("yes", "HOST_HAS_ANIMAL");
+        c4 = new Criterion("no", "HOST_HAS_ANIMAL");
         //Genre : 
-        c5 = new Criterion("male", CriterionName.GENDER);
-        c6 = new Criterion("female", CriterionName.GENDER);
+        c5 = new Criterion("male", "GENDER");
+        c6 = new Criterion("female", "GENDER");
         //Préférence de genre : 
-        c7 = new Criterion("male", CriterionName.PAIR_GENDER);
-        c8 = new Criterion("female", CriterionName.PAIR_GENDER);
-        c9 = new Criterion(null, CriterionName.PAIR_GENDER);
+        c7 = new Criterion("male", "PAIR_GENDER");
+        c8 = new Criterion("female", "PAIR_GENDER");
+        c9 = new Criterion(null, "PAIR_GENDER");
         //Préférence de menu hôte :
-        c10 = new Criterion(null, CriterionName.HOST_FOOD);
+        c10 = new Criterion(null, "HOST_FOOD");
         //Préférence de menu invité : 
-        c11 = new Criterion(null, CriterionName.GUEST_FOOD);
+        c11 = new Criterion(null, "GUEST_FOOD");
 
 
         //Non valide : 
 
         //Allergies :
-        c12 = new Criterion("truc", CriterionName.GUEST_ANIMAL_ALLERGY);
-        c13 = new Criterion(null, CriterionName.GUEST_ANIMAL_ALLERGY);
-        c14 = new Criterion(null, CriterionName.HOST_HAS_ANIMAL);
+        c12 = new Criterion("truc", "GUEST_ANIMAL_ALLERGY");
+        c13 = new Criterion(null, "GUEST_ANIMAL_ALLERGY");
+        c14 = new Criterion(null, "HOST_HAS_ANIMAL");
         // Animal :
-        c15 = new Criterion("truc", CriterionName.HOST_HAS_ANIMAL);
-        c16 = new Criterion(null, CriterionName.HOST_HAS_ANIMAL);
+        c15 = new Criterion("truc", "HOST_HAS_ANIMAL");
+        c16 = new Criterion(null, "HOST_HAS_ANIMAL");
         //Genre :  
-        c17 = new Criterion("truc", CriterionName.GENDER);
-        c18 = new Criterion(null, CriterionName.GENDER);
+        c17 = new Criterion("truc", "GENDER");
+        c18 = new Criterion(null, "GENDER");
         //Préférences de genre : 
-        c19 = new Criterion("truc", CriterionName.PAIR_GENDER);
+        c19 = new Criterion("truc", "PAIR_GENDER");
 
 
     }
@@ -79,8 +79,8 @@ public class CriterionTest{
     }
     @Test
     void testEquals(){
-        assertEquals(c1, new Criterion("yes", CriterionName.GUEST_ANIMAL_ALLERGY));
-        assertNotEquals(c2, new Criterion("yes", CriterionName.GUEST_ANIMAL_ALLERGY));
+        assertEquals(c1, new Criterion("yes", "GUEST_ANIMAL_ALLERGY"));
+        assertNotEquals(c2, new Criterion("yes", "GUEST_ANIMAL_ALLERGY"));
 
     }
 }

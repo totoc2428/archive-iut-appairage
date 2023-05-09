@@ -1,17 +1,18 @@
 package POO;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.HashMap;
 
-
-//class de trie
 
 public class DataCSV {
     private final String SEPARATEUR = ";";
-    private ArrayList<ArrayList<String>> tab;
+    private final String[] ORDERLIST = new String[]{"GUEST_ANIMAL_ALLERGY","HOST_HAS_ANIMAL","GUEST_FOOD","HOST_FOOD","GENDER","PAIR_GENDER"};
     private String fileName;
+    private ArrayList<ArrayList<String>> tab;
      
     public DataCSV(String fileName){
         this.fileName = fileName;
@@ -31,6 +32,7 @@ public class DataCSV {
                     this.tab.add(arrayLigne);
                                     
                 }
+                this.tab.remove(0);
             }
         }
         catch(FileNotFoundException e){
@@ -49,11 +51,18 @@ public class DataCSV {
         return this.tab;
     }
     public ArrayList<Teenager> toStudent(){
-        ArrayList<Teenager> teenlist = new ArrayList<Teenager>();
-        for(int i = 0; i < this.tab.size(); i++){
-            Teenager temp = new Teenager(i,this.tab.get(i).get(2));//Case du nom dans le fichier 
-            teenlist.add(i,temp);
+        ArrayList<Teenager> teenagerslList = new ArrayList<Teenager>();
+        for (int i = 0; i < tab.size(); i++) {
+            Teenager teen = new Teenager(i, tab.get(i).get(1),tab.get(i).get(0),LocalDate.parse(tab.get(i).get(4)));
+            HashMap<Criterion, String> requirements = new HashMap<Criterion, String>();
+            
+            for(int j = 4 ; j < tab.get(i).size(); j++){
+                requirements.put(new Criterion(tab.get(i).get(j), ORDERLIST[j] ),tab.get(i).get(j));
+            }
+            teen.setRequirements(requirements);
         }
+
+        return teenagerslList;
     }
 
 }

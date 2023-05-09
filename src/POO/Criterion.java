@@ -6,9 +6,9 @@ public class Criterion {
     private String value;
     private CriterionName label;
 
-    public Criterion(String value, CriterionName label) {
+    public Criterion(String value, String label) {
         this.value = value;
-        this.label = label;
+        this.label = CriterionName.valueOf(label);
     }
 
     public boolean isValid () {
