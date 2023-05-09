@@ -13,7 +13,11 @@ public class Teenager {
     }
 
     public boolean compatibleWithGuest(Teenager teenager) {
+<<<<<<< HEAD
         return true;
+=======
+        return true;// A finir 
+>>>>>>> Charles
     }
 
     public void purgeInvalidRequirements () {
