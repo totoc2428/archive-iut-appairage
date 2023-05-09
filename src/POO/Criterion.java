@@ -1,12 +1,14 @@
+package POO;
+
 import java.util.Objects;
 
 public class Criterion {
     private String value;
     private CriterionName label;
 
-    public Criterion(String value, CriterionName label) {
+    public Criterion(String value, String label) {
         this.value = value;
-        this.label = label;
+        this.label = CriterionName.valueOf(label);
     }
 
     public boolean isValid () {
@@ -14,5 +16,21 @@ public class Criterion {
         if (this.label == CriterionName.GENDER && !(this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) return false;
         if (this.label == CriterionName.PAIR_GENDER && !(this.value == null || this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) return false;
         return this.label != CriterionName.HISTORY || (this.value == null || this.value.equals("same") || this.value.equals("other"));
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Criterion criterion)) return false;
+
+        if (!Objects.equals(value, criterion.value)) return false;
+        return label == criterion.label;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = value != null ? value.hashCode() : 0;
+        result = 31 * result + (label != null ? label.hashCode() : 0);
+        return result;
     }
 }
