@@ -70,21 +70,7 @@ public class Teenager {
         return true;
     }
 
-    public void setRequirements(HashMap<Criterion, String> requirements) {
-        this.requirements = requirements;
-        this.purgeInvalidRequirements();
-    }
-
-    public LocalDate getBirthDate() {
-        return birthDate;
-    }
-
-    public String getForename() {
-        return forename;
-    }
-    
-    public HashMap<Criterion, String> getRequirements() {
-        return requirements;
+    public void setRequirements(HashMap<Criterioment format md lisible sur gitlab) et
     }
     
     public boolean isCompatible(Teenager teenager){
