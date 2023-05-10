@@ -10,7 +10,7 @@ import java.util.HashMap;
 
 public class DataCSV {
     private final String SEPARATEUR = ";";
-    private final String[] ORDERLIST = new String[]{"GUEST_ANIMAL_ALLERGY","HOST_HAS_ANIMAL","GUEST_FOOD","HOST_FOOD","GENDER","PAIR_GENDER"};
+    private final String[] ORDERLIST = new String[]{"GUEST_ANIMAL_ALLERGY","HOST_HAS_ANIMAL","GUEST_FOOD","HOST_FOOD","GENDER","PAIR_GENDER","HISTORY"};
     private String fileName;
     private ArrayList<ArrayList<String>> tab;
      
@@ -53,15 +53,19 @@ public class DataCSV {
     public ArrayList<Teenager> toStudent(){
         ArrayList<Teenager> teenagerslList = new ArrayList<Teenager>();
         for (int i = 0; i < tab.size(); i++) {
-            Teenager teen = new Teenager(i, tab.get(i).get(1),tab.get(i).get(0),LocalDate.parse(tab.get(i).get(4)));
+            Teenager teen = new Teenager(i, tab.get(i).get(1),tab.get(i).get(0),LocalDate.parse(tab.get(i).get(3)),Country.valueOf(tab.get(i).get(2)));
             HashMap<Criterion, String> requirements = new HashMap<Criterion, String>();
-            
-            for(int j = 4 ; j < tab.get(i).size(); j++){
-                requirements.put(new Criterion(tab.get(i).get(j), ORDERLIST[j] ),tab.get(i).get(j));
+            for(int j = 4 ; j < ORDERLIST.length; j++){            
+                if(!tab.get(i).get(j).equals("")){
+                    System.out.println(tab.get(i).get(j));
+                    System.out.println(new Criterion(tab.get(i).get(j),ORDERLIST[j]));
+                    requirements.put(new Criterion(tab.get(i).get(j), ORDERLIST[j] ),tab.get(i).get(j));
+                }
             }
             teen.setRequirements(requirements);
+            teenagerslList.add(teen);
         }
-
+        
         return teenagerslList;
     }
 

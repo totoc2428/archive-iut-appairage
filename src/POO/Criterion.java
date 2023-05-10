@@ -33,4 +33,11 @@ public class Criterion {
         result = 31 * result + (label != null ? label.hashCode() : 0);
         return result;
     }
+
+    public String getValue() {
+        return value;
+    }
+    public CriterionName getLabel() {
+        return label;
+    }
 }
