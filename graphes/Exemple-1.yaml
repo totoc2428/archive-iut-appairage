@@ -1,9 +1,9 @@
-type: diwgraph
+type: uwgraph
 name: TP02-Exercice_2.1
 nodes: [A, B, C, X, Y, Z]
 wedges:
   A: {X: 1, Y: 0, Z: 1}
-  B: {X: 1, Y: -10, Z: 0}
+  B: {X: 1, Z: 0}
   C: {X: 0, Y: 2, Z: 0}
   X: {}
   Y: {}
