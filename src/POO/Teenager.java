@@ -22,12 +22,24 @@ public class Teenager {
 
     public boolean compatibleWithGuest(Teenager teenager) {
         boolean compatible = true;
+        boolean hcompatible = true;
         for(Criterion criterion: this.requirements.keySet()){
-            if (!criterion.equals(teenager.requirements.get(criterion))) {
+            if (!criterion.getValue().equals(teenager.getRequirements().get(criterion))) {
                 compatible = false;
             }
+            if(criterion.getLabel() == CriterionName.HOBBIES && (this.IsFrancais() || teenager.IsFrancais())){
+                hcompatible = false;
+                for(String c : criterion.getValue().split(",")){
+                    for(String d : teenager.getRequirements().get(criterion).split(",")){
+                        if(c.equals(d)){
+                            hcompatible = true;
+                            break;
+                        }
+                    }
+                }
+            } 
         }
-        return compatible;
+        return compatible && hcompatible;
 
     }
 
@@ -110,5 +122,8 @@ public class Teenager {
     }
     public HashMap<Criterion, String> getRequirements() {
         return requirements;
+    }
+    public boolean IsFrancais(){//isBaguette
+        return this.country == Country.FRANCE;
     }
 }
