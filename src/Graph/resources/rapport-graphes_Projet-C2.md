@@ -29,9 +29,12 @@ Voici donc la raison pour lequel l'affectation optimale est : Bellatrix-Xolag, A
 
 ### Un exemple de graph
 
-Voici donc un dessin d'un graph qui le modélise ainsi que ça matrice d'adjacence :
+Voici donc un dessin d'un graph qui le modélise :
 
 ![](Exemple1.4.png)
+
+ainsi que ça matrice d'adjacence :
+
 -----------------------------
 | a | b | c | x | y | z |   |
 |---|---|---|---|---|---|---|
@@ -50,5 +53,10 @@ Dans se dessin qui est modélisé celon l'Exemple 1, sur un graph non-orienté �
 
 L'algorithme passera en revue tout les liens entre *host* et *guest*, il le lui donnerat un poids celon les hobbies en commun, par exemple +1 pour un hobbie en commun +2 pour deux +3 pour trois etc...). Cependant si ils sont incompatible, la fonction compatibleWithGuest() changera le poids de la fonction avec un nomre absurde, tel que 999 si l'on trie le graph celon les poids faible, ou -999 si on le fait avec les poids lourd peux importe. 
 
+### Gestion de l'historique 
 
 
+Version 2
+---
+
+### Étude d'un premier exemple
