@@ -10,15 +10,14 @@ public class Teenager {
     private String forename;
     private LocalDate birthDate;
     private HashMap<Criterion, String> requirements;
-    //private ArrayList<String> hobbyList;
-
-    public Teenager(int id, String name, String forename, LocalDate birthDate) {
+    private Country country;
+    public Teenager(int id, String name, String forename, LocalDate birthDate, Country country) {
         this.id = id;
         this.name = name;
         this.forename = forename;
         this.birthDate = birthDate;
-        this.requirements = new HashMap<>();
-        //this.hobbyList = new ArrayList<String>();
+        this.requirements = new HashMap<Criterion, String>();
+        this.country = country;
     }
 
     public boolean compatibleWithGuest(Teenager teenager) {
@@ -46,6 +45,20 @@ public class Teenager {
     public String toString() {
         return "Teenager [id=" + id + ", name=" + name + ", requirements=" + requirements + "]";
     }
+    
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + id;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        result = prime * result + ((forename == null) ? 0 : forename.hashCode());
+        result = prime * result + ((birthDate == null) ? 0 : birthDate.hashCode());
+        result = prime * result + ((requirements == null) ? 0 : requirements.hashCode());
+        return result;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj)
@@ -61,6 +74,16 @@ public class Teenager {
             if (other.name != null)
                 return false;
         } else if (!name.equals(other.name))
+            return false;
+        if (forename == null) {
+            if (other.forename != null)
+                return false;
+        } else if (!forename.equals(other.forename))
+            return false;
+        if (birthDate == null) {
+            if (other.birthDate != null)
+                return false;
+        } else if (!birthDate.equals(other.birthDate))
             return false;
         if (requirements == null) {
             if (other.requirements != null)
