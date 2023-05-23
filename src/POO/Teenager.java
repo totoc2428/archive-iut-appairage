@@ -93,17 +93,22 @@ public class Teenager {
         return true;
     }
 
-    public void setRequirements(HashMap<Criterioment format md lisible sur gitlab) et
+    public void setRequirements(HashMap<Criterion, String> requirements) {
+        this.requirements = requirements;
+        this.purgeInvalidRequirements();
     }
-    
-    public boolean isCompatible(Teenager teenager){
-        if(!this.equals(teenager)){
-            for ( Criterion tmp  : requirements.keySet()) {
-                if(teenager.getRequirements().containsKey(tmp)){
-                    return true;
-                }
-            }
-        }
-        return false;
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public String getForename() {
+        return forename;
+    }
+    public Country getCountry() {
+        return country;
+    }
+    public HashMap<Criterion, String> getRequirements() {
+        return requirements;
     }
 }
