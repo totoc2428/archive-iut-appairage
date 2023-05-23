@@ -1,6 +1,5 @@
 package POO;
 
-import java.lang.foreign.ValueLayout.OfAddress;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -106,7 +105,9 @@ public class Teenager {
     public String getForename() {
         return forename;
     }
-    
+    public Country getCountry() {
+        return country;
+    }
     public HashMap<Criterion, String> getRequirements() {
         return requirements;
     }
