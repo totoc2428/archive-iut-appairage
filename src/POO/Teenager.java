@@ -53,6 +53,10 @@ public class Teenager {
         }
     }
 
+    public HashMap<Criterion, String> getRequirements() {
+        return requirements;
+    }
+
     @Override
     public String toString() {
         return "Teenager [id=" + id + ", name=" + name + ", requirements=" + requirements + "]";
