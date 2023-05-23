@@ -18,9 +18,9 @@ public class Criterion {
     public boolean isValid () {
         try{
             if ((this.label == CriterionName.GUEST_ANIMAL_ALLERGY || this.label == CriterionName.HOST_HAS_ANIMAL) && (!this.value.equals("yes") && !this.value.equals("no"))) throw new AnimalIncompatibleException();
-            if (this.label == CriterionName.GENDER && !(this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw  new GenderIncompatibleException();
-            if (this.label == CriterionName.PAIR_GENDER && !(this.value == null || this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw new GenderIncompatibleException();
-            if (this.label != CriterionName.HISTORY || (this.value == null || this.value.equals("same") || this.value.equals("other"))) throw new HistoryIncompatibleException();
+            else if (this.label == CriterionName.GENDER && !(this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw  new GenderIncompatibleException();
+            else if (this.label == CriterionName.PAIR_GENDER && !(this.value == null || this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw new GenderIncompatibleException();
+            else if (this.label != CriterionName.HISTORY || (this.value == null || this.value.equals("same") || this.value.equals("other"))) throw new HistoryIncompatibleException();
         }
         catch (AnimalIncompatibleException | GenderIncompatibleException | HistoryIncompatibleException  e ) {
             System.out.println(e.getMessage());
@@ -51,5 +51,10 @@ public class Criterion {
     }
     public CriterionName getLabel() {
         return label;
+    }
+
+    @Override
+    public String toString() {
+        return "Criterion [value=" + value + ", label=" + label + "]";
     }
 }
