@@ -53,6 +53,8 @@ public class Teenager {
         }
     }
 
+
+
     @Override
     public String toString() {
         return "Teenager [id=" + id + ", name=" + name + ", requirements=" + requirements + "]";
