@@ -53,9 +53,6 @@ public class Teenager {
         }
     }
 
-    public HashMap<Criterion, String> getRequirements() {
-        return requirements;
-    }
 
     @Override
     public String toString() {
