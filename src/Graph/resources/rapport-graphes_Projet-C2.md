@@ -59,4 +59,14 @@ L'algorithme passera en revue tout les liens entre *host* et *guest*, il le lui 
 Version 2
 ---
 
-### Étude d'un premier exemple
+### Étude d'un premier exemple pour la gestion de l'historique
+
+Pour cette exemple nous prendrons huits étudiants de deux pays étudiant, pour créer notre graph nous prendrons donc en compte seulement les personnes avec le critère HISTORY, avec tout leurs critères avec. Nous ne prendrons pas en compte la gestion des animaux ainsi que leur passe-temps pour seulement se focaliser sur la gestion de l'historique.
+Pour les huits étudiants séléctionné les voicis :
+------------------------------
+|                            |
+------------------------------
+|
+|
+|
+|
