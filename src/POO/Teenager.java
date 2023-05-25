@@ -3,6 +3,7 @@ package POO;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class Teenager {
     private int id;
@@ -88,13 +89,23 @@ public class Teenager {
     }
     
     public boolean isCompatible(Teenager teenager){
-        if(!this.equals(teenager)){
-            for ( Criterion tmp  : requirements.keySet()) {
-                if(teenager.getRequirements().containsKey(tmp)){
-                    return true;
-                }
-            }
+        boolean res = true;
+        ArrayList<String> hostFoods = new ArrayList<>(List.of(this.getCriterionValue("HOST_FOOD").split(",")));
+        ArrayList<String> guestFoods = new ArrayList<>(List.of(teenager.getCriterionValue("GUEST_FOOD").split(",")));
+        for (String hostFood: hostFoods) {
+            res = res && !guestFoods.contains(hostFood);
         }
-        return false;
+        if (this.getCriterionValue("HOST_HAS_ANIMAL").equals("yes") && teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes")) {
+            res = false;
+        }
+        return res;
+    }
+
+    public String getCriterionValue (String criterionString) {
+        for (Criterion criterion: this.requirements.keySet()) {
+            if (criterion.getLabel() == CriterionName.valueOf(criterionString))
+                return criterion.getValue();
+        }
+        return null;
     }
 }
