@@ -27,11 +27,7 @@ public class DataCSV {
                     ArrayList<String> arrayLigne = new ArrayList<String>();
                     String[] tabline = line.split(SEPARATEUR);
                     for(int i = 0; tabline.length > i; i++){
-                        if(tabline[i].equals("")){
-                            arrayLigne.add("");
-                        }else{
-                            arrayLigne.add(i, tabline[i]);
-                        }
+                        arrayLigne.add(i, tabline[i]);
                     }
                     this.tab.add(arrayLigne);
                                     
