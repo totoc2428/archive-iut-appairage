@@ -40,7 +40,7 @@ public class Teenager {
             if (!criterion.isValid()) tmp.add(criterion);
         }
         for (Criterion criterion: tmp) {
-            requirements.remove(criterion);
+            requirements.remove(criterion.getLabel());
         }
     }
 
