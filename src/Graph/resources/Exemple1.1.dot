@@ -1,0 +1,13 @@
+strict digraph TP02Exercice21 {
+  rankdir=LR;
+  A [ shape="circle" penwidth="1.0" ];
+  B [ shape="circle" penwidth="1.0" ];
+  C [ shape="circle" penwidth="1.0" ];
+  X [ shape="circle" penwidth="1.0" ];
+  Y [ shape="circle" penwidth="1.0" ];
+  Z [ shape="circle" penwidth="1.0" ];
+  X -> A [ penwidth="1.0" label="0" ];
+  Y -> B [ penwidth="1.0" label="0" ];
+  Z -> B [ penwidth="1.0" label="2" ];
+  Z -> C [ penwidth="1.0" label="3" ];
+}

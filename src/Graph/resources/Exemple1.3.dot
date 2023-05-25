@@ -1,0 +1,18 @@
+strict graph TP02Exercice21 {
+  rankdir=LR;
+  A [ shape="circle" penwidth="1.0" ];
+  B [ shape="circle" penwidth="1.0" ];
+  C [ shape="circle" penwidth="1.0" ];
+  X [ shape="circle" penwidth="1.0" ];
+  Y [ shape="circle" penwidth="1.0" ];
+  Z [ shape="circle" penwidth="1.0" ];
+  A -- X [ penwidth="1.0" label="1" ];
+  A -- Y [ penwidth="1.0" label="0" ];
+  A -- Z [ penwidth="1.0" label="1" ];
+  B -- X [ penwidth="1.0" label="1" ];
+  B -- Y [ penwidth="1.0" label="-10" ];
+  B -- Z [ penwidth="1.0" label="0" ];
+  C -- X [ penwidth="1.0" label="0" ];
+  C -- Y [ penwidth="1.0" label="2" ];
+  C -- Z [ penwidth="1.0" label="0" ];
+}
