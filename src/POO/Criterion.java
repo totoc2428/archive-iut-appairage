@@ -34,7 +34,6 @@ public class Criterion {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Criterion criterion)) return false;
-
         if (!Objects.equals(value, criterion.value)) return false;
         return label == criterion.label;
     }

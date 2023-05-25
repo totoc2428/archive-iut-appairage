@@ -27,11 +27,12 @@ public class DataCSV {
                     ArrayList<String> arrayLigne = new ArrayList<String>();
                     String[] tabline = line.split(SEPARATEUR);
                     for(int i = 0; tabline.length > i; i++){
-                        System.out.print(tabline[i] + " | ");
-                        arrayLigne.add(i, tabline[i]);
+                        if(tabline[i].equals("")){
+                            arrayLigne.add("");
+                        }else{
+                            arrayLigne.add(i, tabline[i]);
+                        }
                     }
-                    System.out.print("\n");
-                    System.out.println("_____");
                     this.tab.add(arrayLigne);
                                     
                 }
@@ -58,13 +59,11 @@ public class DataCSV {
         ArrayList<Teenager> teenagerslList = new ArrayList<Teenager>();
         for (int i = 0; i < tab.size(); i++) {
             Teenager teen = new Teenager(i, tab.get(i).get(1),tab.get(i).get(0),LocalDate.parse(tab.get(i).get(3)),Country.valueOf(tab.get(i).get(2)));
-            HashMap<Criterion, String> requirements = new HashMap<Criterion, String>();
-            for(int j = 4 ; j < ORDERLIST.length; j++){            
-                if(tab.get(i).get(j).equals("")){
-                    requirements.put(new Criterion(tab.get(i).get(j), ORDERLIST[j] ),tab.get(i).get(j));
-                }else{
-                    requirements.put(new Criterion("", ORDERLIST[j]),tab.get(i).get(j));
-                }
+            HashMap<CriterionName, Criterion> requirements = new HashMap<CriterionName, Criterion>();
+
+            for(int j = 4 ; j < tab.get(i).size(); j++){          
+                Criterion c = new Criterion(tab.get(i).get(j),ORDERLIST[j-4] );
+                requirements.put(CriterionName.valueOf(ORDERLIST[j-4]),c);
             }
             teen.setRequirements(requirements);
             teenagerslList.add(teen);

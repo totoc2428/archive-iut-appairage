@@ -10,14 +10,14 @@ public class Teenager {
     private String name;
     private String forename;
     private LocalDate birthDate;
-    private HashMap<Criterion, String> requirements;
+    private HashMap<CriterionName, Criterion> requirements;
     private Country country;
     public Teenager(int id, String name, String forename, LocalDate birthDate, Country country) {
         this.id = id;
         this.name = name;
         this.forename = forename;
         this.birthDate = birthDate;
-        this.requirements = new HashMap<Criterion, String>();
+        this.requirements = new HashMap<CriterionName, Criterion>();
         this.country = country;
     }
 
@@ -36,7 +36,7 @@ public class Teenager {
 
     public void purgeInvalidRequirements () {
         ArrayList<Criterion> tmp = new ArrayList<>();
-        for (Criterion criterion: requirements.keySet()) {
+        for (Criterion criterion: requirements.values()) {
             if (!criterion.isValid()) tmp.add(criterion);
         }
         for (Criterion criterion: tmp) {
@@ -96,7 +96,7 @@ public class Teenager {
         return true;
     }
 
-    public void setRequirements(HashMap<Criterion, String> requirements) {
+    public void setRequirements(HashMap<CriterionName, Criterion> requirements) {
         this.requirements = requirements;
         this.purgeInvalidRequirements();
     }
@@ -111,16 +111,12 @@ public class Teenager {
     public Country getCountry() {
         return country;
     }
-    public HashMap<Criterion, String> getRequirements() {
+    public HashMap<CriterionName, Criterion> getRequirements() {
         return requirements;
     }
 
     public String getCriterionValue (String criterionString) {
-        for (Criterion criterion : this.requirements.keySet()) {
-            if (criterion.getLabel() == CriterionName.valueOf(criterionString))
-                return criterion.getValue();
-        }
-        return null;
+        return this.requirements.get(CriterionName.valueOf(criterionString)).getValue();
     }
 
     public boolean IsFrancais() {//isBaguette
