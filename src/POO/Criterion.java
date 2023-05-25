@@ -1,8 +1,8 @@
 package POO;
 
-import POO.exception.AnimalIncompatibleException;
-import POO.exception.GenderIncompatibleException;
-import POO.exception.HistoryIncompatibleException;
+import POO.exception.InvalidAnimalException;
+import POO.exception.InvalidGenderException;
+import POO.exception.InvalidHistoryException;
 
 import java.util.Objects;
 
@@ -17,12 +17,12 @@ public class Criterion {
 
     public boolean isValid () {
         try{
-            if ((this.label == CriterionName.GUEST_ANIMAL_ALLERGY || this.label == CriterionName.HOST_HAS_ANIMAL) && (!this.value.equals("yes") && !this.value.equals("no"))) throw new AnimalIncompatibleException();
-            else if (this.label == CriterionName.GENDER && !(this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw  new GenderIncompatibleException();
-            else if (this.label == CriterionName.PAIR_GENDER && !(this.value == null || this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw new GenderIncompatibleException();
-            else if (this.label != CriterionName.HISTORY || (this.value == null || this.value.equals("same") || this.value.equals("other"))) throw new HistoryIncompatibleException();
+            if ((this.label == CriterionName.GUEST_ANIMAL_ALLERGY || this.label == CriterionName.HOST_HAS_ANIMAL) && (!this.value.equals("yes") && !this.value.equals("no"))) throw new InvalidAnimalException();
+            else if (this.label == CriterionName.GENDER && !(this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw  new InvalidGenderException();
+            else if (this.label == CriterionName.PAIR_GENDER && !(this.value == null || this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw new InvalidGenderException();
+                    else if (this.label != CriterionName.HISTORY || (this.value == null || this.value.equals("same") || this.value.equals("other"))) throw new InvalidHistoryException();
         }
-        catch (AnimalIncompatibleException | GenderIncompatibleException | HistoryIncompatibleException e ) {
+        catch (InvalidAnimalException | InvalidGenderException | InvalidHistoryException e ) {
             System.out.println(e.getMessage());
             return false;
         }
