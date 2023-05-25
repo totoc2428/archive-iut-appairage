@@ -17,7 +17,7 @@ public class Teenager {
         this.name = name;
         this.forename = forename;
         this.birthDate = birthDate;
-        this.requirements = new HashMap<CriterionName, Criterion>();
+        this.requirements = new HashMap<>();
         this.country = country;
     }
 
@@ -49,51 +49,28 @@ public class Teenager {
         return "Teenager [id=" + id + ", name=" + name + ", forename = "+forename+", requirements=" + requirements + "]";
     }
 
-
     @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + id;
-        result = prime * result + ((name == null) ? 0 : name.hashCode());
-        result = prime * result + ((forename == null) ? 0 : forename.hashCode());
-        result = prime * result + ((birthDate == null) ? 0 : birthDate.hashCode());
-        result = prime * result + ((requirements == null) ? 0 : requirements.hashCode());
-        return result;
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Teenager teenager)) return false;
+
+        if (id != teenager.id) return false;
+        if (!name.equals(teenager.name)) return false;
+        if (!forename.equals(teenager.forename)) return false;
+        if (!birthDate.equals(teenager.birthDate)) return false;
+        if (!requirements.equals(teenager.requirements)) return false;
+        return country == teenager.country;
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj)
-            return true;
-        if (obj == null)
-            return false;
-        if (getClass() != obj.getClass())
-            return false;
-        Teenager other = (Teenager) obj;
-        if (id != other.id)
-            return false;
-        if (name == null) {
-            if (other.name != null)
-                return false;
-        } else if (!name.equals(other.name))
-            return false;
-        if (forename == null) {
-            if (other.forename != null)
-                return false;
-        } else if (!forename.equals(other.forename))
-            return false;
-        if (birthDate == null) {
-            if (other.birthDate != null)
-                return false;
-        } else if (!birthDate.equals(other.birthDate))
-            return false;
-        if (requirements == null) {
-            if (other.requirements != null)
-                return false;
-        } else if (!requirements.equals(other.requirements))
-            return false;
-        return true;
+    public int hashCode() {
+        int result = id;
+        result = 31 * result + name.hashCode();
+        result = 31 * result + forename.hashCode();
+        result = 31 * result + birthDate.hashCode();
+        result = 31 * result + requirements.hashCode();
+        result = 31 * result + country.hashCode();
+        return result;
     }
 
     public void setRequirements(HashMap<CriterionName, Criterion> requirements) {
