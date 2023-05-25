@@ -20,7 +20,7 @@ public class Criterion {
             if ((this.label == CriterionName.GUEST_ANIMAL_ALLERGY || this.label == CriterionName.HOST_HAS_ANIMAL) && (!this.value.equals("yes") && !this.value.equals("no"))) throw new InvalidAnimalException();
             else if (this.label == CriterionName.GENDER && !(this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw  new InvalidGenderException();
             else if (this.label == CriterionName.PAIR_GENDER && !(this.value.equals("") || this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw new InvalidGenderException();
-                    else if (this.label != CriterionName.HISTORY || (this.value.equals("") || this.value.equals("same") || this.value.equals("other"))) throw new InvalidHistoryException();
+            else if (this.label == CriterionName.HISTORY && !( this.value.equals("") || this.value.equals("same") || this.value.equals("other"))) throw new InvalidHistoryException();
         }
         catch (InvalidAnimalException | InvalidGenderException | InvalidHistoryException e ) {
             System.out.println(e.getMessage());

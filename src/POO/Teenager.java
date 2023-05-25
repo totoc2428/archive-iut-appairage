@@ -35,12 +35,12 @@ public class Teenager {
     }
 
     public void purgeInvalidRequirements () {
-        ArrayList<Criterion> tmp = new ArrayList<>();
+        ArrayList<CriterionName> tmp = new ArrayList<>();
         for (Criterion criterion: requirements.values()) {
-            if (!criterion.isValid()) tmp.add(criterion);
+            if (!criterion.isValid()) tmp.add(criterion.getLabel());
         }
-        for (Criterion criterion: tmp) {
-            requirements.remove(criterion.getLabel());
+        for (CriterionName criterion: tmp) {
+            requirements.remove(criterion);
         }
     }
 
