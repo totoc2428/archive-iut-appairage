@@ -10,7 +10,7 @@ public class AffectationUtil {
         ArrayList<String> hostHobbies = new ArrayList<>(List.of(host.getCriterionValue("HOBBIES").split(",")));
         ArrayList<String> visitorHobbies = new ArrayList<>(List.of(visitor.getCriterionValue("HOBBIES").split(",")));
         double res = 0;
-        if (!host.isCompatible(visitor)) res += 999.99;
+        if (!host.compatibleWithGuest(visitor)) res += 999.99;
         for (String hostHobby: hostHobbies) {
             if (visitorHobbies.contains(hostHobby)) res -= 1;
         }

@@ -21,15 +21,17 @@ public class Teenager {
         this.country = country;
     }
 
-    public boolean compatibleWithGuest(Teenager teenager) {
-        boolean compatible = true;
-        for(Criterion criterion: this.requirements.keySet()){
-            if (!criterion.equals(teenager.requirements.get(criterion))) {
-                compatible = false;
-            }
+    public boolean compatibleWithGuest(Teenager teenager){
+        boolean res = true;
+        ArrayList<String> hostFoods = new ArrayList<>(List.of(this.getCriterionValue("HOST_FOOD").split(",")));
+        ArrayList<String> guestFoods = new ArrayList<>(List.of(teenager.getCriterionValue("GUEST_FOOD").split(",")));
+        for (String hostFood: hostFoods) {
+            res = res && !guestFoods.contains(hostFood);
         }
-        return compatible;
-
+        if (this.getCriterionValue("HOST_HAS_ANIMAL").equals("yes") && teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes")) {
+            res = false;
+        }
+        return res;
     }
 
     public void purgeInvalidRequirements () {
@@ -112,27 +114,16 @@ public class Teenager {
     public HashMap<Criterion, String> getRequirements() {
         return requirements;
     }
-    
-    public boolean isCompatible(Teenager teenager){
-        boolean res = true;
-        ArrayList<String> hostFoods = new ArrayList<>(List.of(this.getCriterionValue("HOST_FOOD").split(",")));
-        ArrayList<String> guestFoods = new ArrayList<>(List.of(teenager.getCriterionValue("GUEST_FOOD").split(",")));
-        for (String hostFood: hostFoods) {
-            res = res && !guestFoods.contains(hostFood);
-        }
-        if (this.getCriterionValue("HOST_HAS_ANIMAL").equals("yes") && teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes")) {
-            res = false;
-        }
-        return res;
-    }
 
     public String getCriterionValue (String criterionString) {
-        for (Criterion criterion: this.requirements.keySet()) {
+        for (Criterion criterion : this.requirements.keySet()) {
             if (criterion.getLabel() == CriterionName.valueOf(criterionString))
                 return criterion.getValue();
         }
         return null;
-    public boolean IsFrancais(){//isBaguette
+    }
+
+    public boolean IsFrancais() {//isBaguette
         return this.country == Country.FRANCE;
     }
 }

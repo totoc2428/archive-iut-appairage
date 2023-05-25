@@ -1,5 +1,9 @@
 package POO;
 
+import POO.exception.AnimalIncompatibleException;
+import POO.exception.GenderIncompatibleException;
+import POO.exception.HistoryIncompatibleException;
+
 import java.util.Objects;
 
 public class Criterion {
@@ -18,7 +22,7 @@ public class Criterion {
             else if (this.label == CriterionName.PAIR_GENDER && !(this.value == null || this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw new GenderIncompatibleException();
             else if (this.label != CriterionName.HISTORY || (this.value == null || this.value.equals("same") || this.value.equals("other"))) throw new HistoryIncompatibleException();
         }
-        catch (AnimalIncompatibleException | GenderIncompatibleException | HistoryIncompatibleException  e ) {
+        catch (AnimalIncompatibleException | GenderIncompatibleException | HistoryIncompatibleException e ) {
             System.out.println(e.getMessage());
             return false;
         }
