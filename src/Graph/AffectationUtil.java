@@ -1,20 +1,18 @@
 package Graph;
 
-import POO.CriterionName;
 import POO.Teenager;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class AffectationUtil {
     public static double weight (Teenager host, Teenager visitor) {
-        double res = 0.0;
-        // ArrayList<String> hostHobbies = host.getRequirements().get();
-        // ArrayList<String> visitorHobbies =0;
-        if (!host.compatibleWithGuest(visitor)) res += 9999.9;
-        else {
-            for (String hobby: hostHobbies) {
-                if (visitorHobbies.contains(hobby)) res -= 1.0;
-            }
+        ArrayList<String> hostHobbies = new ArrayList<>(List.of(host.getCriterionValue("HOBBIES").split(",")));
+        ArrayList<String> visitorHobbies = new ArrayList<>(List.of(visitor.getCriterionValue("HOBBIES").split(",")));
+        double res = 0;
+        if (!host.compatibleWithGuest(visitor)) res += 999.99;
+        for (String hostHobby: hostHobbies) {
+            if (visitorHobbies.contains(hostHobby)) res -= 1;
         }
         return res;
     }

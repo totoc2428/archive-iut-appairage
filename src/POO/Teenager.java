@@ -3,6 +3,7 @@ package POO;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class Teenager {
     private int id;
@@ -20,27 +21,17 @@ public class Teenager {
         this.country = country;
     }
 
-    public boolean compatibleWithGuest(Teenager teenager) {
-        boolean compatible = true;
-        boolean hcompatible = true;
-        for(Criterion criterion: this.requirements.keySet()){
-            if (!criterion.getValue().equals(teenager.getRequirements().get(criterion))) {
-                compatible = false;
-            }
-            if(criterion.getLabel() == CriterionName.HOBBIES && (this.IsFrancais() || teenager.IsFrancais())){
-                hcompatible = false;
-                for(String c : criterion.getValue().split(",")){
-                    for(String d : teenager.getRequirements().get(criterion).split(",")){
-                        if(c.equals(d)){
-                            hcompatible = true;
-                            break;
-                        }
-                    }
-                }
-            } 
+    public boolean compatibleWithGuest(Teenager teenager){
+        boolean res = true;
+        ArrayList<String> hostFoods = new ArrayList<>(List.of(this.getCriterionValue("HOST_FOOD").split(",")));
+        ArrayList<String> guestFoods = new ArrayList<>(List.of(teenager.getCriterionValue("GUEST_FOOD").split(",")));
+        for (String hostFood: hostFoods) {
+            res = res && !guestFoods.contains(hostFood);
         }
-        return compatible && hcompatible;
-
+        if (this.getCriterionValue("HOST_HAS_ANIMAL").equals("yes") && teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes")) {
+            res = false;
+        }
+        return res;
     }
 
     public void purgeInvalidRequirements () {
@@ -53,12 +44,11 @@ public class Teenager {
         }
     }
 
-
     @Override
     public String toString() {
         return "Teenager [id=" + id + ", name=" + name + ", requirements=" + requirements + "]";
     }
-    
+
 
     @Override
     public int hashCode() {
@@ -124,7 +114,16 @@ public class Teenager {
     public HashMap<Criterion, String> getRequirements() {
         return requirements;
     }
-    public boolean IsFrancais(){//isBaguette
+
+    public String getCriterionValue (String criterionString) {
+        for (Criterion criterion : this.requirements.keySet()) {
+            if (criterion.getLabel() == CriterionName.valueOf(criterionString))
+                return criterion.getValue();
+        }
+        return null;
+    }
+
+    public boolean IsFrancais() {//isBaguette
         return this.country == Country.FRANCE;
     }
 }
