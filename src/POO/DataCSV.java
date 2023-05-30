@@ -8,6 +8,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
 
+import POO.exception.data.DataNotFoundException;
+
 
 public class DataCSV {
     private final String SEPARATEUR = ";";
@@ -39,9 +41,10 @@ public class DataCSV {
         }
         catch(FileNotFoundException e){
             e.printStackTrace();
-            System.out.println("File not Found");
+            new DataNotFoundException();
         } catch (IOException e) {
             e.printStackTrace();
+            new DataNotFoundException();
         }
 
     }
@@ -74,7 +77,7 @@ public class DataCSV {
         for(String str : this.ORDERLIST){
             firstline += str + ";";
         }
-        firstline = firstline.substring(0, firstline.length());
+        firstline = firstline.substring(0, firstline.length()-1);
         linetab.add(firstline);
         for(Teenager teen : teenagers){
             String hobbies = teen.getRequirements().get(CriterionName.HOBBIES) != null ? teen.getRequirements().get(CriterionName.HOBBIES).getValue() +";" :  ";";
@@ -100,6 +103,7 @@ public class DataCSV {
             fileWriter.close();
         } catch (IOException e) {            
             e.printStackTrace();
+            new DataNotFoundException();
         }
     }
 
