@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
 
@@ -66,6 +67,40 @@ public class DataCSV {
         }
         
         return teenagerslList;
+    }
+    public void Write(ArrayList<Teenager> teenagers){
+        ArrayList<String> linetab = new ArrayList<String>();
+        String firstline = "FORENAME;NAME;COUNTRY;BIRTH_DATE;";
+        for(String str : this.ORDERLIST){
+            firstline += str + ";";
+        }
+        firstline = firstline.substring(0, firstline.length());
+        linetab.add(firstline);
+        for(Teenager teen : teenagers){
+            String hobbies = teen.getRequirements().get(CriterionName.HOBBIES) != null ? teen.getRequirements().get(CriterionName.HOBBIES).getValue() +";" :  ";";
+            String gestAnimalAllergy = teen.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY) != null ? teen.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue() + ";" : ";";
+            String hostHasAnimal = teen.getRequirements().get(CriterionName.HOST_HAS_ANIMAL) != null ? teen.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue() + ";" : ";";
+            String guestFood= teen.getRequirements().get(CriterionName.GUEST_FOOD) != null ? teen.getRequirements().get(CriterionName.GUEST_FOOD).getValue() +";" : ";";
+            String hostFood= teen.getRequirements().get(CriterionName.HOST_FOOD) != null ? teen.getRequirements().get(CriterionName.HOST_FOOD).getValue() +";" : ";";
+            String gender= teen.getRequirements().get(CriterionName.GENDER) != null ? teen.getRequirements().get(CriterionName.GENDER).getValue() +";" : ";";
+            String pairGender= teen.getRequirements().get(CriterionName.PAIR_GENDER) != null ? teen.getRequirements().get(CriterionName.PAIR_GENDER).getValue() +";" : ";";
+            String history = teen.getRequirements().get(CriterionName.HISTORY) != null ? teen.getRequirements().get(CriterionName.HISTORY).getValue() : "";
+            
+            String data = teen.getForename() + ";" + teen.getName() + ";" + teen.getCountry() + ";"
+             + teen.getBirthDate() + ";" + hobbies + gestAnimalAllergy+ hostHasAnimal+ guestFood 
+             + hostFood + gender + pairGender + history;
+            linetab.add(data);
+        }
+        try (FileWriter fileWriter = new FileWriter(this.fileName)) {
+            
+            for(String line : linetab){
+                fileWriter.write(line);
+                fileWriter.write("\n");
+            }
+            fileWriter.close();
+        } catch (IOException e) {            
+            e.printStackTrace();
+        }
     }
 
 }

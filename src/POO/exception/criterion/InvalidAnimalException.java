@@ -1,4 +1,4 @@
-package POO.exception;
+package POO.exception.criterion;
 
 public class InvalidAnimalException extends Exception {
     public InvalidAnimalException(){

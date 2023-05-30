@@ -118,6 +118,9 @@ public class Teenager {
     public String getCriterionValue (String criterionString) {
         return this.requirements.get(CriterionName.valueOf(criterionString)).getValue();
     }
+    public String getName() {
+        return name;
+    }
 
     public boolean IsFrancais() {//isBaguette
         return this.country == Country.FRANCE;

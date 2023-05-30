@@ -1,4 +1,4 @@
-package POO.exception;
+package POO.exception.criterion;
 
 public class InvalidGenderException extends Exception {
     public InvalidGenderException(){
