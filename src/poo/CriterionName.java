@@ -1,4 +1,4 @@
-package POO;
+package poo;
 
 public enum CriterionName {
     GUEST_ANIMAL_ALLERGY ('B'), HOST_HAS_ANIMAL ('B'),

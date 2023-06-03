@@ -1,4 +1,4 @@
-package POO.exception.data;
+package poo.exception.data;
 
 public class DataNotFoundException extends Exception {
     public DataNotFoundException(){

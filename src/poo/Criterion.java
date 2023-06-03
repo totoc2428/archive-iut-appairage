@@ -1,8 +1,8 @@
-package POO;
+package poo;
 
-import POO.exception.criterion.InvalidAnimalException;
-import POO.exception.criterion.InvalidGenderException;
-import POO.exception.criterion.InvalidHistoryException;
+import poo.exception.criterion.InvalidAnimalException;
+import poo.exception.criterion.InvalidGenderException;
+import poo.exception.criterion.InvalidHistoryException;
 
 import java.util.Objects;
 

@@ -1,4 +1,4 @@
-package POO;
+package poo;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -9,7 +9,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
 
-import POO.exception.data.DataNotFoundException;
+import poo.exception.data.DataNotFoundException;
 
 public class DataCSV {
     private final String SEPARATEUR = ";";
