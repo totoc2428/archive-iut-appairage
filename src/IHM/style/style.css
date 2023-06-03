@@ -1,0 +1,45 @@
+.light-mode {}
+
+.dark-mode {}
+
+
+.button {
+    -fx-background-color: #f5f5f5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 10, 0, 0, 0);
+    -fx-background-radius: 5;
+
+}
+
+.button:hover {
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 10, 0, 0, 0);
+    -fx-cursor: hand;
+
+}
+
+.button:pressed {
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.125), 10, 0, 0, 0);
+
+}
+
+
+Pane {
+    -fx-background-color: #f5f5f5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 10, 0, 0, 0);
+    -fx-background-radius: 5;
+}
+
+
+TextField,
+ChoiceBox {
+    -fx-background-color: #f5f5f5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 10, 0, 0, 0);
+    -fx-background-radius: 5;
+}
+
+columns {
+    -fx-background-color: #f5f5f5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 10, 0, 0, 0);
+    -fx-background-radius: 5;
+}
