@@ -1,4 +1,5 @@
 package POO;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.io.BufferedReader;
@@ -10,36 +11,36 @@ import java.util.HashMap;
 
 import POO.exception.data.DataNotFoundException;
 
-
 public class DataCSV {
     private final String SEPARATEUR = ";";
-    private final String[] ORDERLIST = new String[]{"HOBBIES","GUEST_ANIMAL_ALLERGY","HOST_HAS_ANIMAL","GUEST_FOOD","HOST_FOOD","GENDER","PAIR_GENDER","HISTORY"};
+    private final String[] ORDERLIST = new String[] { "HOBBIES", "GUEST_ANIMAL_ALLERGY", "HOST_HAS_ANIMAL",
+            "GUEST_FOOD", "HOST_FOOD", "GENDER", "PAIR_GENDER", "HISTORY" };
     private String fileName;
     private ArrayList<ArrayList<String>> tab;
-     
-    public DataCSV(String fileName){
+
+    public DataCSV(String fileName) {
         this.fileName = fileName;
         this.tab = new ArrayList<ArrayList<String>>();
         this.load();
     }
-    public void load(){
+
+    public void load() {
         String line = " ";
-        try{
+        try {
             try (BufferedReader br = new BufferedReader(new FileReader(this.fileName))) {
-                while( ( line =br.readLine() ) !=null ){
+                while ((line = br.readLine()) != null) {
                     ArrayList<String> arrayLigne = new ArrayList<String>();
                     String[] tabline = line.split(SEPARATEUR);
-                    for(int i = 0; tabline.length > i; i++){
+                    for (int i = 0; tabline.length > i; i++) {
                         arrayLigne.add(i, tabline[i]);
                     }
                     this.tab.add(arrayLigne);
-                                    
+
                 }
                 this.tab.remove(0);
                 br.close();
             }
-        }
-        catch(FileNotFoundException e){
+        } catch (FileNotFoundException e) {
             e.printStackTrace();
             new DataNotFoundException();
         } catch (IOException e) {
@@ -48,60 +49,81 @@ public class DataCSV {
         }
 
     }
+
     @Override
     public String toString() {
-        return "DataCSV [SEPARATEUR=" + SEPARATEUR + ", fileName=" + fileName + ", =" +  tab.toString() + "]";
+        return "DataCSV [SEPARATEUR=" + SEPARATEUR + ", fileName=" + fileName + ", =" + tab.toString() + "]";
     }
+
     public ArrayList<ArrayList<String>> getTab() {
         return this.tab;
     }
-    public ArrayList<Teenager> toTeenagers(){
+
+    public ArrayList<Teenager> toTeenagers() {
         ArrayList<Teenager> teenagerslList = new ArrayList<Teenager>();
         for (int i = 0; i < tab.size(); i++) {
-            Teenager teen = new Teenager(i, tab.get(i).get(1),tab.get(i).get(0),LocalDate.parse(tab.get(i).get(3)),Country.valueOf(tab.get(i).get(2)));
+            Teenager teen = new Teenager(i, tab.get(i).get(1), tab.get(i).get(0), LocalDate.parse(tab.get(i).get(3)),
+                    Country.valueOf(tab.get(i).get(2)));
             HashMap<CriterionName, Criterion> requirements = new HashMap<CriterionName, Criterion>();
 
-            for(int j = 0 ; j < tab.get(i).size()-4; j++){          
-                Criterion c = new Criterion(tab.get(i).get(j+4),ORDERLIST[j] );
-                requirements.put(CriterionName.valueOf(ORDERLIST[j]),c);
+            for (int j = 0; j < tab.get(i).size() - 4; j++) {
+                Criterion c = new Criterion(tab.get(i).get(j + 4), ORDERLIST[j]);
+                requirements.put(CriterionName.valueOf(ORDERLIST[j]), c);
             }
             teen.setRequirements(requirements);
             teenagerslList.add(teen);
         }
-        
+
         return teenagerslList;
     }
-    public void Write(ArrayList<Teenager> teenagers){
+
+    public void Write(ArrayList<Teenager> teenagers) {
         ArrayList<String> linetab = new ArrayList<String>();
         String firstline = "FORENAME;NAME;COUNTRY;BIRTH_DATE;";
-        for(String str : this.ORDERLIST){
+        for (String str : this.ORDERLIST) {
             firstline += str + ";";
         }
-        firstline = firstline.substring(0, firstline.length()-1);
+        firstline = firstline.substring(0, firstline.length() - 1);
         linetab.add(firstline);
-        for(Teenager teen : teenagers){
-            String hobbies = teen.getRequirements().get(CriterionName.HOBBIES) != null ? teen.getRequirements().get(CriterionName.HOBBIES).getValue() +";" :  ";";
-            String gestAnimalAllergy = teen.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY) != null ? teen.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue() + ";" : ";";
-            String hostHasAnimal = teen.getRequirements().get(CriterionName.HOST_HAS_ANIMAL) != null ? teen.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue() + ";" : ";";
-            String guestFood= teen.getRequirements().get(CriterionName.GUEST_FOOD) != null ? teen.getRequirements().get(CriterionName.GUEST_FOOD).getValue() +";" : ";";
-            String hostFood= teen.getRequirements().get(CriterionName.HOST_FOOD) != null ? teen.getRequirements().get(CriterionName.HOST_FOOD).getValue() +";" : ";";
-            String gender= teen.getRequirements().get(CriterionName.GENDER) != null ? teen.getRequirements().get(CriterionName.GENDER).getValue() +";" : ";";
-            String pairGender= teen.getRequirements().get(CriterionName.PAIR_GENDER) != null ? teen.getRequirements().get(CriterionName.PAIR_GENDER).getValue() +";" : ";";
-            String history = teen.getRequirements().get(CriterionName.HISTORY) != null ? teen.getRequirements().get(CriterionName.HISTORY).getValue() : "";
-            
+        for (Teenager teen : teenagers) {
+            String hobbies = teen.getRequirements().get(CriterionName.HOBBIES) != null
+                    ? teen.getRequirements().get(CriterionName.HOBBIES).getValue() + ";"
+                    : ";";
+            String gestAnimalAllergy = teen.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY) != null
+                    ? teen.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue() + ";"
+                    : ";";
+            String hostHasAnimal = teen.getRequirements().get(CriterionName.HOST_HAS_ANIMAL) != null
+                    ? teen.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue() + ";"
+                    : ";";
+            String guestFood = teen.getRequirements().get(CriterionName.GUEST_FOOD) != null
+                    ? teen.getRequirements().get(CriterionName.GUEST_FOOD).getValue() + ";"
+                    : ";";
+            String hostFood = teen.getRequirements().get(CriterionName.HOST_FOOD) != null
+                    ? teen.getRequirements().get(CriterionName.HOST_FOOD).getValue() + ";"
+                    : ";";
+            String gender = teen.getRequirements().get(CriterionName.GENDER) != null
+                    ? teen.getRequirements().get(CriterionName.GENDER).getValue() + ";"
+                    : ";";
+            String pairGender = teen.getRequirements().get(CriterionName.PAIR_GENDER) != null
+                    ? teen.getRequirements().get(CriterionName.PAIR_GENDER).getValue() + ";"
+                    : ";";
+            String history = teen.getRequirements().get(CriterionName.HISTORY) != null
+                    ? teen.getRequirements().get(CriterionName.HISTORY).getValue()
+                    : "";
+
             String data = teen.getForename() + ";" + teen.getName() + ";" + teen.getCountry() + ";"
-             + teen.getBirthDate() + ";" + hobbies + gestAnimalAllergy+ hostHasAnimal+ guestFood 
-             + hostFood + gender + pairGender + history;
+                    + teen.getBirthDate() + ";" + hobbies + gestAnimalAllergy + hostHasAnimal + guestFood
+                    + hostFood + gender + pairGender + history;
             linetab.add(data);
         }
         try (FileWriter fileWriter = new FileWriter(this.fileName)) {
-            
-            for(String line : linetab){
+
+            for (String line : linetab) {
                 fileWriter.write(line);
                 fileWriter.write("\n");
             }
             fileWriter.close();
-        } catch (IOException e) {            
+        } catch (IOException e) {
             e.printStackTrace();
             new DataNotFoundException();
         }

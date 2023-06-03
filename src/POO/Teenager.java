@@ -12,6 +12,7 @@ public class Teenager {
     private LocalDate birthDate;
     private HashMap<CriterionName, Criterion> requirements;
     private Country country;
+
     public Teenager(int id, String name, String forename, LocalDate birthDate, Country country) {
         this.id = id;
         this.name = name;
@@ -21,44 +22,54 @@ public class Teenager {
         this.country = country;
     }
 
-    public boolean compatibleWithGuest(Teenager teenager){
+    public boolean compatibleWithGuest(Teenager teenager) {
         boolean res = true;
         ArrayList<String> hostFoods = new ArrayList<>(List.of(this.getCriterionValue("HOST_FOOD").split(",")));
         ArrayList<String> guestFoods = new ArrayList<>(List.of(teenager.getCriterionValue("GUEST_FOOD").split(",")));
-        for (String hostFood: hostFoods) {
+        for (String hostFood : hostFoods) {
             res = res && !guestFoods.contains(hostFood);
         }
-        if (this.getCriterionValue("HOST_HAS_ANIMAL").equals("yes") && teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes")) {
+        if (this.getCriterionValue("HOST_HAS_ANIMAL").equals("yes")
+                && teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes")) {
             res = false;
         }
         return res;
     }
 
-    public void purgeInvalidRequirements () {
+    public void purgeInvalidRequirements() {
         ArrayList<CriterionName> tmp = new ArrayList<>();
-        for (Criterion criterion: requirements.values()) {
-            if (!criterion.isValid()) tmp.add(criterion.getLabel());
+        for (Criterion criterion : requirements.values()) {
+            if (!criterion.isValid())
+                tmp.add(criterion.getLabel());
         }
-        for (CriterionName criterion: tmp) {
+        for (CriterionName criterion : tmp) {
             requirements.remove(criterion);
         }
     }
 
     @Override
     public String toString() {
-        return "Teenager [id=" + id + ", name=" + name + ", forename = "+forename+", requirements=" + requirements + "]";
+        return "Teenager [id=" + id + ", name=" + name + ", forename = " + forename + ", requirements=" + requirements
+                + "]";
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Teenager teenager)) return false;
+        if (this == o)
+            return true;
+        if (!(o instanceof Teenager teenager))
+            return false;
 
-        if (id != teenager.id) return false;
-        if (!name.equals(teenager.name)) return false;
-        if (!forename.equals(teenager.forename)) return false;
-        if (!birthDate.equals(teenager.birthDate)) return false;
-        if (!requirements.equals(teenager.requirements)) return false;
+        if (id != teenager.id)
+            return false;
+        if (!name.equals(teenager.name))
+            return false;
+        if (!forename.equals(teenager.forename))
+            return false;
+        if (!birthDate.equals(teenager.birthDate))
+            return false;
+        if (!requirements.equals(teenager.requirements))
+            return false;
         return country == teenager.country;
     }
 
@@ -85,21 +96,24 @@ public class Teenager {
     public String getForename() {
         return forename;
     }
+
     public Country getCountry() {
         return country;
     }
+
     public HashMap<CriterionName, Criterion> getRequirements() {
         return requirements;
     }
 
-    public String getCriterionValue (String criterionString) {
+    public String getCriterionValue(String criterionString) {
         return this.requirements.get(CriterionName.valueOf(criterionString)).getValue();
     }
+
     public String getName() {
         return name;
     }
 
-    public boolean IsFrancais() {//isBaguette
+    public boolean IsFrancais() {// isBaguette
         return this.country == Country.FRANCE;
     }
 }
