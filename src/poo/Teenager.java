@@ -1,4 +1,4 @@
-package POO;
+package poo;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

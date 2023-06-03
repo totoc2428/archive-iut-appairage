@@ -1,4 +1,4 @@
-package POO;
+package poo;
 
 
 /*Import en salle TP */

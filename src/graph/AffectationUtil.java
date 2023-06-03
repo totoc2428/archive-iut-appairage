@@ -1,6 +1,6 @@
-package Graph;
+package graph;
 
-import POO.Teenager;
+import poo.Teenager;
 
 import java.util.ArrayList;
 import java.util.List;
