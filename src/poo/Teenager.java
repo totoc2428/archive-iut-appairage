@@ -106,7 +106,11 @@ public class Teenager {
     }
 
     public String getCriterionValue(String criterionString) {
-        return this.requirements.get(CriterionName.valueOf(criterionString)).getValue();
+        return this.requirements.get(CriterionName.valueOf(criterionString.toUpperCase())).getValue();
+    }
+
+    public String getCriterionValue(CriterionName criterionName) {
+        return this.requirements.get(criterionName).getValue();
     }
 
     public String getName() {
