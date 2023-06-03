@@ -18,12 +18,21 @@ public class DataCSV {
     private String fileName;
     private ArrayList<ArrayList<String>> tab;
 
+    /**
+     * the methods of constructor data CSV
+     * 
+     * @param fileName
+     */
     public DataCSV(String fileName) {
         this.fileName = fileName;
         this.tab = new ArrayList<ArrayList<String>>();
         this.load();
     }
 
+    /**
+     * the method to load a csv file and update the tab atribut with the data save
+     * in the csv file.
+     */
     public void load() {
         String line = " ";
         try {
@@ -59,6 +68,11 @@ public class DataCSV {
         return this.tab;
     }
 
+    /**
+     * Transform the string value on type teenager updated with all.
+     * 
+     * @return ArrayList<Teenager>
+     */
     public ArrayList<Teenager> toTeenagers() {
         ArrayList<Teenager> teenagerslList = new ArrayList<Teenager>();
         for (int i = 0; i < tab.size(); i++) {
@@ -77,6 +91,12 @@ public class DataCSV {
         return teenagerslList;
     }
 
+    /**
+     * Write in a file the ArrayList<Teenager> paramater in the specified file name.
+     * This methods OVERWRITE the file.
+     * 
+     * @param teenagers
+     */
     public void Write(ArrayList<Teenager> teenagers) {
         ArrayList<String> linetab = new ArrayList<String>();
         String firstline = "FORENAME;NAME;COUNTRY;BIRTH_DATE;";

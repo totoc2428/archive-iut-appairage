@@ -13,6 +13,15 @@ public class Teenager {
     private HashMap<CriterionName, Criterion> requirements;
     private Country country;
 
+    /**
+     * Constructor of type Teenager :
+     * 
+     * @param id
+     * @param name
+     * @param forename
+     * @param birthDate
+     * @param country
+     */
     public Teenager(int id, String name, String forename, LocalDate birthDate, Country country) {
         this.id = id;
         this.name = name;
@@ -22,6 +31,13 @@ public class Teenager {
         this.country = country;
     }
 
+    /**
+     * Return a boolean : the value of the teenager paramater with the instance of
+     * the teenager and if the criterion of the two teenager are compatible.
+     * 
+     * @param teenager
+     * @return boolean ? true is compatible with the gest false esle.
+     */
     public boolean compatibleWithGuest(Teenager teenager) {
         boolean res = true;
         ArrayList<String> hostFoods = new ArrayList<>(List.of(this.getCriterionValue("HOST_FOOD").split(",")));
@@ -33,9 +49,16 @@ public class Teenager {
                 && teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes")) {
             res = false;
         }
-        return res;
+        return (res && !equals(teenager));
     }
 
+    /**
+     * Purge invalid requirements of the hasmap requirements. If the specified value
+     * of requirements mismatch with the value of specified type CriterionName the
+     * criterion key (Criterion name) and his value is removed.
+     * 
+     * @return void
+     */
     public void purgeInvalidRequirements() {
         ArrayList<CriterionName> tmp = new ArrayList<>();
         for (Criterion criterion : requirements.values()) {
@@ -84,6 +107,12 @@ public class Teenager {
         return result;
     }
 
+    /**
+     * The methods to set requirements of the Teenager instance. This method will be
+     * automaticlly call the public void method purgeInvalidRequirements()
+     * 
+     * @param requirements
+     */
     public void setRequirements(HashMap<CriterionName, Criterion> requirements) {
         this.requirements = requirements;
         this.purgeInvalidRequirements();
@@ -113,7 +142,10 @@ public class Teenager {
         return name;
     }
 
-    public boolean IsFrancais() {// isBaguette
+    /**
+     * @return boolean ? true if the Teenager instance is French or false if is not.
+     */
+    public boolean IsFrancais() {
         return this.country == Country.FRANCE;
     }
 }

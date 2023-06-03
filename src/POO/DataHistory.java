@@ -7,6 +7,14 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public class DataHistory {
+    /**
+     * Write from a Teeanger type and file to a binaryfile saved as <filename>
+     * value.
+     * 
+     * @param teenager
+     * @param fileName
+     * @return void
+     */
     public static void Write(Teenager teenager, String fileName) {
         try (FileOutputStream fileOut = new FileOutputStream(fileName);
                 ObjectOutputStream out = new ObjectOutputStream(fileOut)) {
@@ -17,6 +25,13 @@ public class DataHistory {
         }
     }
 
+    /**
+     * Read from a binary file (filename) to Teenager type.
+     * 
+     * @param filename
+     * @return Teenager of the specified file or null if the try fail
+     * 
+     */
     public static Teenager Read(String filename) {
         try (FileInputStream fileIn = new FileInputStream("serialized.obj");
                 ObjectInputStream in = new ObjectInputStream(fileIn)) {
