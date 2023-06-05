@@ -2,6 +2,8 @@ package poo;
 
 import java.util.ArrayList;
 
+import poo.data.DataCSV;
+
 public class Platform {
     public static void main(String[] args) {
         DataCSV databrut = new DataCSV(

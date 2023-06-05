@@ -1,4 +1,4 @@
-package poo;
+package poo.data;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -9,6 +9,10 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
 
+import poo.Country;
+import poo.Criterion;
+import poo.CriterionName;
+import poo.Teenager;
 import poo.exception.data.DataNotFoundException;
 
 public class DataCSV {

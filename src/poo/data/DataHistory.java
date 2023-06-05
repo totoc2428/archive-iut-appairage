@@ -1,10 +1,12 @@
-package poo;
+package poo.data;
 
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+
+import poo.Teenager;
 
 public class DataHistory {
     /**
@@ -34,8 +36,8 @@ public class DataHistory {
      */
     public static Teenager Read(String filename) {
         try (FileInputStream fileIn = new FileInputStream("serialized.obj");
-             ObjectInputStream in = new ObjectInputStream(fileIn)) {
-                Teenager teenager = (Teenager) in.readObject(); // Désérialisation de l'objet
+                ObjectInputStream in = new ObjectInputStream(fileIn)) {
+            Teenager teenager = (Teenager) in.readObject(); // Désérialisation de l'objet
             return teenager;
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
