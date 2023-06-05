@@ -7,7 +7,7 @@ public class HistoryManager {
         return DataHistory.Read(teenager.getForename() + teenager.getName());
     }
 
-    public static void add(Teenager teenager, Teenager gest) {
-        DataHistory.Write(gest, teenager.getForename() + teenager.getName());
+    public static void add(Teenager teenager, Teenager guest) {
+        DataHistory.Write(guest, teenager.getForename() + teenager.getName());
     }
 }

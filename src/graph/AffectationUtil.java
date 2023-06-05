@@ -1,6 +1,7 @@
 package graph;
 
 import poo.CriterionName;
+import poo.HistoryManager;
 import poo.Teenager;
 
 import java.util.ArrayList;
@@ -38,9 +39,17 @@ public class AffectationUtil {
         if (host.getCriterionValue(CriterionName.GENDER).equals(visitor.getCriterionValue(CriterionName.PAIR_GENDER))
                 && host.getCriterionValue(CriterionName.PAIR_GENDER)
                         .equals(visitor.getCriterionValue(CriterionName.GENDER))) {
-            res -= 10;
+            res -= 5;
         } else {
-            res += 10;
+            res += 5;
+        }
+
+        if (HistoryManager.Retrieve(host).equals(visitor)) {
+            if (host.getCriterionValue(CriterionName.HISTORY).equals("same") && visitor.getCriterionValue(CriterionName.HISTORY).equals("same")) {
+                res -= 10;
+            } else if (host.getCriterionValue(CriterionName.HISTORY).equals("other") || visitor.getCriterionValue(CriterionName.HISTORY).equals("other")) {
+                res +=10;
+            }
         }
 
         return res;

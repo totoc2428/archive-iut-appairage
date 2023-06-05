@@ -1,5 +1,7 @@
 package poo;
 
+import poo.data.DataCSV;
+
 import java.util.ArrayList;
 
 import poo.data.DataCSV;
