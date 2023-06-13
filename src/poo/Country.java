@@ -7,17 +7,51 @@ public enum Country {
     /**
      * France country.
      */
-    FRANCE,
+    FRANCE("\uD83C\uDDEB\uD83C\uDDF7", "France"),
     /**
      * Italy country.
      */
-    ITALY,
+    ITALY("\uD83C\uDDEE\uD83C\uDDF9", "Italie"),
     /**
      * Germany country.
      */
-    GERMANY,
+    GERMANY("\uD83C\uDDE9\uD83C\uDDEA", "Allemagne"),
     /**
      * Spain country.
      */
-    SPAIN
+    SPAIN("\uD83C\uDDEA\uD83C\uDDF8", "Espagne");
+
+    private String emoji;
+    private String frenchValue;
+
+    private Country(String emoji, String frenchValue) {
+        this.emoji = emoji;
+        this.frenchValue = frenchValue;
+    }
+
+    public String getEmoji() {
+        return emoji;
+    }
+
+    public String getFrenchValue() {
+        return frenchValue;
+    }
+
+    public static String emojiToFrenchValue(String emoji) {
+        for (Country c : Country.values()) {
+            if (c.getEmoji().equals(emoji)) {
+                return c.getFrenchValue();
+            }
+        }
+        return null;
+    }
+
+    public static String frenchValueToemoji(String frenchValue) {
+        for (Country c : Country.values()) {
+            if (c.getFrenchValue().equals(frenchValue)) {
+                return c.getEmoji();
+            }
+        }
+        return null;
+    }
 }

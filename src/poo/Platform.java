@@ -3,14 +3,13 @@ package poo;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
+import java.util.Map.Entry;
 
-import javax.swing.text.View;
-
+import ihm.TeenRow;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -18,24 +17,27 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseButton;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import poo.data.DataCSV;
+import poo.exception.search.AffectedNotFound;
+import poo.exception.search.TeenNotFound;
 
 public class Platform extends Application {
     private ArrayList<Teenager> teenagers;
     private HashMap<Teenager, Teenager> affectation = new HashMap<Teenager, Teenager>();
-    private HashMap<Teenager, Teenager> history;
+    private HashMap<Teenager, Teenager> history = new HashMap<Teenager, Teenager>();
+    private HashMap<Teenager, Teenager> nonAffectable = new HashMap<Teenager, Teenager>();
+    Parent root;
     private FXMLLoader loader = new FXMLLoader();
     private java.net.URL fxmlFileUrl = getClass().getResource("main.fxml");
-
-    public void init() {
-
-    }
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -44,13 +46,33 @@ public class Platform extends Application {
             System.exit(-1);
         }
         loader.setLocation(fxmlFileUrl);
-        Parent root = loader.load();
+        root = loader.load();
+        root.setStyle("-fx-font-family: 'Noto Color Emoji';");
 
         Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.setTitle("SAÉ2.01|2.02|Logiciel d'attribution de pairs");
         stage.show();
         select();
+        ChoiceBox viewCountrySelection = (ChoiceBox) loader.getNamespace().get("viewCountrySelection");
+        viewCountrySelection.getItems().add(Country.FRANCE.getFrenchValue());
+        viewCountrySelection.getItems().add(Country.GERMANY.getFrenchValue());
+        viewCountrySelection.getItems().add(Country.ITALY.getFrenchValue());
+        viewCountrySelection.getItems().add(Country.SPAIN.getFrenchValue());
+        ChoiceBox viewCountryAffectedSelection = (ChoiceBox) loader.getNamespace().get("viewCountryAffectedSelection");
+        viewCountryAffectedSelection.getItems().add(Country.FRANCE.getFrenchValue());
+        viewCountryAffectedSelection.getItems().add(Country.GERMANY.getFrenchValue());
+        viewCountryAffectedSelection.getItems().add(Country.ITALY.getFrenchValue());
+        viewCountryAffectedSelection.getItems().add(Country.SPAIN.getFrenchValue());
+        ChoiceBox searchNationalitySelection = (ChoiceBox) loader.getNamespace().get("searchNationalitySelection");
+        searchNationalitySelection.getItems().add(Country.FRANCE.getFrenchValue());
+        searchNationalitySelection.getItems().add(Country.GERMANY.getFrenchValue());
+        searchNationalitySelection.getItems().add(Country.ITALY.getFrenchValue());
+        searchNationalitySelection.getItems().add(Country.SPAIN.getFrenchValue());
+
+        viewCountrySelection.setValue("France");
+        viewCountryAffectedSelection.setValue("Allemagne");
+        searchNationalitySelection.setValue("France");
 
     }
 
@@ -83,8 +105,8 @@ public class Platform extends Application {
                 importationTextValue.setText("Lecture du fichier ...");
                 if (teenagers != null) {
                     teenagers = new DataCSV(selectionAdressBarInput.getText()).toTeenagers();
-                    for (Teenager t : teenagers) {/// A changer avec le graphe @Pierre
-                        affectation.put(t, t);
+                    for (int i = 1; i < teenagers.size(); i++) {/// A changer avec le graphe @Pierre
+                        affectation.put(teenagers.get(i), teenagers.get(i - 1));
                     }
                     importationProgressBar.setProgress(1);
                     importationProgressBarValue.setText(importationProgressBar.getProgress() * 100 + "%");
@@ -97,7 +119,7 @@ public class Platform extends Application {
                 }
             } else {
                 importationProgressBar.setStyle("-fx-accent: red;");
-                importationTextValue.setText("Erreur : le répertoire spécifier est vide.");
+                new TeenNotFound();
             }
         });
 
@@ -105,7 +127,118 @@ public class Platform extends Application {
 
     public void view() {
         System.out.println("début de view");
-        TableView viewTab = ((TableView) loader.getNamespace().get("viewTab"));
+        TableView viewTab = (TableView) loader.getNamespace().get("viewTab");
+
+        Button viewMainButton = (Button) loader.getNamespace().get("viewMainButton");
+        Button viewPriorityDefaultInit = (Button) loader.getNamespace().get("viewPriorityDefaultInit");
+
+        TabPane windowTab = (TabPane) loader.getNamespace().get("windowTab");
+        Tab searchTab = (Tab) loader.getNamespace().get("searchTab");
+
+        ChoiceBox viewCountrySelection = (ChoiceBox) loader.getNamespace().get("viewCountrySelection");
+        ChoiceBox viewCountryAffectedSelection = (ChoiceBox) loader.getNamespace().get("viewCountryAffectedSelection");
+
+        ObservableList<TeenRow> data = FXCollections.observableArrayList();
+        UpdateTab(viewTab, data);
+        viewTab.setOnMouseClicked(event -> {
+            if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
+                if (viewTab.getSelectionModel().getSelectedItem() != null) {
+                    TeenRow selectedTeen = (TeenRow) viewTab.getSelectionModel().getSelectedItem();
+                    search(selectedTeen.getName(), selectedTeen.getForeName(), selectedTeen.getCountry());
+                    windowTab.getSelectionModel().select(searchTab);
+                }
+            }
+        });
+        viewMainButton.setOnAction(event -> {
+            // La méthode de @Pierre;
+            data.clear();
+            UpdateTab(viewTab, data);
+            viewTab.refresh();
+        });
+        viewPriorityDefaultInit.setOnAction(event -> {
+            viewCountrySelection.setValue("France");
+            viewCountrySelection.setValue("Allemagne");
+        });
+
+    }
+
+    public void search(String name, String forename, String country) {
+        TextField searchNameInput = (TextField) loader.getNamespace().get("searchNameInput");
+        TextField searchFirstNameInput = (TextField) loader.getNamespace().get("searchFirstNameInput");
+        ChoiceBox searchNationalitySelection = (ChoiceBox) loader.getNamespace().get("searchNationalitySelection");
+
+        Button searchMainButton = (Button) loader.getNamespace().get("searchMainButton");
+
+        Button searchBreakButton = (Button) loader.getNamespace().get("searchBreakButton");
+        Button searchNotAssignable = (Button) loader.getNamespace().get("searchNotAssignable");
+
+        Button searchEditButton = (Button) loader.getNamespace().get("searchEditButton");
+
+        TabPane windowTab = (TabPane) loader.getNamespace().get("windowTab");
+        Tab editTab = (Tab) loader.getNamespace().get("editTab");
+
+        if (name != null && forename != null && country != null) {
+            searchNameInput.setText(name);
+            searchFirstNameInput.setText(forename);
+            searchNationalitySelection
+                    .setValue(Country.emojiToFrenchValue(country));
+            searchUpdate(name, forename, country);
+        }
+
+        searchMainButton.setOnAction(event -> {
+            searchUpdate(searchNameInput.getText(), searchFirstNameInput.getText(),
+                    Country.frenchValueToemoji(searchNationalitySelection.getValue().toString()));
+        });
+
+        searchBreakButton.setOnAction(event -> {
+            Teenager teenager = findTeenager(searchNameInput.getText(), searchFirstNameInput.getText());
+            if (teenager != null) {
+                Teenager affected = findAffectedTeenager(searchNameInput.getText(), searchFirstNameInput.getText());
+                affectation.remove(teenagers);
+                affectation.remove(affected);
+            }
+        });
+
+        searchNotAssignable.setOnAction(event -> {
+            Teenager teenager = findTeenager(searchNameInput.getText(), searchFirstNameInput.getText());
+            if (teenager != null) {
+                Teenager affected = findAffectedTeenager(searchNameInput.getText(), searchFirstNameInput.getText());
+                affectation.put(affected, teenager);
+                affectation.put(teenager, affected);
+            }
+        });
+
+        searchEditButton.setOnAction(event -> {
+            edit(searchNameInput.getText(), searchFirstNameInput.getText(),
+                    searchNationalitySelection.getValue().toString());
+            windowTab.getSelectionModel().select(editTab);
+        });
+
+    }
+
+    public void edit(String name, String forename, String country) {
+        if (name == null && forename == null && country == null) {
+
+        } else {
+
+        }
+
+    }
+
+    public Teenager findTeenager(String name, String foreName) {
+        for (Teenager t : teenagers) {
+            if (t.getName().equals(name) && t.getForename().equals(foreName)) {
+                return t;
+            }
+        }
+        return null;
+    }
+
+    public Teenager findAffectedTeenager(String name, String foreName) {
+        return affectation.get(findTeenager(name, foreName));
+    }
+
+    public void UpdateTab(TableView viewTab, ObservableList<TeenRow> data) {
 
         TableColumn viewTabNationality = (TableColumn) loader.getNamespace()
                 .get("viewTabNationality");
@@ -128,45 +261,113 @@ public class Platform extends Application {
         viewTabName_A.setCellValueFactory(new PropertyValueFactory<TeenRow, String>("affectedName"));
         viewTabForeName_A.setCellValueFactory(new PropertyValueFactory<TeenRow, String>("affectedForeName"));
 
-        ObservableList<TeenRow> data = FXCollections.observableArrayList();
-        HashMap<Country, String> emoji = new HashMap<Country, String>();
-        emoji.put(Country.FRANCE, "\uD83C\uDDEB\uD83C\uDDF7");
-        emoji.put(Country.GERMANY, "\uD83C\uDDE9\uD83C\uDDEA");
-        emoji.put(Country.ITALY, "\uD83C\uDDEE\uD83C\uDDF9");
-        emoji.put(Country.SPAIN, "\uD83C\uDDEA\uD83C\uDDF8");
-        System.out.println("On a prit le tableau et tt ");
         for (Teenager t : teenagers) {
             Teenager a = affectation.get(t);
-            System.out.println("On est dnas la boucle ");
             if (a != null) {
-                data.add(new TeenRow(emoji.get(t.getCountry()), t.getName(), t.getForename(), emoji.get(a.getCountry()),
+                data.add(new TeenRow(t.getCountry().getEmoji(), t.getName(), t.getForename(), a.getCountry().getEmoji(),
                         a.getName(), a.getForename()));
             } else {
-                data.add(new TeenRow(emoji.get(t.getCountry()), t.getName(), t.getForename()));
+                data.add(new TeenRow(t.getCountry().getEmoji(), t.getName(), t.getForename()));
             }
         }
         viewTab.setItems(data);
         viewTab.refresh();
-        System.out.println("actualisé");
-        System.out.println(affectation.toString());
     }
 
-    public void search(String name, String forename, Country country) {
-        if (name == null && forename == null && country == null) {
+    public void searchUpdate(String name, String foreName, String country) {
+        Label searchViewName = (Label) loader.getNamespace().get("searchViewName");
+        Label searchViewForeName = (Label) loader.getNamespace().get("searchViewForeName");
+        Label searchViewNationality = (Label) loader.getNamespace().get("searchViewNationality");
+        Label searchViewBirdthDate = (Label) loader.getNamespace().get("searchViewBirdthDate");
+        Label searchViewAnnimalsCriterions = (Label) loader.getNamespace().get("searchViewAnnimalsCriterions");
+        Label searchViewHobbies = (Label) loader.getNamespace().get("searchViewHobbies");
+        Label searchViewFood = (Label) loader.getNamespace().get("searchViewFood");
+        Label searchViewGender = (Label) loader.getNamespace().get("searchViewGender");
 
-        } else {
+        Label searchViewNameAffected = (Label) loader.getNamespace().get("searchViewNameAffected");
+        Label searchViewForeNameAffected = (Label) loader.getNamespace().get("searchViewForeNameAffected");
+        Label searchViewNationalityAffected = (Label) loader.getNamespace().get("searchViewNationalityAffected");
+        Label searchViewBirdthDateAffected = (Label) loader.getNamespace().get("searchViewBirdthDateAffected");
+        Label searchViewAnnimalsCriterionsAffected = (Label) loader.getNamespace()
+                .get("searchViewAnnimalsCriterionsAffected");
+        Label searchViewHobbiesAffected = (Label) loader.getNamespace().get("searchViewHobbiesAffected");
+        Label searchViewFoodAffected = (Label) loader.getNamespace().get("searchViewFoodAffected");
+        Label searchViewGenderAffected = (Label) loader.getNamespace().get("searchViewGenderAffected");
+
+        Teenager teenager = findTeenager(name, foreName);
+        if (teenager != null) {
+            Teenager affected = findAffectedTeenager(name, foreName);
+            if (affected != null) {
+                searchViewName.setText("Nom : " + teenager.getName());
+                searchViewForeName.setText("Prénom : " + teenager.getForename());
+                searchViewNationality.setText("Nationalité : " + teenager.getCountry().getFrenchValue());
+                searchViewBirdthDate.setText("Né le : " + teenager.getBirthDate());
+
+                searchViewAnnimalsCriterions.setText(teenager.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY)
+                        .getValue()
+                        .equals(affected.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue())
+                        && teenager.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue()
+                                .equals(affected.getRequirements()
+                                        .get(CriterionName.HOST_HAS_ANIMAL).getValue())
+                                                ? "All\u00E9rgie aux animaux :  ✅"
+                                                : " All\u00E9rgie aux animaux : ❌");
+                searchViewAnnimalsCriterionsAffected.setText(teenager.getRequirements()
+                        .get(CriterionName.GUEST_ANIMAL_ALLERGY)
+                        .getValue()
+                        .equals(affected.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue())
+                        && teenager.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue()
+                                .equals(affected.getRequirements()
+                                        .get(CriterionName.HOST_HAS_ANIMAL).getValue())
+                                                ? "All\u00E9rgie aux animaux :  ✅"
+                                                : " All\u00E9rgie aux animaux : ❌");
+
+                searchViewHobbies.setText(teenager.getRequirements().get(CriterionName.HOBBIES)
+                        .getValue().equals(affected.getRequirements().get(CriterionName.HOBBIES).getValue())
+                                ? "Loisirs :  ✅"
+                                : " Loisirs : ❌");
+                searchViewHobbiesAffected.setText(teenager.getRequirements().get(CriterionName.HOBBIES)
+                        .getValue().equals(affected.getRequirements().get(CriterionName.HOBBIES).getValue())
+                                ? "Loisirs :  ✅"
+                                : " Loisirs : ❌");
+
+                searchViewFood.setText(teenager.getRequirements().get(CriterionName.GUEST_FOOD)
+                        .getValue().equals(affected.getRequirements().get(CriterionName.GUEST_FOOD).getValue())
+                        && teenager.getRequirements().get(CriterionName.HOST_FOOD).getValue()
+                                .equals(affected.getRequirements()
+                                        .get(CriterionName.HOST_FOOD).getValue()) ? "Nourriture :  ✅"
+                                                : " Nourriture : ❌");
+                searchViewFoodAffected.setText(teenager.getRequirements().get(CriterionName.GUEST_FOOD)
+                        .getValue().equals(affected.getRequirements().get(CriterionName.GUEST_FOOD).getValue())
+                        && teenager.getRequirements().get(CriterionName.HOST_FOOD).getValue()
+                                .equals(affected.getRequirements()
+                                        .get(CriterionName.HOST_FOOD).getValue()) ? "Nourriture :  ✅"
+                                                : " Nourriture : ❌");
+
+                if (teenager.getRequirements().get(CriterionName.PAIR_GENDER) != null) {
+                    searchViewGender.setText(teenager.getRequirements().get(CriterionName.PAIR_GENDER).getValue()
+                            .equals(affected.getRequirements().get(CriterionName.GENDER).getValue()) ? " Genre : ✅"
+                                    : "Genre : ❌");
+                    searchViewGenderAffected
+                            .setText(teenager.getRequirements().get(CriterionName.PAIR_GENDER).getValue()
+                                    .equals(affected.getRequirements().get(CriterionName.GENDER).getValue())
+                                            ? " Genre : ✅"
+                                            : "Genre : ❌");
+                } else {
+                    searchViewGender.setText("Genre : ✅");
+                    searchViewGenderAffected.setText("Genre : ✅");
+
+                }
+
+                searchViewNameAffected.setText("Nom : " + affected.getName());
+                searchViewForeNameAffected.setText("Prénom : " + affected.getForename());
+                searchViewNationalityAffected.setText("Nationalité : " + affected.getCountry().getFrenchValue());
+                searchViewBirdthDateAffected.setText("Né le : " + affected.getBirthDate());
+            } else {
+                new AffectedNotFound();
+            }
+            new TeenNotFound();
 
         }
-
-    }
-
-    public void edit(String name, String forename, Country country) {
-        if (name == null && forename == null && country == null) {
-
-        } else {
-
-        }
-
     }
 
     public static void main(String[] args) {

@@ -1,4 +1,4 @@
-package poo;
+package ihm;
 
 public class TeenRow {
     private String name;
