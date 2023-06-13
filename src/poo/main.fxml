@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@style/style.css" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@style/style.css" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="poo.Platform">
   <tabs>
     <Tab id="selectTab" text="📑 Selectionner">
       <content>
@@ -26,14 +26,14 @@
                     <items>
                       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0" style="-fx-background-color: #F5F5F5;">
                            <children>
-                              <Button fx:id="importationMainButton" layoutX="450.0" layoutY="14.0" mnemonicParsing="false" prefHeight="106.0" prefWidth="109.0" text="📥">
+                              <Button id="importationMainButton" fx:id="importationMainButton" layoutX="450.0" layoutY="14.0" mnemonicParsing="false" prefHeight="106.0" prefWidth="109.0" text="📥">
                                  <font>
                                     <Font size="36.0" />
                                  </font>
                               </Button>
                               <Label layoutX="481.0" layoutY="96.0" text="Importer" />
-                              <TextField fx:id="selectionAdressBarInput" editable="false" layoutX="14.0" layoutY="42.0" prefHeight="21.0" prefWidth="326.0" promptText="./exemples.csv" />
-                              <Button fx:id="importationOpenFolderButton" layoutX="349.0" layoutY="42.0" mnemonicParsing="false" text="📂 Ouvrir" />
+                              <TextField id="selectionAdressBarInput" fx:id="selectionAdressBarInput" editable="false" layoutX="14.0" layoutY="42.0" prefHeight="21.0" prefWidth="326.0" promptText="./exemples.csv" />
+                              <Button id="importationOpenFolderButton" fx:id="importationOpenFolderButton" layoutX="349.0" layoutY="42.0" mnemonicParsing="false" text="📂 Ouvrir" />
                               <Pane layoutX="14.0" layoutY="83.0" prefHeight="80.0" prefWidth="418.0">
                                  <children>
                                     <ProgressBar fx:id="importationProgressBar" layoutX="14.0" layoutY="17.0" prefHeight="13.0" prefWidth="291.0" progress="0.0" />
@@ -65,20 +65,19 @@
                <children>
                   <Pane layoutX="25.0" layoutY="14.0" prefHeight="87.0" prefWidth="399.0">
                      <children>
-                        <ChoiceBox fx:id="viewPrioritySelection" layoutX="75.0" layoutY="14.0" prefHeight="25.0" prefWidth="46.0" />
-                        <Label layoutX="14.0" layoutY="14.0" prefHeight="18.0" prefWidth="61.0" text="Priorité :">
+                        <ChoiceBox fx:id="viewCountrySelection" layoutX="96.0" layoutY="14.0" prefHeight="25.0" prefWidth="98.0" />
+                        <Label layoutX="14.0" layoutY="14.0" prefHeight="25.0" prefWidth="77.0" text="Affecter :">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <Label layoutX="137.0" layoutY="14.0" prefHeight="18.0" prefWidth="61.0" text="Critère :">
+                        <Label layoutX="228.0" layoutY="14.0" prefHeight="18.0" prefWidth="61.0" text="Avec : ">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <ChoiceBox fx:id="viewCriterionSelection" layoutX="198.0" layoutY="14.0" prefHeight="25.0" prefWidth="164.0" />
+                        <ChoiceBox fx:id="viewCountryAffectedSelection" layoutX="281.0" layoutY="14.0" prefHeight="25.0" prefWidth="104.0" />
                         <Button fx:id="viewPriorityDefaultInit" layoutX="14.0" layoutY="49.0" mnemonicParsing="false" prefHeight="10.0" prefWidth="93.0" text="❌ Reinitialiser" />
-                        <Button fx:id="viewPaysAffectationButton" layoutX="127.0" layoutY="49.0" mnemonicParsing="false" text="Affectation par pays" />
                      </children>
                   </Pane>
                   <Button fx:id="viewMainButton" layoutX="453.0" layoutY="22.0" mnemonicParsing="false" prefHeight="72.0" prefWidth="82.0" text="🔃">
@@ -91,14 +90,12 @@
                      <children>
                         <TableView fx:id="viewTab" layoutY="1.0" prefHeight="253.0" prefWidth="600.0">
                           <columns>
-                            <TableColumn prefWidth="75.0" text="Nationalité" />
-                            <TableColumn prefWidth="75.0" text="Nom" />
-                              <TableColumn prefWidth="75.0" text="Prénom" />
-                              <TableColumn prefWidth="75.0" text="Critères" />
-                              <TableColumn prefWidth="75.0" text="Nationalité" />
-                              <TableColumn prefWidth="75.0" text="Nom" />
-                              <TableColumn prefWidth="75.0" text="Pénom" />
-                              <TableColumn prefWidth="75.0" text="Critères" />
+                            <TableColumn fx:id="viewTabNationality" text="Nationalité" />
+                            <TableColumn fx:id="viewTabName" prefWidth="124.0" text="Nom" />
+                              <TableColumn fx:id="viewTabForeName" prefWidth="115.0" text="Prénom" />
+                              <TableColumn fx:id="viewTabNationality_A" prefWidth="89.0" text="Nationalité_A" />
+                              <TableColumn fx:id="viewTabName_A" prefWidth="74.0" text="Nom_A" />
+                              <TableColumn fx:id="viewTabForeName_A" prefWidth="104.0" text="Pénom_A" />
                           </columns>
                         </TableView>
                      </children>
