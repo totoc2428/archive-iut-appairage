@@ -149,11 +149,10 @@
                         <Label fx:id="searchViewGenderAffected" layoutX="13.0" layoutY="125.0" prefHeight="17.0" prefWidth="141.0" text="Genre Compatible :" />
                      </children>
                   </Pane>
-                  <Pane layoutX="250.0" layoutY="299.0" prefHeight="54.0" prefWidth="343.0">
+                  <Pane layoutX="345.0" layoutY="300.0" prefHeight="54.0" prefWidth="241.0">
                      <children>
-                        <Button fx:id="searchBreakButton" layoutX="23.0" layoutY="13.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="67.0" text="💔Délier" />
-                        <Button fx:id="searchNotAssignable" layoutX="111.0" layoutY="13.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="121.0" text="❌ Non affectable" />
-                        <Button fx:id="searchNextButton" layoutX="248.0" layoutY="13.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="81.0" text="▶️ Suivant" />
+                        <Button fx:id="searchBreakButton" layoutX="14.0" layoutY="12.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="67.0" text="💔Délier" />
+                        <Button fx:id="searchNotAssignable" layoutX="106.0" layoutY="13.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="121.0" text="❌ Non affectable" />
                      </children>
                   </Pane>
                   <Button fx:id="searchEditButton" alignment="TOP_CENTER" layoutX="43.0" layoutY="300.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="80.0" text="✏️">
@@ -173,33 +172,33 @@
                      <children>
                         <TextField fx:id="editNameInput" layoutX="19.0" layoutY="27.0" prefHeight="25.0" prefWidth="162.0" promptText="Nom" />
                         <TextField fx:id="editFirstNameInput" layoutX="207.0" layoutY="27.0" prefHeight="25.0" prefWidth="143.0" promptText="Prénom" />
-                        <ChoiceBox fx:id="editNationalitySelection" layoutX="465.0" layoutY="27.0" prefHeight="25.0" prefWidth="77.0" />
+                        <ChoiceBox fx:id="editNationalitySelection" layoutX="459.0" layoutY="27.0" prefHeight="25.0" prefWidth="98.0" />
                         <Label layoutX="369.0" layoutY="27.0" text="Nationalité :">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <TextArea fx:id="editHobbiesTextArea" layoutX="245.0" layoutY="167.0" prefHeight="57.0" prefWidth="314.0" promptText="Loisirs" />
-                        <Pane layoutX="247.0" layoutY="88.0" prefHeight="63.0" prefWidth="310.0">
+                        <TextArea fx:id="editHobbiesTextArea" layoutX="266.0" layoutY="171.0" prefHeight="57.0" prefWidth="291.0" promptText="Loisirs" />
+                        <Pane layoutX="268.0" layoutY="88.0" prefHeight="63.0" prefWidth="289.0">
                            <children>
                               <CheckBox fx:id="editNoNutsCheckBox" layoutX="14.0" layoutY="28.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="151.0" text="Pas de cacahuètes" />
                               <CheckBox fx:id="editVeganCheckBox" layoutX="180.0" layoutY="28.0" mnemonicParsing="false" prefHeight="17.0" prefWidth="85.0" text="Vegétarien" />
                               <Label layoutX="6.0" layoutY="6.0" text="Régime Alimentaire : " />
                            </children>
                         </Pane>
-                        <ChoiceBox fx:id="editAnimalCompatibleSelection" layoutX="158.0" layoutY="88.0" prefHeight="5.0" prefWidth="63.0" />
-                        <Label layoutX="14.0" layoutY="90.0" text="Allérgie aux animaux :">
+                        <ChoiceBox fx:id="editAnimalCompatibleSelection" layoutX="142.0" layoutY="88.0" prefHeight="25.0" prefWidth="103.0" />
+                        <Label layoutX="11.0" layoutY="91.0" prefHeight="20.0" prefWidth="126.0" text="Allérgie animaux :">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <ChoiceBox fx:id="editGenderSelection" layoutX="69.0" layoutY="177.0" prefHeight="5.0" prefWidth="63.0" />
+                        <ChoiceBox fx:id="editGenderSelection" layoutX="69.0" layoutY="177.0" prefHeight="25.0" prefWidth="90.0" />
                         <Label layoutX="18.0" layoutY="179.0" text="Genre : ">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <ChoiceBox fx:id="editGenderCompatibleSelection" layoutX="141.0" layoutY="132.0" prefHeight="5.0" prefWidth="63.0" />
+                        <ChoiceBox fx:id="editGenderCompatibleSelection" layoutX="141.0" layoutY="132.0" prefHeight="25.0" prefWidth="102.0" />
                         <Label layoutX="15.0" layoutY="169.0">
                            <font>
                               <Font size="14.0" />

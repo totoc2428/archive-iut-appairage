@@ -14,6 +14,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
@@ -27,8 +28,10 @@ import javafx.scene.input.MouseButton;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import poo.data.DataCSV;
-import poo.exception.search.AffectedNotFound;
-import poo.exception.search.TeenNotFound;
+import poo.exception.edit.EditParametersIsEmptyException;
+import poo.exception.file.FileReadingException;
+import poo.exception.search.AffectedNotFoundException;
+import poo.exception.search.TeenNotFoundException;
 
 public class Platform extends Application {
     private ArrayList<Teenager> teenagers;
@@ -53,27 +56,10 @@ public class Platform extends Application {
         stage.setScene(scene);
         stage.setTitle("SAÉ2.01|2.02|Logiciel d'attribution de pairs");
         stage.show();
+
+        setChoiceBoxList();
+
         select();
-        ChoiceBox viewCountrySelection = (ChoiceBox) loader.getNamespace().get("viewCountrySelection");
-        viewCountrySelection.getItems().add(Country.FRANCE.getFrenchValue());
-        viewCountrySelection.getItems().add(Country.GERMANY.getFrenchValue());
-        viewCountrySelection.getItems().add(Country.ITALY.getFrenchValue());
-        viewCountrySelection.getItems().add(Country.SPAIN.getFrenchValue());
-        ChoiceBox viewCountryAffectedSelection = (ChoiceBox) loader.getNamespace().get("viewCountryAffectedSelection");
-        viewCountryAffectedSelection.getItems().add(Country.FRANCE.getFrenchValue());
-        viewCountryAffectedSelection.getItems().add(Country.GERMANY.getFrenchValue());
-        viewCountryAffectedSelection.getItems().add(Country.ITALY.getFrenchValue());
-        viewCountryAffectedSelection.getItems().add(Country.SPAIN.getFrenchValue());
-        ChoiceBox searchNationalitySelection = (ChoiceBox) loader.getNamespace().get("searchNationalitySelection");
-        searchNationalitySelection.getItems().add(Country.FRANCE.getFrenchValue());
-        searchNationalitySelection.getItems().add(Country.GERMANY.getFrenchValue());
-        searchNationalitySelection.getItems().add(Country.ITALY.getFrenchValue());
-        searchNationalitySelection.getItems().add(Country.SPAIN.getFrenchValue());
-
-        viewCountrySelection.setValue("France");
-        viewCountryAffectedSelection.setValue("Allemagne");
-        searchNationalitySelection.setValue("France");
-
     }
 
     public void select() {
@@ -119,7 +105,10 @@ public class Platform extends Application {
                 }
             } else {
                 importationProgressBar.setStyle("-fx-accent: red;");
-                new TeenNotFound();
+                importationTextValue
+                        .setText("Erreur : Une erreur est survenue lors de la lecture du chemin spécifier.");
+                new FileReadingException();
+
             }
         });
 
@@ -209,18 +198,65 @@ public class Platform extends Application {
         });
 
         searchEditButton.setOnAction(event -> {
-            edit(searchNameInput.getText(), searchFirstNameInput.getText(),
-                    searchNationalitySelection.getValue().toString());
-            windowTab.getSelectionModel().select(editTab);
+            if (!searchFirstNameInput.getText().isEmpty() && !searchNameInput.getText().isEmpty()) {
+                edit(searchNameInput.getText(), searchFirstNameInput.getText(),
+                        searchNationalitySelection.getValue().toString());
+                windowTab.getSelectionModel().select(editTab);
+            } else {
+                new EditParametersIsEmptyException();
+            }
         });
 
     }
 
     public void edit(String name, String forename, String country) {
-        if (name == null && forename == null && country == null) {
+        TextField editNameInput = (TextField) loader.getNamespace().get("editNameInput");
+        TextField editFirstNameInput = (TextField) loader.getNamespace().get("editFirstNameInput");
+        ChoiceBox editNationalitySelection = (ChoiceBox) loader.getNamespace().get("editNationalitySelection");
 
-        } else {
+        ChoiceBox editAnimalCompatibleSelection = (ChoiceBox) loader.getNamespace()
+                .get("editAnimalCompatibleSelection");
+        ChoiceBox editGenderCompatibleSelection = (ChoiceBox) loader.getNamespace()
+                .get("editGenderCompatibleSelection");
+        ChoiceBox editGenderSelection = (ChoiceBox) loader.getNamespace().get("editGenderSelection");
 
+        CheckBox editNoNutsCheckBox = (CheckBox) loader.getNamespace().get("editNoNutsCheckBox");
+        CheckBox editVeganCheckBox = (CheckBox) loader.getNamespace().get("editVeganCheckBox");
+        Teenager t = findTeenager(name, forename);
+        if (t != null) {
+            editNameInput.setText(t.getName());
+            editFirstNameInput.setText(t.getForename());
+            editNationalitySelection.setValue(t.getCountry().getFrenchValue());
+
+            editAnimalCompatibleSelection.setValue(
+                    t.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue().equals("yes") ? "Oui"
+                            : t.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue().equals("yes")
+                                    ? "Non, j'en ai un"
+                                    : "Non");
+            editGenderSelection.setValue(
+                    t.getRequirements().get(CriterionName.GENDER).getValue().equals("male") ? "Homme"
+                            : t.getRequirements().get(CriterionName.GENDER).getValue().equals("female") ? "Femme"
+                                    : "Neutre");
+            if (t.getRequirements().get(CriterionName.PAIR_GENDER) != null) {
+                editGenderCompatibleSelection.setValue(
+                        t.getRequirements().get(CriterionName.PAIR_GENDER).getValue().equals("male") ? "Homme"
+                                : t.getRequirements().get(CriterionName.PAIR_GENDER).getValue().equals("female")
+                                        ? "Femme"
+                                        : "Neutre");
+            } else {
+                editGenderCompatibleSelection.setValue("Neutre");
+            }
+            if (t.getRequirements().get(CriterionName.HOST_FOOD) != null) {
+                String[] food = t.getRequirements().get(CriterionName.HOST_FOOD).getValue().split(",");
+                for (String v : food) {
+                    if (v.toLowerCase().equals("nonuts")) {
+                        editNoNutsCheckBox.setSelected(true);
+                    }
+                    if (v.toLowerCase().equals("vegetarian")) {
+                        editVeganCheckBox.setSelected(true);
+                    }
+                }
+            }
         }
 
     }
@@ -363,11 +399,58 @@ public class Platform extends Application {
                 searchViewNationalityAffected.setText("Nationalité : " + affected.getCountry().getFrenchValue());
                 searchViewBirdthDateAffected.setText("Né le : " + affected.getBirthDate());
             } else {
-                new AffectedNotFound();
+                new AffectedNotFoundException();
             }
-            new TeenNotFound();
-
+        } else {
+            new TeenNotFoundException();
         }
+    }
+
+    public void setChoiceBoxList() {
+        ChoiceBox viewCountrySelection = (ChoiceBox) loader.getNamespace().get("viewCountrySelection");
+        viewCountrySelection.getItems().add(Country.FRANCE.getFrenchValue());
+        viewCountrySelection.getItems().add(Country.GERMANY.getFrenchValue());
+        viewCountrySelection.getItems().add(Country.ITALY.getFrenchValue());
+        viewCountrySelection.getItems().add(Country.SPAIN.getFrenchValue());
+        ChoiceBox viewCountryAffectedSelection = (ChoiceBox) loader.getNamespace().get("viewCountryAffectedSelection");
+        viewCountryAffectedSelection.getItems().add(Country.FRANCE.getFrenchValue());
+        viewCountryAffectedSelection.getItems().add(Country.GERMANY.getFrenchValue());
+        viewCountryAffectedSelection.getItems().add(Country.ITALY.getFrenchValue());
+        viewCountryAffectedSelection.getItems().add(Country.SPAIN.getFrenchValue());
+        ChoiceBox searchNationalitySelection = (ChoiceBox) loader.getNamespace().get("searchNationalitySelection");
+        searchNationalitySelection.getItems().add(Country.FRANCE.getFrenchValue());
+        searchNationalitySelection.getItems().add(Country.GERMANY.getFrenchValue());
+        searchNationalitySelection.getItems().add(Country.ITALY.getFrenchValue());
+        searchNationalitySelection.getItems().add(Country.SPAIN.getFrenchValue());
+
+        ChoiceBox editNationalitySelection = (ChoiceBox) loader.getNamespace().get("editNationalitySelection");
+        editNationalitySelection.getItems().add(Country.FRANCE.getFrenchValue());
+        editNationalitySelection.getItems().add(Country.GERMANY.getFrenchValue());
+        editNationalitySelection.getItems().add(Country.ITALY.getFrenchValue());
+        editNationalitySelection.getItems().add(Country.SPAIN.getFrenchValue());
+
+        ChoiceBox editAnimalCompatibleSelection = (ChoiceBox) loader.getNamespace()
+                .get("editAnimalCompatibleSelection");
+        editAnimalCompatibleSelection.getItems().add("Oui");
+        editAnimalCompatibleSelection.getItems().add("Non");
+        editAnimalCompatibleSelection.getItems().add("Non, j'en ai un");
+
+        ChoiceBox editGenderCompatibleSelection = (ChoiceBox) loader.getNamespace()
+                .get("editGenderCompatibleSelection");
+        editGenderCompatibleSelection.getItems().add("Homme");
+        editGenderCompatibleSelection.getItems().add("Femme");
+        editGenderCompatibleSelection.getItems().add("Neutre");
+
+        ChoiceBox editGenderSelection = (ChoiceBox) loader.getNamespace().get("editGenderSelection");
+        editGenderSelection.getItems().add("Homme");
+        editGenderSelection.getItems().add("Femme");
+        editGenderSelection.getItems().add("Neutre");
+
+        viewCountrySelection.setValue("France");
+        viewCountryAffectedSelection.setValue("Allemagne");
+        searchNationalitySelection.setValue("France");
+        editNationalitySelection.setValue("France");
+
     }
 
     public static void main(String[] args) {

@@ -19,7 +19,7 @@ public class TeenRow {
     }
 
     public TeenRow(String country, String name, String foreName) {
-        this(country, foreName, foreName, null, null, null);
+        this(country, name, foreName, null, null, null);
     }
 
     public String getName() {
