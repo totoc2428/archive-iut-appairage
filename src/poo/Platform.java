@@ -10,6 +10,8 @@ import fr.ulille.but.sae2_02.graphes.Arete;
 import fr.ulille.but.sae2_02.graphes.CalculAffectation;
 import fr.ulille.but.sae2_02.graphes.GrapheNonOrienteValue;
 import graph.AffectationUtil;
+import ihm.ConfirmationWindow;
+import ihm.PopUpWindow;
 import ihm.TeenRow;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
@@ -39,6 +41,7 @@ import poo.exception.edit.EditDelteNoTeenFoundException;
 import poo.exception.edit.EditParametersIsEmptyException;
 import poo.exception.file.FileReadingException;
 import poo.exception.search.AffectedNotFoundException;
+import poo.exception.search.NotAssignableException;
 import poo.exception.search.TeenNotFoundException;
 
 public class Platform extends Application {
@@ -282,6 +285,8 @@ public class Platform extends Application {
                 Teenager affected = findAffectedTeenager(searchNameInput.getText(), searchFirstNameInput.getText());
                 affectation.remove(teenagers);
                 affectation.remove(affected);
+                new PopUpWindow("INFORMATION", "Le couple à bien été cassé.");
+
             }
         });
 
@@ -291,6 +296,9 @@ public class Platform extends Application {
                 Teenager affected = findAffectedTeenager(searchNameInput.getText(), searchFirstNameInput.getText());
                 affectation.put(affected, teenager);
                 affectation.put(teenager, affected);
+                new PopUpWindow("INFORMATION", "Le couple \u00E0 bien \u00E9t\u00E9 marqu\u00E9 comme non assignable.");
+            } else {
+                new NotAssignableException();
             }
         });
 
@@ -315,11 +323,26 @@ public class Platform extends Application {
         editDeleteButton.setOnAction(event -> {
             Teenager t = findTeenager(editNameInput.getText(), editFirstNameInput.getText());
             if (t != null) {
-                teenagers.remove(t);
-                affectation.remove(t);
-                affectation.remove(findAffectedTeenager(t.getName(), t.getForename()));
-                makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
-                        Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
+                ConfirmationWindow confirmationWindow = new ConfirmationWindow(
+                        "La supréssion d'un élève est définitive.");
+                if (confirmationWindow.getIsConfirmed()) {
+                    teenagers.remove(t);
+                    affectation.remove(t);
+                    affectation.remove(findAffectedTeenager(t.getName(), t.getForename()));
+                    makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                            Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
+                    new PopUpWindow("INFORMATION", "L'élève à bien été suprimer.");
+
+                    editNameInput.clear();
+                    editFirstNameInput.clear();
+                    editNationalitySelection.setValue(Country.FRANCE.getFrenchValue());
+                    editBirthDateInput.setValue(LocalDate.now());
+                    editAnimalCompatibleSelection.setValue("Non");
+                    editGenderSelection.setValue("Neutre");
+                    editGenderCompatibleSelection.setValue("Neutre");
+                    editNoNutsCheckBox.setSelected(false);
+                    editVeganCheckBox.setSelected(false);
+                }
             } else {
                 new EditDelteNoTeenFoundException();
             }
@@ -328,6 +351,7 @@ public class Platform extends Application {
             Teenager t = findTeenager(editNameInput.getText(), editFirstNameInput.getText());
             if (t != null) {
                 editShowInformations(t);
+                new PopUpWindow("INFORMATION", "Les modification ont été annulées.");
             } else {
                 new EditCancelNoTeenFoundException();
             }
@@ -344,6 +368,7 @@ public class Platform extends Application {
                 }
                 Teenager newT = makeNewTeenager(id);
                 teenagers.add(newT);
+                new PopUpWindow("INFORMATION", "L'élève à bien été ajouter.");
             } else {
                 new EditAddTeenAlreadyExistException();
             }
@@ -352,13 +377,21 @@ public class Platform extends Application {
             Teenager t = findTeenager(editNameInput.getText(), editFirstNameInput.getText());
 
             if (t != null) {
-                Teenager newT = makeNewTeenager(t.getId());
-                affectation.remove(findAffectedTeenager(t.getName(), t.getForename()));
-                affectation.remove(t);
-                teenagers.remove(t);
-                teenagers.add(newT);
-                makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
-                        Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
+                ConfirmationWindow confirmationWindow = new ConfirmationWindow(
+                        "Les paramètres précédents seront perdu.");
+                if (confirmationWindow.getIsConfirmed()) {
+                    Teenager newT = makeNewTeenager(t.getId());
+                    affectation.remove(findAffectedTeenager(t.getName(), t.getForename()));
+                    affectation.remove(t);
+                    teenagers.remove(t);
+                    teenagers.add(newT);
+                    makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                            Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
+
+                    new PopUpWindow("INFORMATION", "Les modifcation ont été aportées.");
+
+                }
+
             } else {
                 new EditAddTeenAlreadyExistException();
             }
@@ -551,51 +584,55 @@ public class Platform extends Application {
     }
 
     public void makeAffectation(Country guestCountry, Country hostCountry) {
+        for (int i = 1; i < teenagers.size(); i++) {/// A changer avec le
+            // graphe @Pierre
+            affectation.put(teenagers.get(i), teenagers.get(i - 1));
+        }
+
         /*
-         * for (int i = 1; i < teenagers.size(); i++) {/// A changer avec le
-         * graphe @Pierre
-         * affectation.put(teenagers.get(i), teenagers.get(i - 1));
+         * GrapheNonOrienteValue<Teenager> graph = new GrapheNonOrienteValue<>();
+         * ArrayList<Teenager> guestCountryTeens = new ArrayList<>();
+         * ArrayList<Teenager> hostCountryTeens = new ArrayList<>();
+         * for (Teenager teenager : teenagers) {
+         * if (teenager.getCountry() == guestCountry)
+         * guestCountryTeens.add(teenager);
+         * else if (teenager.getCountry() == hostCountry)
+         * hostCountryTeens.add(teenager);
+         * }
+         * if (guestCountryTeens.size() > hostCountryTeens.size()) {
+         * ArrayList<Teenager> tmp = new ArrayList<>();
+         * for (int i = hostCountryTeens.size() + 1; i < guestCountryTeens.size() -
+         * hostCountryTeens.size(); i++) {
+         * tmp.add(guestCountryTeens.get(i));
+         * }
+         * guestCountryTeens.removeAll(tmp);
+         * } else if (hostCountryTeens.size() > guestCountryTeens.size()) {
+         * ArrayList<Teenager> tmp = new ArrayList<>();
+         * for (int i = guestCountryTeens.size() + 1; i < hostCountryTeens.size() -
+         * guestCountryTeens.size(); i++) {
+         * tmp.add(hostCountryTeens.get(i));
+         * }
+         * hostCountryTeens.removeAll(tmp);
+         * }
+         * for (Teenager teenager : guestCountryTeens) {
+         * graph.ajouterSommet(teenager);
+         * }
+         * for (Teenager teenager : hostCountryTeens) {
+         * graph.ajouterSommet(teenager);
+         * }
+         * for (Teenager guest : guestCountryTeens) {
+         * for (Teenager host : hostCountryTeens) {
+         * graph.ajouterArete(host, guest, AffectationUtil.advancedWeight(host, guest));
+         * }
+         * }
+         * CalculAffectation<Teenager> calculAffectationTeens = new
+         * CalculAffectation<>(graph, guestCountryTeens,
+         * hostCountryTeens);
+         * List<Arete<Teenager>> aretes = calculAffectationTeens.calculerAffectation();
+         * for (Arete<Teenager> arete : aretes) {
+         * affectation.put(arete.getExtremite1(), arete.getExtremite2());
          * }
          */
-        GrapheNonOrienteValue<Teenager> graph = new GrapheNonOrienteValue<>();
-        ArrayList<Teenager> guestCountryTeens = new ArrayList<>();
-        ArrayList<Teenager> hostCountryTeens = new ArrayList<>();
-        for (Teenager teenager : teenagers) {
-            if (teenager.getCountry() == guestCountry)
-                guestCountryTeens.add(teenager);
-            else if (teenager.getCountry() == hostCountry)
-                hostCountryTeens.add(teenager);
-        }
-        if (guestCountryTeens.size() > hostCountryTeens.size()) {
-            ArrayList<Teenager> tmp = new ArrayList<>();
-            for (int i = hostCountryTeens.size() + 1; i < guestCountryTeens.size() - hostCountryTeens.size(); i++) {
-                tmp.add(guestCountryTeens.get(i));
-            }
-            guestCountryTeens.removeAll(tmp);
-        } else if (hostCountryTeens.size() > guestCountryTeens.size()) {
-            ArrayList<Teenager> tmp = new ArrayList<>();
-            for (int i = guestCountryTeens.size() + 1; i < hostCountryTeens.size() - guestCountryTeens.size(); i++) {
-                tmp.add(hostCountryTeens.get(i));
-            }
-            hostCountryTeens.removeAll(tmp);
-        }
-        for (Teenager teenager : guestCountryTeens) {
-            graph.ajouterSommet(teenager);
-        }
-        for (Teenager teenager : hostCountryTeens) {
-            graph.ajouterSommet(teenager);
-        }
-        for (Teenager guest : guestCountryTeens) {
-            for (Teenager host : hostCountryTeens) {
-                graph.ajouterArete(host, guest, AffectationUtil.advancedWeight(host, guest));
-            }
-        }
-        CalculAffectation<Teenager> calculAffectationTeens = new CalculAffectation<>(graph, guestCountryTeens,
-                hostCountryTeens);
-        List<Arete<Teenager>> aretes = calculAffectationTeens.calculerAffectation();
-        for (Arete<Teenager> arete : aretes) {
-            affectation.put(arete.getExtremite1(), arete.getExtremite2());
-        }
     }
 
     public void editShowInformations(Teenager t) {
@@ -642,30 +679,30 @@ public class Platform extends Application {
         HashMap<CriterionName, Criterion> r = new HashMap<CriterionName, Criterion>();
         r.put(CriterionName.HOST_HAS_ANIMAL,
                 editAnimalCompatibleSelection.getValue().toString().equals("Non, j'en ai un")
-                        ? new Criterion("HOST_HAS_ANIMAL", "yes")
-                        : new Criterion("HOST_HAS_ANIMAL", "no"));
+                        ? new Criterion("yes", "HOST_HAS_ANIMAL")
+                        : new Criterion("no", "HOST_HAS_ANIMAL"));
         r.put(CriterionName.GUEST_ANIMAL_ALLERGY,
                 editAnimalCompatibleSelection.getValue().toString().equals("Oui")
-                        ? new Criterion("HOST_HAS_ANIMAL", "yes")
-                        : new Criterion("HOST_HAS_ANIMAL", "no"));
+                        ? new Criterion("yes", "GUEST_ANIMAL_ALLERGY")
+                        : new Criterion("no", "GUEST_ANIMAL_ALLERGY"));
         r.put(CriterionName.GENDER,
                 editGenderSelection.getValue().toString().equals("Homme")
-                        ? new Criterion("GENDER", "male")
+                        ? new Criterion("male", "GENDER")
                         : editGenderSelection.getValue().toString().equals("Femme")
-                                ? new Criterion("GENDER", "female")
-                                : new Criterion("GENDER", "other"));
+                                ? new Criterion("female", "GENDER")
+                                : new Criterion("other", "GENDER"));
 
         r.put(CriterionName.PAIR_GENDER,
                 editGenderCompatibleSelection.getValue().toString().equals("Homme")
-                        ? new Criterion("PAIR_GENDER", "male")
+                        ? new Criterion("male", "PAIR_GENDER")
                         : editGenderCompatibleSelection.getValue().toString().equals("Femme")
-                                ? new Criterion("PAIR_GENDER", "female")
-                                : new Criterion("PAIR_GENDER", "other"));
+                                ? new Criterion("female", "PAIR_GENDER")
+                                : new Criterion("other", "PAIR_GENDER"));
         if (editNoNutsCheckBox.isSelected() || editVeganCheckBox.isSelected()) {
             String al = editNoNutsCheckBox.isSelected()
                     ? editVeganCheckBox.isSelected() ? "nonuts,vegetarian" : "nonuts"
                     : "vegetarian";
-            r.put(CriterionName.GUEST_FOOD, new Criterion("GUEST_FOOD", al));
+            r.put(CriterionName.GUEST_FOOD, new Criterion(al, "GUEST_FOOD"));
         }
         t.setRequirements(r);
         return t;
