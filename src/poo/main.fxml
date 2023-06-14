@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<TabPane fx:id="windowTab" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@style/style.css" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="poo.Platform">
+<TabPane fx:id="windowTab" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@style/style.css" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="poo.Platform">
   <tabs>
     <Tab id="selectTab" fx:id="selectionTab" text="📑 Selectionner">
       <content>
@@ -86,7 +86,7 @@
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Label layoutX="467.0" layoutY="70.0" text="Raffraîchir" />
+                  <Label layoutX="460.0" layoutY="68.0" text="Raffraîchir" />
                   <Pane layoutY="113.0" prefHeight="255.0" prefWidth="600.0">
                      <children>
                         <TableView fx:id="viewTab" layoutY="1.0" prefHeight="253.0" prefWidth="600.0">
@@ -111,28 +111,28 @@
                   <Pane layoutX="14.0" layoutY="14.0" prefHeight="97.0" prefWidth="562.0">
                      <children>
                         <TextField fx:id="searchNameInput" layoutX="14.0" layoutY="28.0" prefHeight="25.0" prefWidth="93.0" promptText="Nom" />
-                        <TextField fx:id="searchFirstNameInput" layoutX="132.0" layoutY="28.0" prefHeight="25.0" prefWidth="92.0" promptText="Prénom" />
+                        <TextField fx:id="searchFirstNameInput" layoutX="132.0" layoutY="28.0" prefHeight="25.0" prefWidth="98.0" promptText="Prénom" />
                         <ChoiceBox fx:id="searchNationalitySelection" layoutX="360.0" layoutY="28.0" prefHeight="25.0" prefWidth="91.0" />
-                        <Label layoutX="250.0" layoutY="28.0" prefHeight="25.0" prefWidth="89.0" text="Nationalité :">
+                        <Label layoutX="250.0" layoutY="28.0" prefHeight="25.0" prefWidth="99.0" text="Nationalité :">
                            <font>
                               <Font size="16.0" />
                            </font>
                         </Label>
-                        <Button fx:id="searchMainButton" alignment="TOP_CENTER" layoutX="464.0" layoutY="10.0" mnemonicParsing="false" prefHeight="70.0" prefWidth="87.0" text="🔍">
+                        <Button fx:id="searchMainButton" alignment="TOP_CENTER" contentDisplay="CENTER" layoutX="464.0" layoutY="10.0" mnemonicParsing="false" prefHeight="70.0" prefWidth="87.0" text="🔍">
                            <font>
                               <Font size="24.0" />
                            </font>
                         </Button>
-                        <Label layoutX="478.0" layoutY="53.0" text="Rechercher" />
+                        <Label layoutX="470.0" layoutY="53.0" prefHeight="16.0" prefWidth="76.0" text="Rechercher" />
                      </children>
                   </Pane>
                   <Pane layoutX="14.0" layoutY="125.0" prefHeight="163.0" prefWidth="274.0">
                      <children>
                         <Label fx:id="searchViewName" layoutX="14.0" layoutY="14.0" prefHeight="17.0" prefWidth="117.0" text="Nom :" />
                         <Label fx:id="searchViewForeName" layoutX="14.0" layoutY="37.0" prefHeight="17.0" prefWidth="117.0" text="Prénom :" />
-                        <Label fx:id="searchViewNationality" layoutX="137.0" layoutY="14.0" text="Nationalité : " />
+                        <Label fx:id="searchViewNationality" layoutX="137.0" layoutY="14.0" prefHeight="16.0" prefWidth="125.0" text="Nationalité : " />
                         <Label fx:id="searchViewBirdthDate" layoutX="137.0" layoutY="37.0" text="Date de naissance : " />
-                        <Label fx:id="searchViewAnnimalsCriterions" layoutX="13.0" layoutY="74.0" prefHeight="17.0" prefWidth="141.0" text="Allérgie aux animaux : " />
+                        <Label fx:id="searchViewAnnimalsCriterions" layoutX="13.0" layoutY="74.0" prefHeight="17.0" prefWidth="232.0" text="Allérgie aux animaux : " />
                         <Label fx:id="searchViewHobbies" layoutX="13.0" layoutY="91.0" prefHeight="17.0" prefWidth="141.0" text="Loisirs :" />
                         <Label fx:id="searchViewFood" layoutX="13.0" layoutY="108.0" prefHeight="17.0" prefWidth="141.0" text="Nourriture : " />
                         <Label fx:id="searchViewGender" layoutX="13.0" layoutY="125.0" prefHeight="17.0" prefWidth="141.0" text="Genre  compatible :" />
@@ -141,10 +141,10 @@
                   <Pane layoutX="312.0" layoutY="125.0" prefHeight="163.0" prefWidth="274.0">
                      <children>
                         <Label fx:id="searchViewNameAffected" layoutX="14.0" layoutY="14.0" prefHeight="17.0" prefWidth="104.0" text="Nom : " />
-                        <Label fx:id="searchViewForeNameAffected" layoutX="14.0" layoutY="37.0" prefHeight="17.0" prefWidth="95.0" text="Prénom :" />
-                        <Label fx:id="searchViewNationalityAffected" layoutX="126.0" layoutY="14.0" text="Nationalité : " />
+                        <Label fx:id="searchViewForeNameAffected" layoutX="14.0" layoutY="37.0" prefHeight="17.0" prefWidth="110.0" text="Prénom :" />
+                        <Label fx:id="searchViewNationalityAffected" layoutX="126.0" layoutY="14.0" prefHeight="16.0" prefWidth="137.0" text="Nationalité : " />
                         <Label fx:id="searchViewBirdthDateAffected" layoutX="126.0" layoutY="37.0" text="Date de naissance : " />
-                        <Label fx:id="searchViewAnnimalsCriterionsAffected" layoutX="13.0" layoutY="74.0" prefHeight="17.0" prefWidth="141.0" text="Allérgie aux animaux : " />
+                        <Label fx:id="searchViewAnnimalsCriterionsAffected" layoutX="13.0" layoutY="74.0" prefHeight="17.0" prefWidth="235.0" text="Allérgie aux animaux : " />
                         <Label fx:id="searchViewHobbiesAffected" layoutX="13.0" layoutY="91.0" prefHeight="17.0" prefWidth="141.0" text="Loisirs :" />
                         <Label fx:id="searchViewFoodAffected" layoutX="13.0" layoutY="108.0" prefHeight="17.0" prefWidth="141.0" text="Nourriture : " />
                         <Label fx:id="searchViewGenderAffected" layoutX="13.0" layoutY="125.0" prefHeight="17.0" prefWidth="141.0" text="Genre Compatible :" />
@@ -230,7 +230,7 @@
                               <Font size="24.0" />
                            </font>
                         </Button>
-                        <Label layoutX="227.0" layoutY="51.0" text="Modifier" />
+                        <Label layoutX="223.0" layoutY="51.0" text="Modifier" />
                         <Label layoutX="134.0" layoutY="51.0" text="Ajouter" />
                         <Button fx:id="editCancelButton" alignment="TOP_CENTER" layoutX="14.0" layoutY="12.0" mnemonicParsing="false" prefHeight="66.0" prefWidth="74.0" text="❌">
                            <font>
@@ -240,12 +240,12 @@
                         <Label alignment="CENTER" layoutX="19.0" layoutY="60.0" prefHeight="17.0" prefWidth="64.0" text="Annuler" />
                      </children>
                   </Pane>
-                  <Button fx:id="editDeleteButton" alignment="TOP_CENTER" layoutX="36.0" layoutY="277.0" mnemonicParsing="false" prefHeight="66.0" prefWidth="74.0" text="🗑️">
+                  <Button fx:id="editDeleteButton" alignment="TOP_CENTER" layoutX="36.0" layoutY="277.0" mnemonicParsing="false" prefHeight="66.0" prefWidth="90.0" text="🗑️">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Label alignment="CENTER" layoutX="37.0" layoutY="326.0" prefHeight="17.0" prefWidth="73.0" text="Supprimer" />
+                  <Label layoutX="45.0" layoutY="312.0" text="Supprimer" />
                </children></AnchorPane>
          </content>
       </Tab>
@@ -259,14 +259,14 @@
                      </font>
                   </Button>
                   <Label layoutX="73.0" layoutY="133.0" text="Enregistrer" />
-                  <Button id="importationMainButton" fx:id="saveSaveAsButton" layoutX="184.0" layoutY="52.0" mnemonicParsing="false" prefHeight="106.0" prefWidth="109.0" text="💾">
+                  <Button id="importationMainButton" fx:id="saveSaveAsButton" layoutX="184.0" layoutY="52.0" mnemonicParsing="false" prefHeight="106.0" prefWidth="136.0" text="💾">
                      <font>
                         <Font size="36.0" />
                      </font>
                   </Button>
-                  <Label layoutX="196.0" layoutY="133.0" text="Enregistrer sous" />
+                  <Label layoutX="202.0" layoutY="133.0" text="Enregistre sous" />
                   <TextField id="selectionAdressBarInput" fx:id="saveSaveAdressBarInput" editable="false" layoutX="48.0" layoutY="218.0" prefHeight="25.0" prefWidth="463.0" promptText="./exemples.csv" />
-                  <Label layoutX="48.0" layoutY="186.0" prefHeight="25.0" prefWidth="200.0" text="Répertoire de destination : ">
+                  <Label layoutX="48.0" layoutY="186.0" prefHeight="25.0" prefWidth="371.0" text="Répertoire de destination : ">
                      <font>
                         <Font size="16.0" />
                      </font>
