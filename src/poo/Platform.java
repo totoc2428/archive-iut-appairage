@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import fr.ulille.but.sae2_02.graphes.Arete;
-import fr.ulille.but.sae2_02.graphes.CalculAffectation;
-import fr.ulille.but.sae2_02.graphes.GrapheNonOrienteValue;
+//import fr.ulille.but.sae2_02.graphes.Arete;
+//import fr.ulille.but.sae2_02.graphes.CalculAffectation;
+//import fr.ulille.but.sae2_02.graphes.GrapheNonOrienteValue;
 import graph.AffectationUtil;
 import ihm.ConfirmationWindow;
 import ihm.PopUpWindow;
@@ -25,11 +25,13 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseButton;
@@ -39,6 +41,7 @@ import poo.data.DataCSV;
 import poo.exception.edit.EditAddTeenAlreadyExistException;
 import poo.exception.edit.EditCancelNoTeenFoundException;
 import poo.exception.edit.EditDelteNoTeenFoundException;
+import poo.exception.edit.EditElementsIsEmptyException;
 import poo.exception.edit.EditParametersIsEmptyException;
 import poo.exception.file.FileReadingException;
 import poo.exception.save.SavePathsFileNotExistException;
@@ -46,6 +49,8 @@ import poo.exception.save.SavePathsIsEmptyException;
 import poo.exception.search.AffectedNotFoundException;
 import poo.exception.search.NotAssignableException;
 import poo.exception.search.TeenNotFoundException;
+import poo.exception.selection.PathsIsEmptyException;
+import poo.exception.view.CountrySelectionIsSameException;
 
 public class Platform extends Application {
     private ArrayList<Teenager> teenagers = new ArrayList<Teenager>();
@@ -66,6 +71,10 @@ public class Platform extends Application {
     Button importationMainButton;
     Label importationProgressBarValue;
     Label importationTextValue;
+
+    TextField makeAdressBarInput;
+    Button makeOpenFolderButton;
+    Button makeMainButton;
 
     // Tab view :
     TableView viewTab;
@@ -102,6 +111,8 @@ public class Platform extends Application {
     CheckBox editNoNutsCheckBox;
     CheckBox editVeganCheckBox;
 
+    TextArea editHobbiesTextArea;
+
     Button editDeleteButton;
     Button editCancelButton;
     Button editAddButton;
@@ -112,6 +123,9 @@ public class Platform extends Application {
     Button saveSaveAsButton;
 
     TextField saveSaveAdressBarInput;
+
+    // Tab Parameters :
+    ListView paramaterCriterionPoundListView;
 
     private FXMLLoader loader = new FXMLLoader();
     private java.net.URL fxmlFileUrl = getClass().getResource("main.fxml");
@@ -154,6 +168,10 @@ public class Platform extends Application {
         this.importationProgressBarValue = ((Label) loader.getNamespace().get("importationProgressBarValue"));
         this.importationTextValue = ((Label) loader.getNamespace().get("importationTextValue"));
 
+        this.makeAdressBarInput = (TextField) loader.getNamespace().get("makeAdressBarInput");
+        this.makeOpenFolderButton = (Button) loader.getNamespace().get("makeOpenFolderButton");
+        this.makeMainButton = (Button) loader.getNamespace().get("makeMainButton");
+
         // Tab View :
 
         this.viewTab = (TableView) loader.getNamespace().get("viewTab");
@@ -193,6 +211,8 @@ public class Platform extends Application {
 
         this.editNoNutsCheckBox = (CheckBox) loader.getNamespace().get("editNoNutsCheckBox");
         this.editVeganCheckBox = (CheckBox) loader.getNamespace().get("editVeganCheckBox");
+
+        this.editHobbiesTextArea = (TextArea) loader.getNamespace().get("editHobbiesTextArea");
 
         this.editDeleteButton = (Button) loader.getNamespace().get("editDeleteButton");
         this.editCancelButton = (Button) loader.getNamespace().get("editCancelButton");
@@ -250,6 +270,25 @@ public class Platform extends Application {
             }
         });
 
+        makeOpenFolderButton.setOnAction(event -> {
+            final FileChooser dialog = new FileChooser();
+            dialog.getExtensionFilters().addAll(
+                    new FileChooser.ExtensionFilter("Fichier csv", "*.csv"));
+            dialog.setTitle("Choississez votre fichier enreigstrement");
+            final File directory = dialog.showOpenDialog(makeOpenFolderButton.getScene().getWindow());
+            if (directory != null) {
+                makeAdressBarInput.setText(directory.getAbsolutePath());
+                saveSaveAdressBarInput.setText(directory.getAbsolutePath());
+            }
+        });
+
+        makeMainButton.setOnAction(event -> {
+            if (!makeAdressBarInput.getText().isEmpty()) {
+                new DataCSV(makeAdressBarInput.getText()).Write(teenagers);
+            } else {
+                new PathsIsEmptyException();
+            }
+        });
     }
 
     public void view() {
@@ -266,11 +305,21 @@ public class Platform extends Application {
             }
         });
         viewMainButton.setOnAction(event -> {
-            makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
-                    Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
-            data.clear();
-            UpdateTab(viewTab, data);
-            viewTab.refresh();
+            if (!viewCountrySelection.getValue().toString()
+                    .equals(viewCountryAffectedSelection.getValue().toString())) {
+                makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                        Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
+                data.clear();
+                UpdateTab(viewTab, data);
+                viewTab.refresh();
+            } else {
+                new CountrySelectionIsSameException();
+                if (viewCountrySelection.getValue().toString().equals("France")) {
+                    viewCountryAffectedSelection.setValue("Allemagne");
+                } else {
+                    viewCountrySelection.setValue("France");
+                }
+            }
         });
         viewPriorityDefaultInit.setOnAction(event -> {
             viewCountrySelection.setValue("France");
@@ -372,20 +421,28 @@ public class Platform extends Application {
             }
         });
         editAddButton.setOnAction(event -> {
-            Teenager t = findTeenager(editNameInput.getText(), editFirstNameInput.getText());
-
-            if (t == null) {
-                int id = 0;
-                for (int i = 0; i < teenagers.size(); i++) {
-                    if (teenagers.get(i).equals(t)) {
-                        id = i;
+            if (!editNameInput.getText().isEmpty() || !editFirstNameInput.getText().isEmpty()) {
+                Teenager t = findTeenager(editNameInput.getText(), editFirstNameInput.getText());
+                if (t == null) {
+                    int id = 0;
+                    for (int i = 0; i < teenagers.size(); i++) {
+                        if (teenagers.get(i).equals(t)) {
+                            id = i;
+                        }
                     }
+                    Teenager newT = makeNewTeenager(id);
+                    teenagers.add(newT);
+                    makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                            Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
+                    ObservableList<TeenRow> data = FXCollections.observableArrayList();
+                    UpdateTab(viewTab, data);
+                    viewTab.refresh();
+                    new PopUpWindow("INFORMATION", "L'élève à bien été ajouter.");
+                } else {
+                    new EditAddTeenAlreadyExistException();
                 }
-                Teenager newT = makeNewTeenager(id);
-                teenagers.add(newT);
-                new PopUpWindow("INFORMATION", "L'élève à bien été ajouter.");
             } else {
-                new EditAddTeenAlreadyExistException();
+                new EditElementsIsEmptyException();
             }
         });
         editEditButton.setOnAction(event -> {
@@ -718,6 +775,9 @@ public class Platform extends Application {
                 }
             }
         }
+        if (t.getRequirements().get(CriterionName.HOBBIES) != null) {
+            editHobbiesTextArea.setText(t.getRequirements().get(CriterionName.HOBBIES).getValue().replace(',', ' '));
+        }
     }
 
     Teenager makeNewTeenager(int id) {
@@ -752,6 +812,10 @@ public class Platform extends Application {
                     : "vegetarian";
             r.put(CriterionName.GUEST_FOOD, new Criterion(al, "GUEST_FOOD"));
         }
+
+        r.put(CriterionName.HOBBIES,
+                new Criterion(editHobbiesTextArea.getText().toLowerCase().replace(' ', ','), "HOBBIES"));
+
         t.setRequirements(r);
         return t;
 

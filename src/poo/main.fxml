@@ -46,9 +46,9 @@
                         </AnchorPane>
                       <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
                            <children>
-                              <TextField editable="false" layoutX="14.0" layoutY="65.0" prefHeight="21.0" prefWidth="326.0" promptText="./exemple.csv" />
-                              <Button layoutX="353.0" layoutY="65.0" mnemonicParsing="false" text="📂 Ouvrir" />
-                              <Button layoutX="453.0" layoutY="25.0" mnemonicParsing="false" prefHeight="106.0" prefWidth="109.0" text="📑">
+                              <TextField fx:id="makeAdressBarInput" editable="false" layoutX="14.0" layoutY="65.0" prefHeight="21.0" prefWidth="326.0" promptText="./exemple.csv" />
+                              <Button fx:id="makeOpenFolderButton" layoutX="353.0" layoutY="65.0" mnemonicParsing="false" text="📂 Ouvrir" />
+                              <Button fx:id="makeMainButton" layoutX="453.0" layoutY="25.0" mnemonicParsing="false" prefHeight="106.0" prefWidth="109.0" text="📑">
                                  <font>
                                     <Font size="36.0" />
                                  </font>
@@ -150,18 +150,18 @@
                         <Label fx:id="searchViewGenderAffected" layoutX="13.0" layoutY="125.0" prefHeight="17.0" prefWidth="141.0" text="Genre Compatible :" />
                      </children>
                   </Pane>
-                  <Pane layoutX="345.0" layoutY="300.0" prefHeight="54.0" prefWidth="241.0">
+                  <Pane layoutX="316.0" layoutY="300.0" prefHeight="54.0" prefWidth="270.0">
                      <children>
-                        <Button fx:id="searchBreakButton" layoutX="14.0" layoutY="12.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="67.0" text="💔Délier" />
-                        <Button fx:id="searchNotAssignable" layoutX="106.0" layoutY="13.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="121.0" text="❌ Non affectable" />
+                        <Button fx:id="searchBreakButton" layoutX="14.0" layoutY="12.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="90.0" text="💔Délier" />
+                        <Button fx:id="searchNotAssignable" layoutX="128.0" layoutY="13.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="128.0" text="❌ Non affectable" />
                      </children>
                   </Pane>
-                  <Button fx:id="searchEditButton" alignment="TOP_CENTER" layoutX="43.0" layoutY="300.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="80.0" text="✏️">
+                  <Button fx:id="searchEditButton" alignment="TOP_CENTER" layoutX="43.0" layoutY="300.0" mnemonicParsing="false" prefHeight="53.0" prefWidth="77.0" text="✏️">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Label layoutX="61.0" layoutY="336.0" text="Modifier" />
+                  <Label layoutX="59.0" layoutY="336.0" text="Modifier" />
                </children></AnchorPane>
          </content>
       </Tab>
@@ -237,7 +237,7 @@
                               <Font size="24.0" />
                            </font>
                         </Button>
-                        <Label layoutX="30.0" layoutY="51.0" text="Annuler" />
+                        <Label alignment="CENTER" layoutX="19.0" layoutY="60.0" prefHeight="17.0" prefWidth="64.0" text="Annuler" />
                      </children>
                   </Pane>
                   <Button fx:id="editDeleteButton" alignment="TOP_CENTER" layoutX="36.0" layoutY="277.0" mnemonicParsing="false" prefHeight="66.0" prefWidth="74.0" text="🗑️">
@@ -245,7 +245,7 @@
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Label layoutX="45.0" layoutY="312.0" text="Supprimer" />
+                  <Label alignment="CENTER" layoutX="37.0" layoutY="326.0" prefHeight="17.0" prefWidth="73.0" text="Supprimer" />
                </children></AnchorPane>
          </content>
       </Tab>
