@@ -1,11 +1,15 @@
 package poo;
 
 import java.io.File;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
-import java.util.Map.Entry;
+import java.util.List;
 
+import fr.ulille.but.sae2_02.graphes.Arete;
+import fr.ulille.but.sae2_02.graphes.CalculAffectation;
+import fr.ulille.but.sae2_02.graphes.GrapheNonOrienteValue;
+import graph.AffectationUtil;
 import ihm.TeenRow;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
@@ -16,6 +20,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Tab;
@@ -28,6 +33,9 @@ import javafx.scene.input.MouseButton;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import poo.data.DataCSV;
+import poo.exception.edit.EditAddTeenAlreadyExistException;
+import poo.exception.edit.EditCancelNoTeenFoundException;
+import poo.exception.edit.EditDelteNoTeenFoundException;
 import poo.exception.edit.EditParametersIsEmptyException;
 import poo.exception.file.FileReadingException;
 import poo.exception.search.AffectedNotFoundException;
@@ -39,6 +47,62 @@ public class Platform extends Application {
     private HashMap<Teenager, Teenager> history = new HashMap<Teenager, Teenager>();
     private HashMap<Teenager, Teenager> nonAffectable = new HashMap<Teenager, Teenager>();
     Parent root;
+    // Window :
+
+    TabPane windowTab;
+
+    // Tab Select :
+    TableView selectTab;
+
+    Button importationOpenFolderButton;
+    TextField selectionAdressBarInput;
+    ProgressBar importationProgressBar;
+    Button importationMainButton;
+    Label importationProgressBarValue;
+    Label importationTextValue;
+
+    // Tab view :
+    TableView viewTab;
+
+    TextField savaSaveAdressBarInput;
+
+    Button viewMainButton;
+    Button viewPriorityDefaultInit;
+
+    ChoiceBox viewCountrySelection;
+    ChoiceBox viewCountryAffectedSelection;
+
+    // Tab Search :
+    Tab searchTab;
+
+    TextField searchNameInput;
+    TextField searchFirstNameInput;
+    ChoiceBox searchNationalitySelection;
+
+    Button searchMainButton;
+    Button searchBreakButton;
+    Button searchNotAssignable;
+    Button searchEditButton;
+
+    // Tab edit :
+    Tab editTab;
+    TextField editNameInput;
+    TextField editFirstNameInput;
+    ChoiceBox editNationalitySelection;
+    DatePicker editBirthDateInput;
+
+    ChoiceBox editAnimalCompatibleSelection;
+    ChoiceBox editGenderCompatibleSelection;
+    ChoiceBox editGenderSelection;
+
+    CheckBox editNoNutsCheckBox;
+    CheckBox editVeganCheckBox;
+
+    Button editDeleteButton;
+    Button editCancelButton;
+    Button editAddButton;
+    Button editEditButton;
+
     private FXMLLoader loader = new FXMLLoader();
     private java.net.URL fxmlFileUrl = getClass().getResource("main.fxml");
 
@@ -51,24 +115,80 @@ public class Platform extends Application {
         loader.setLocation(fxmlFileUrl);
         root = loader.load();
         root.setStyle("-fx-font-family: 'Noto Color Emoji';");
-
         Scene scene = new Scene(root);
         stage.setScene(scene);
         stage.setTitle("SAÉ2.01|2.02|Logiciel d'attribution de pairs");
         stage.show();
-
+        // Init()
+        init();
+        ////////////// Launch
         setChoiceBoxList();
 
         select();
     }
 
+    public void init() {
+        // Window :
+        this.windowTab = (TabPane) loader.getNamespace().get("windowTab");
+
+        // Tab Select :
+        this.importationOpenFolderButton = ((Button) loader.getNamespace().get("importationOpenFolderButton"));
+        this.selectionAdressBarInput = ((TextField) loader.getNamespace().get("selectionAdressBarInput"));
+        this.importationProgressBar = ((ProgressBar) loader.getNamespace().get("importationProgressBar"));
+        this.importationMainButton = ((Button) loader.getNamespace().get("importationMainButton"));
+        this.importationProgressBarValue = ((Label) loader.getNamespace().get("importationProgressBarValue"));
+        this.importationTextValue = ((Label) loader.getNamespace().get("importationTextValue"));
+
+        this.savaSaveAdressBarInput = (TextField) loader.getNamespace().get("savaSaveAdressBarInput");
+
+        // Tab View :
+
+        this.viewTab = (TableView) loader.getNamespace().get("viewTab");
+
+        this.viewMainButton = (Button) loader.getNamespace().get("viewMainButton");
+        this.viewPriorityDefaultInit = (Button) loader.getNamespace().get("viewPriorityDefaultInit");
+
+        this.viewCountrySelection = (ChoiceBox) loader.getNamespace().get("viewCountrySelection");
+        this.viewCountryAffectedSelection = (ChoiceBox) loader.getNamespace().get("viewCountryAffectedSelection");
+
+        // Tab Search :
+        this.searchTab = (Tab) loader.getNamespace().get("searchTab");
+        this.searchNameInput = (TextField) loader.getNamespace().get("searchNameInput");
+        this.searchFirstNameInput = (TextField) loader.getNamespace().get("searchFirstNameInput");
+        this.searchNationalitySelection = (ChoiceBox) loader.getNamespace().get("searchNationalitySelection");
+
+        this.searchMainButton = (Button) loader.getNamespace().get("searchMainButton");
+
+        this.searchBreakButton = (Button) loader.getNamespace().get("searchBreakButton");
+        this.searchNotAssignable = (Button) loader.getNamespace().get("searchNotAssignable");
+
+        this.searchEditButton = (Button) loader.getNamespace().get("searchEditButton");
+
+        // Tab edit :
+        this.editTab = (Tab) loader.getNamespace().get("editTab");
+
+        this.editNameInput = (TextField) loader.getNamespace().get("editNameInput");
+        this.editFirstNameInput = (TextField) loader.getNamespace().get("editFirstNameInput");
+        this.editNationalitySelection = (ChoiceBox) loader.getNamespace().get("editNationalitySelection");
+        this.editBirthDateInput = (DatePicker) loader.getNamespace().get("editBirthDateInput");
+
+        this.editAnimalCompatibleSelection = (ChoiceBox) loader.getNamespace()
+                .get("editAnimalCompatibleSelection");
+        this.editGenderCompatibleSelection = (ChoiceBox) loader.getNamespace()
+                .get("editGenderCompatibleSelection");
+        this.editGenderSelection = (ChoiceBox) loader.getNamespace().get("editGenderSelection");
+
+        this.editNoNutsCheckBox = (CheckBox) loader.getNamespace().get("editNoNutsCheckBox");
+        this.editVeganCheckBox = (CheckBox) loader.getNamespace().get("editVeganCheckBox");
+
+        this.editDeleteButton = (Button) loader.getNamespace().get("editDeleteButton");
+        this.editCancelButton = (Button) loader.getNamespace().get("editCancelButton");
+        this.editAddButton = (Button) loader.getNamespace().get("editAddButton");
+        this.editEditButton = (Button) loader.getNamespace().get("editEditButton");
+    }
+
     public void select() {
-        Button importationOpenFolderButton = ((Button) loader.getNamespace().get("importationOpenFolderButton"));
-        TextField selectionAdressBarInput = ((TextField) loader.getNamespace().get("selectionAdressBarInput"));
-        ProgressBar importationProgressBar = ((ProgressBar) loader.getNamespace().get("importationProgressBar"));
-        Button importationMainButton = ((Button) loader.getNamespace().get("importationMainButton"));
-        Label importationProgressBarValue = ((Label) loader.getNamespace().get("importationProgressBarValue"));
-        Label importationTextValue = ((Label) loader.getNamespace().get("importationTextValue"));
+
         importationOpenFolderButton.setOnAction(event -> {
             final FileChooser dialog = new FileChooser();
             dialog.getExtensionFilters().addAll(
@@ -77,6 +197,7 @@ public class Platform extends Application {
             final File directory = dialog.showOpenDialog(importationOpenFolderButton.getScene().getWindow());
             if (directory != null) {
                 selectionAdressBarInput.setText(directory.getAbsolutePath());
+                savaSaveAdressBarInput.setText(directory.getAbsolutePath());
             }
         });
         importationMainButton.setOnAction(event -> {
@@ -91,13 +212,12 @@ public class Platform extends Application {
                 importationTextValue.setText("Lecture du fichier ...");
                 if (teenagers != null) {
                     teenagers = new DataCSV(selectionAdressBarInput.getText()).toTeenagers();
-                    for (int i = 1; i < teenagers.size(); i++) {/// A changer avec le graphe @Pierre
-                        affectation.put(teenagers.get(i), teenagers.get(i - 1));
-                    }
+                    makeAffectation(Country.FRANCE, Country.GERMANY);
                     importationProgressBar.setProgress(1);
                     importationProgressBarValue.setText(importationProgressBar.getProgress() * 100 + "%");
                     importationTextValue.setText("Fichier charger.");
                     importationProgressBar.setStyle("-fx-accent: #32CD32;");
+
                     view();
                 } else {
                     importationProgressBar.setStyle("-fx-accent: red;");
@@ -115,17 +235,6 @@ public class Platform extends Application {
     }
 
     public void view() {
-        System.out.println("début de view");
-        TableView viewTab = (TableView) loader.getNamespace().get("viewTab");
-
-        Button viewMainButton = (Button) loader.getNamespace().get("viewMainButton");
-        Button viewPriorityDefaultInit = (Button) loader.getNamespace().get("viewPriorityDefaultInit");
-
-        TabPane windowTab = (TabPane) loader.getNamespace().get("windowTab");
-        Tab searchTab = (Tab) loader.getNamespace().get("searchTab");
-
-        ChoiceBox viewCountrySelection = (ChoiceBox) loader.getNamespace().get("viewCountrySelection");
-        ChoiceBox viewCountryAffectedSelection = (ChoiceBox) loader.getNamespace().get("viewCountryAffectedSelection");
 
         ObservableList<TeenRow> data = FXCollections.observableArrayList();
         UpdateTab(viewTab, data);
@@ -139,32 +248,20 @@ public class Platform extends Application {
             }
         });
         viewMainButton.setOnAction(event -> {
-            // La méthode de @Pierre;
+            makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                    Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
             data.clear();
             UpdateTab(viewTab, data);
             viewTab.refresh();
         });
         viewPriorityDefaultInit.setOnAction(event -> {
             viewCountrySelection.setValue("France");
-            viewCountrySelection.setValue("Allemagne");
+            viewCountryAffectedSelection.setValue("Allemagne");
         });
 
     }
 
     public void search(String name, String forename, String country) {
-        TextField searchNameInput = (TextField) loader.getNamespace().get("searchNameInput");
-        TextField searchFirstNameInput = (TextField) loader.getNamespace().get("searchFirstNameInput");
-        ChoiceBox searchNationalitySelection = (ChoiceBox) loader.getNamespace().get("searchNationalitySelection");
-
-        Button searchMainButton = (Button) loader.getNamespace().get("searchMainButton");
-
-        Button searchBreakButton = (Button) loader.getNamespace().get("searchBreakButton");
-        Button searchNotAssignable = (Button) loader.getNamespace().get("searchNotAssignable");
-
-        Button searchEditButton = (Button) loader.getNamespace().get("searchEditButton");
-
-        TabPane windowTab = (TabPane) loader.getNamespace().get("windowTab");
-        Tab editTab = (Tab) loader.getNamespace().get("editTab");
 
         if (name != null && forename != null && country != null) {
             searchNameInput.setText(name);
@@ -198,67 +295,74 @@ public class Platform extends Application {
         });
 
         searchEditButton.setOnAction(event -> {
-            if (!searchFirstNameInput.getText().isEmpty() && !searchNameInput.getText().isEmpty()) {
+            if (findTeenager(searchNameInput.getText(), searchFirstNameInput.getText()) != null) {
                 edit(searchNameInput.getText(), searchFirstNameInput.getText(),
                         searchNationalitySelection.getValue().toString());
-                windowTab.getSelectionModel().select(editTab);
             } else {
                 new EditParametersIsEmptyException();
             }
+            windowTab.getSelectionModel().select(editTab);
         });
 
     }
 
     public void edit(String name, String forename, String country) {
-        TextField editNameInput = (TextField) loader.getNamespace().get("editNameInput");
-        TextField editFirstNameInput = (TextField) loader.getNamespace().get("editFirstNameInput");
-        ChoiceBox editNationalitySelection = (ChoiceBox) loader.getNamespace().get("editNationalitySelection");
 
-        ChoiceBox editAnimalCompatibleSelection = (ChoiceBox) loader.getNamespace()
-                .get("editAnimalCompatibleSelection");
-        ChoiceBox editGenderCompatibleSelection = (ChoiceBox) loader.getNamespace()
-                .get("editGenderCompatibleSelection");
-        ChoiceBox editGenderSelection = (ChoiceBox) loader.getNamespace().get("editGenderSelection");
-
-        CheckBox editNoNutsCheckBox = (CheckBox) loader.getNamespace().get("editNoNutsCheckBox");
-        CheckBox editVeganCheckBox = (CheckBox) loader.getNamespace().get("editVeganCheckBox");
-        Teenager t = findTeenager(name, forename);
-        if (t != null) {
-            editNameInput.setText(t.getName());
-            editFirstNameInput.setText(t.getForename());
-            editNationalitySelection.setValue(t.getCountry().getFrenchValue());
-
-            editAnimalCompatibleSelection.setValue(
-                    t.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue().equals("yes") ? "Oui"
-                            : t.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue().equals("yes")
-                                    ? "Non, j'en ai un"
-                                    : "Non");
-            editGenderSelection.setValue(
-                    t.getRequirements().get(CriterionName.GENDER).getValue().equals("male") ? "Homme"
-                            : t.getRequirements().get(CriterionName.GENDER).getValue().equals("female") ? "Femme"
-                                    : "Neutre");
-            if (t.getRequirements().get(CriterionName.PAIR_GENDER) != null) {
-                editGenderCompatibleSelection.setValue(
-                        t.getRequirements().get(CriterionName.PAIR_GENDER).getValue().equals("male") ? "Homme"
-                                : t.getRequirements().get(CriterionName.PAIR_GENDER).getValue().equals("female")
-                                        ? "Femme"
-                                        : "Neutre");
-            } else {
-                editGenderCompatibleSelection.setValue("Neutre");
-            }
-            if (t.getRequirements().get(CriterionName.HOST_FOOD) != null) {
-                String[] food = t.getRequirements().get(CriterionName.HOST_FOOD).getValue().split(",");
-                for (String v : food) {
-                    if (v.toLowerCase().equals("nonuts")) {
-                        editNoNutsCheckBox.setSelected(true);
-                    }
-                    if (v.toLowerCase().equals("vegetarian")) {
-                        editVeganCheckBox.setSelected(true);
-                    }
-                }
-            }
+        if (name != null && forename != null && findTeenager(name, forename) != null) {
+            editShowInformations(findTeenager(name, forename));
         }
 
+        editDeleteButton.setOnAction(event -> {
+            Teenager t = findTeenager(editNameInput.getText(), editFirstNameInput.getText());
+            if (t != null) {
+                teenagers.remove(t);
+                affectation.remove(t);
+                affectation.remove(findAffectedTeenager(t.getName(), t.getForename()));
+                makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                        Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
+            } else {
+                new EditDelteNoTeenFoundException();
+            }
+        });
+        editCancelButton.setOnAction(event -> {
+            Teenager t = findTeenager(editNameInput.getText(), editFirstNameInput.getText());
+            if (t != null) {
+                editShowInformations(t);
+            } else {
+                new EditCancelNoTeenFoundException();
+            }
+        });
+        editAddButton.setOnAction(event -> {
+            Teenager t = findTeenager(editNameInput.getText(), editFirstNameInput.getText());
+
+            if (t == null) {
+                int id = 0;
+                for (int i = 0; i < teenagers.size(); i++) {
+                    if (teenagers.get(i).equals(t)) {
+                        id = i;
+                    }
+                }
+                Teenager newT = makeNewTeenager(id);
+                teenagers.add(newT);
+            } else {
+                new EditAddTeenAlreadyExistException();
+            }
+        });
+        editEditButton.setOnAction(event -> {
+            Teenager t = findTeenager(editNameInput.getText(), editFirstNameInput.getText());
+
+            if (t != null) {
+                Teenager newT = makeNewTeenager(t.getId());
+                affectation.remove(findAffectedTeenager(t.getName(), t.getForename()));
+                affectation.remove(t);
+                teenagers.remove(t);
+                teenagers.add(newT);
+                makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                        Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
+            } else {
+                new EditAddTeenAlreadyExistException();
+            }
+        });
     }
 
     public Teenager findTeenager(String name, String foreName) {
@@ -407,41 +511,34 @@ public class Platform extends Application {
     }
 
     public void setChoiceBoxList() {
-        ChoiceBox viewCountrySelection = (ChoiceBox) loader.getNamespace().get("viewCountrySelection");
         viewCountrySelection.getItems().add(Country.FRANCE.getFrenchValue());
         viewCountrySelection.getItems().add(Country.GERMANY.getFrenchValue());
         viewCountrySelection.getItems().add(Country.ITALY.getFrenchValue());
         viewCountrySelection.getItems().add(Country.SPAIN.getFrenchValue());
-        ChoiceBox viewCountryAffectedSelection = (ChoiceBox) loader.getNamespace().get("viewCountryAffectedSelection");
+
         viewCountryAffectedSelection.getItems().add(Country.FRANCE.getFrenchValue());
         viewCountryAffectedSelection.getItems().add(Country.GERMANY.getFrenchValue());
         viewCountryAffectedSelection.getItems().add(Country.ITALY.getFrenchValue());
         viewCountryAffectedSelection.getItems().add(Country.SPAIN.getFrenchValue());
-        ChoiceBox searchNationalitySelection = (ChoiceBox) loader.getNamespace().get("searchNationalitySelection");
+
         searchNationalitySelection.getItems().add(Country.FRANCE.getFrenchValue());
         searchNationalitySelection.getItems().add(Country.GERMANY.getFrenchValue());
         searchNationalitySelection.getItems().add(Country.ITALY.getFrenchValue());
         searchNationalitySelection.getItems().add(Country.SPAIN.getFrenchValue());
 
-        ChoiceBox editNationalitySelection = (ChoiceBox) loader.getNamespace().get("editNationalitySelection");
         editNationalitySelection.getItems().add(Country.FRANCE.getFrenchValue());
         editNationalitySelection.getItems().add(Country.GERMANY.getFrenchValue());
         editNationalitySelection.getItems().add(Country.ITALY.getFrenchValue());
         editNationalitySelection.getItems().add(Country.SPAIN.getFrenchValue());
 
-        ChoiceBox editAnimalCompatibleSelection = (ChoiceBox) loader.getNamespace()
-                .get("editAnimalCompatibleSelection");
         editAnimalCompatibleSelection.getItems().add("Oui");
         editAnimalCompatibleSelection.getItems().add("Non");
         editAnimalCompatibleSelection.getItems().add("Non, j'en ai un");
 
-        ChoiceBox editGenderCompatibleSelection = (ChoiceBox) loader.getNamespace()
-                .get("editGenderCompatibleSelection");
         editGenderCompatibleSelection.getItems().add("Homme");
         editGenderCompatibleSelection.getItems().add("Femme");
         editGenderCompatibleSelection.getItems().add("Neutre");
 
-        ChoiceBox editGenderSelection = (ChoiceBox) loader.getNamespace().get("editGenderSelection");
         editGenderSelection.getItems().add("Homme");
         editGenderSelection.getItems().add("Femme");
         editGenderSelection.getItems().add("Neutre");
@@ -450,6 +547,128 @@ public class Platform extends Application {
         viewCountryAffectedSelection.setValue("Allemagne");
         searchNationalitySelection.setValue("France");
         editNationalitySelection.setValue("France");
+
+    }
+
+    public void makeAffectation(Country guestCountry, Country hostCountry) {
+        /*
+         * for (int i = 1; i < teenagers.size(); i++) {/// A changer avec le
+         * graphe @Pierre
+         * affectation.put(teenagers.get(i), teenagers.get(i - 1));
+         * }
+         */
+        GrapheNonOrienteValue<Teenager> graph = new GrapheNonOrienteValue<>();
+        ArrayList<Teenager> guestCountryTeens = new ArrayList<>();
+        ArrayList<Teenager> hostCountryTeens = new ArrayList<>();
+        for (Teenager teenager : teenagers) {
+            if (teenager.getCountry() == guestCountry)
+                guestCountryTeens.add(teenager);
+            else if (teenager.getCountry() == hostCountry)
+                hostCountryTeens.add(teenager);
+        }
+        if (guestCountryTeens.size() > hostCountryTeens.size()) {
+            ArrayList<Teenager> tmp = new ArrayList<>();
+            for (int i = hostCountryTeens.size() + 1; i < guestCountryTeens.size() - hostCountryTeens.size(); i++) {
+                tmp.add(guestCountryTeens.get(i));
+            }
+            guestCountryTeens.removeAll(tmp);
+        } else if (hostCountryTeens.size() > guestCountryTeens.size()) {
+            ArrayList<Teenager> tmp = new ArrayList<>();
+            for (int i = guestCountryTeens.size() + 1; i < hostCountryTeens.size() - guestCountryTeens.size(); i++) {
+                tmp.add(hostCountryTeens.get(i));
+            }
+            hostCountryTeens.removeAll(tmp);
+        }
+        for (Teenager teenager : guestCountryTeens) {
+            graph.ajouterSommet(teenager);
+        }
+        for (Teenager teenager : hostCountryTeens) {
+            graph.ajouterSommet(teenager);
+        }
+        for (Teenager guest : guestCountryTeens) {
+            for (Teenager host : hostCountryTeens) {
+                graph.ajouterArete(host, guest, AffectationUtil.advancedWeight(host, guest));
+            }
+        }
+        CalculAffectation<Teenager> calculAffectationTeens = new CalculAffectation<>(graph, guestCountryTeens,
+                hostCountryTeens);
+        List<Arete<Teenager>> aretes = calculAffectationTeens.calculerAffectation();
+        for (Arete<Teenager> arete : aretes) {
+            affectation.put(arete.getExtremite1(), arete.getExtremite2());
+        }
+    }
+
+    public void editShowInformations(Teenager t) {
+        editNameInput.setText(t.getName());
+        editFirstNameInput.setText(t.getForename());
+        editNationalitySelection.setValue(t.getCountry().getFrenchValue());
+        editBirthDateInput.setValue(t.getBirthDate());
+
+        editAnimalCompatibleSelection.setValue(
+                t.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue().equals("yes") ? "Oui"
+                        : t.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue().equals("yes")
+                                ? "Non, j'en ai un"
+                                : "Non");
+        editGenderSelection.setValue(
+                t.getRequirements().get(CriterionName.GENDER).getValue().equals("male") ? "Homme"
+                        : t.getRequirements().get(CriterionName.GENDER).getValue().equals("female") ? "Femme"
+                                : "Neutre");
+        if (t.getRequirements().get(CriterionName.PAIR_GENDER) != null) {
+            editGenderCompatibleSelection.setValue(
+                    t.getRequirements().get(CriterionName.PAIR_GENDER).getValue().equals("male") ? "Homme"
+                            : t.getRequirements().get(CriterionName.PAIR_GENDER).getValue().equals("female")
+                                    ? "Femme"
+                                    : "Neutre");
+        } else {
+            editGenderCompatibleSelection.setValue("Neutre");
+        }
+        if (t.getRequirements().get(CriterionName.HOST_FOOD) != null) {
+            String[] food = t.getRequirements().get(CriterionName.HOST_FOOD).getValue().split(",");
+            for (String v : food) {
+                if (v.toLowerCase().equals("nonuts")) {
+                    editNoNutsCheckBox.setSelected(true);
+                }
+                if (v.toLowerCase().equals("vegetarian")) {
+                    editVeganCheckBox.setSelected(true);
+                }
+            }
+        }
+    }
+
+    Teenager makeNewTeenager(int id) {
+        Teenager t = new Teenager(id, editNameInput.getText(), editFirstNameInput.getText(),
+                editBirthDateInput.getValue(),
+                Country.frenchValueToCountry(editNationalitySelection.getValue().toString()));
+        HashMap<CriterionName, Criterion> r = new HashMap<CriterionName, Criterion>();
+        r.put(CriterionName.HOST_HAS_ANIMAL,
+                editAnimalCompatibleSelection.getValue().toString().equals("Non, j'en ai un")
+                        ? new Criterion("HOST_HAS_ANIMAL", "yes")
+                        : new Criterion("HOST_HAS_ANIMAL", "no"));
+        r.put(CriterionName.GUEST_ANIMAL_ALLERGY,
+                editAnimalCompatibleSelection.getValue().toString().equals("Oui")
+                        ? new Criterion("HOST_HAS_ANIMAL", "yes")
+                        : new Criterion("HOST_HAS_ANIMAL", "no"));
+        r.put(CriterionName.GENDER,
+                editGenderSelection.getValue().toString().equals("Homme")
+                        ? new Criterion("GENDER", "male")
+                        : editGenderSelection.getValue().toString().equals("Femme")
+                                ? new Criterion("GENDER", "female")
+                                : new Criterion("GENDER", "other"));
+
+        r.put(CriterionName.PAIR_GENDER,
+                editGenderCompatibleSelection.getValue().toString().equals("Homme")
+                        ? new Criterion("PAIR_GENDER", "male")
+                        : editGenderCompatibleSelection.getValue().toString().equals("Femme")
+                                ? new Criterion("PAIR_GENDER", "female")
+                                : new Criterion("PAIR_GENDER", "other"));
+        if (editNoNutsCheckBox.isSelected() || editVeganCheckBox.isSelected()) {
+            String al = editNoNutsCheckBox.isSelected()
+                    ? editVeganCheckBox.isSelected() ? "nonuts,vegetarian" : "nonuts"
+                    : "vegetarian";
+            r.put(CriterionName.GUEST_FOOD, new Criterion("GUEST_FOOD", al));
+        }
+        t.setRequirements(r);
+        return t;
 
     }
 

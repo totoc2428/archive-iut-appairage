@@ -152,4 +152,8 @@ public class Teenager {
     public boolean IsFrancais() {
         return this.country == Country.FRANCE;
     }
+
+    public int getId() {
+        return id;
+    }
 }

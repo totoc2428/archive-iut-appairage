@@ -54,4 +54,13 @@ public enum Country {
         }
         return null;
     }
+
+    public static Country frenchValueToCountry(String frenchValue) {
+        for (Country c : Country.values()) {
+            if (c.getFrenchValue().equals(frenchValue)) {
+                return c;
+            }
+        }
+        return null;
+    }
 }
