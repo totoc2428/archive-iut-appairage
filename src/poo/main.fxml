@@ -253,7 +253,7 @@
         <content>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                <children>
-                  <Button id="importationMainButton" fx:id="savaSaveButton" layoutX="47.0" layoutY="52.0" mnemonicParsing="false" prefHeight="106.0" prefWidth="109.0" text="💾">
+                  <Button id="importationMainButton" fx:id="saveSaveButton" layoutX="47.0" layoutY="52.0" mnemonicParsing="false" prefHeight="106.0" prefWidth="109.0" text="💾">
                      <font>
                         <Font size="36.0" />
                      </font>
@@ -265,7 +265,7 @@
                      </font>
                   </Button>
                   <Label layoutX="196.0" layoutY="141.0" text="Enregistrer sous" />
-                  <TextField id="selectionAdressBarInput" fx:id="savaSaveAdressBarInput" editable="false" layoutX="48.0" layoutY="218.0" prefHeight="25.0" prefWidth="463.0" promptText="./exemples.csv" />
+                  <TextField id="selectionAdressBarInput" fx:id="saveSaveAdressBarInput" editable="false" layoutX="48.0" layoutY="218.0" prefHeight="25.0" prefWidth="463.0" promptText="./exemples.csv" />
                   <Label layoutX="48.0" layoutY="186.0" prefHeight="25.0" prefWidth="200.0" text="Répertoire de destination : ">
                      <font>
                         <Font size="16.0" />

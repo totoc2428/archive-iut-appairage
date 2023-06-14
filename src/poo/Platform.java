@@ -1,6 +1,7 @@
 package poo;
 
 import java.io.File;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,12 +41,14 @@ import poo.exception.edit.EditCancelNoTeenFoundException;
 import poo.exception.edit.EditDelteNoTeenFoundException;
 import poo.exception.edit.EditParametersIsEmptyException;
 import poo.exception.file.FileReadingException;
+import poo.exception.save.SavePathsFileNotExistException;
+import poo.exception.save.SavePathsIsEmptyException;
 import poo.exception.search.AffectedNotFoundException;
 import poo.exception.search.NotAssignableException;
 import poo.exception.search.TeenNotFoundException;
 
 public class Platform extends Application {
-    private ArrayList<Teenager> teenagers;
+    private ArrayList<Teenager> teenagers = new ArrayList<Teenager>();
     private HashMap<Teenager, Teenager> affectation = new HashMap<Teenager, Teenager>();
     private HashMap<Teenager, Teenager> history = new HashMap<Teenager, Teenager>();
     private HashMap<Teenager, Teenager> nonAffectable = new HashMap<Teenager, Teenager>();
@@ -66,8 +69,6 @@ public class Platform extends Application {
 
     // Tab view :
     TableView viewTab;
-
-    TextField savaSaveAdressBarInput;
 
     Button viewMainButton;
     Button viewPriorityDefaultInit;
@@ -106,6 +107,12 @@ public class Platform extends Application {
     Button editAddButton;
     Button editEditButton;
 
+    // Tab Save :
+    Button saveSaveButton;
+    Button saveSaveAsButton;
+
+    TextField saveSaveAdressBarInput;
+
     private FXMLLoader loader = new FXMLLoader();
     private java.net.URL fxmlFileUrl = getClass().getResource("main.fxml");
 
@@ -124,10 +131,15 @@ public class Platform extends Application {
         stage.show();
         // Init()
         init();
-        ////////////// Launch
         setChoiceBoxList();
 
+        ////////////// Launch
         select();
+        view();
+        search(null, null, null);
+        edit(null, null, null);
+        save();
+
     }
 
     public void init() {
@@ -141,8 +153,6 @@ public class Platform extends Application {
         this.importationMainButton = ((Button) loader.getNamespace().get("importationMainButton"));
         this.importationProgressBarValue = ((Label) loader.getNamespace().get("importationProgressBarValue"));
         this.importationTextValue = ((Label) loader.getNamespace().get("importationTextValue"));
-
-        this.savaSaveAdressBarInput = (TextField) loader.getNamespace().get("savaSaveAdressBarInput");
 
         // Tab View :
 
@@ -188,6 +198,11 @@ public class Platform extends Application {
         this.editCancelButton = (Button) loader.getNamespace().get("editCancelButton");
         this.editAddButton = (Button) loader.getNamespace().get("editAddButton");
         this.editEditButton = (Button) loader.getNamespace().get("editEditButton");
+
+        // Tab Save :
+        this.saveSaveButton = (Button) loader.getNamespace().get("saveSaveButton");
+        this.saveSaveAsButton = (Button) loader.getNamespace().get("saveSaveAsButton");
+        this.saveSaveAdressBarInput = (TextField) loader.getNamespace().get("saveSaveAdressBarInput");
     }
 
     public void select() {
@@ -200,7 +215,7 @@ public class Platform extends Application {
             final File directory = dialog.showOpenDialog(importationOpenFolderButton.getScene().getWindow());
             if (directory != null) {
                 selectionAdressBarInput.setText(directory.getAbsolutePath());
-                savaSaveAdressBarInput.setText(directory.getAbsolutePath());
+                saveSaveAdressBarInput.setText(directory.getAbsolutePath());
             }
         });
         importationMainButton.setOnAction(event -> {
@@ -394,6 +409,39 @@ public class Platform extends Application {
 
             } else {
                 new EditAddTeenAlreadyExistException();
+            }
+        });
+    }
+
+    public void save() {
+        saveSaveButton.setOnAction(event -> {
+            if (!saveSaveAdressBarInput.getText().isEmpty()) {
+                if (Paths.get(saveSaveAdressBarInput.getText()).toFile().exists()) {
+                    new DataCSV(saveSaveAdressBarInput.getText()).Write(teenagers);
+                    new PopUpWindow("INFORMATION", "Le fichier a bien été sauvagardé");
+                } else {
+                    new SavePathsFileNotExistException();
+                }
+            } else {
+                new SavePathsIsEmptyException();
+            }
+        });
+        saveSaveAsButton.setOnAction(event -> {
+            final FileChooser dialog = new FileChooser();
+            dialog.getExtensionFilters().addAll(
+                    new FileChooser.ExtensionFilter("Fichier csv", "*.csv"));
+            dialog.setTitle("Choississez un fichier");
+            final File directory = dialog.showOpenDialog(saveSaveAsButton.getScene().getWindow());
+            saveSaveAdressBarInput.setText(directory.getAbsolutePath().toString());
+            if (!saveSaveAdressBarInput.getText().isEmpty()) {
+                if (Paths.get(saveSaveAdressBarInput.getText()).toFile().exists()) {
+                    new DataCSV(saveSaveAdressBarInput.getText()).Write(teenagers);
+                    new PopUpWindow("INFORMATION", "Le fichier a bien été sauvagardé");
+                } else {
+                    new SavePathsFileNotExistException();
+                }
+            } else {
+                new SavePathsIsEmptyException();
             }
         });
     }
