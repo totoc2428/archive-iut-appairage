@@ -1,6 +1,7 @@
 package poo;
 
 import java.io.File;
+import java.net.URL;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -278,7 +279,7 @@ public class Platform extends Application {
             final File directory = dialog.showOpenDialog(makeOpenFolderButton.getScene().getWindow());
             if (directory != null) {
                 makeAdressBarInput.setText(directory.getAbsolutePath());
-                saveSaveAdressBarInput.setText(directory.getAbsolutePath());
+                saveSaveAddressBarInput.setText(directory.getAbsolutePath());
             }
         });
 
