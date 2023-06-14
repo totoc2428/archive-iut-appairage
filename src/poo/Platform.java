@@ -780,7 +780,7 @@ public class Platform extends Application {
         }
     }
 
-    Teenager makeNewTeenager(int id) {
+    public Teenager makeNewTeenager(int id) {
         Teenager t = new Teenager(id, editNameInput.getText(), editFirstNameInput.getText(),
                 editBirthDateInput.getValue(),
                 Country.frenchValueToCountry(editNationalitySelection.getValue().toString()));
@@ -824,5 +824,5 @@ public class Platform extends Application {
     public static void main(String[] args) {
         Application.launch(args);
     }
-    
+
 }
