@@ -2,6 +2,7 @@ package poo;
 
 import java.io.File;
 import java.nio.file.Paths;
+import java.net.URL;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -61,7 +62,7 @@ public class Platform extends Application {
     TableView selectTab;
 
     Button importationOpenFolderButton;
-    TextField selectionAdressBarInput;
+    TextField selectionAddressBarInput;
     ProgressBar importationProgressBar;
     Button importationMainButton;
     Label importationProgressBarValue;
@@ -111,10 +112,10 @@ public class Platform extends Application {
     Button saveSaveButton;
     Button saveSaveAsButton;
 
-    TextField saveSaveAdressBarInput;
+    TextField saveSaveAddressBarInput;
 
     private FXMLLoader loader = new FXMLLoader();
-    private java.net.URL fxmlFileUrl = getClass().getResource("main.fxml");
+    private URL fxmlFileUrl = getClass().getResource("main.fxml");
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -148,7 +149,7 @@ public class Platform extends Application {
 
         // Tab Select :
         this.importationOpenFolderButton = ((Button) loader.getNamespace().get("importationOpenFolderButton"));
-        this.selectionAdressBarInput = ((TextField) loader.getNamespace().get("selectionAdressBarInput"));
+        this.selectionAddressBarInput = ((TextField) loader.getNamespace().get("selectionAddressBarInput"));
         this.importationProgressBar = ((ProgressBar) loader.getNamespace().get("importationProgressBar"));
         this.importationMainButton = ((Button) loader.getNamespace().get("importationMainButton"));
         this.importationProgressBarValue = ((Label) loader.getNamespace().get("importationProgressBarValue"));
@@ -202,7 +203,7 @@ public class Platform extends Application {
         // Tab Save :
         this.saveSaveButton = (Button) loader.getNamespace().get("saveSaveButton");
         this.saveSaveAsButton = (Button) loader.getNamespace().get("saveSaveAsButton");
-        this.saveSaveAdressBarInput = (TextField) loader.getNamespace().get("saveSaveAdressBarInput");
+        this.saveSaveAddressBarInput = (TextField) loader.getNamespace().get("saveSaveAddressBarInput");
     }
 
     public void select() {
@@ -214,8 +215,8 @@ public class Platform extends Application {
             dialog.setTitle("Choississez un fichier");
             final File directory = dialog.showOpenDialog(importationOpenFolderButton.getScene().getWindow());
             if (directory != null) {
-                selectionAdressBarInput.setText(directory.getAbsolutePath());
-                saveSaveAdressBarInput.setText(directory.getAbsolutePath());
+                selectionAddressBarInput.setText(directory.getAbsolutePath());
+                saveSaveAddressBarInput.setText(directory.getAbsolutePath());
             }
         });
         importationMainButton.setOnAction(event -> {
@@ -223,13 +224,13 @@ public class Platform extends Application {
             importationProgressBar.setProgress(0.25);
             importationProgressBarValue.setText(importationProgressBar.getProgress() * 100 + "%");
             importationTextValue.setText("Vérification des sources...");
-            if (!selectionAdressBarInput.getText().isEmpty()) {
-                teenagers = new DataCSV(selectionAdressBarInput.getText()).toTeenagers();
+            if (!selectionAddressBarInput.getText().isEmpty()) {
+                teenagers = new DataCSV(selectionAddressBarInput.getText()).toTeenagers();
                 importationProgressBar.setProgress(0.40);
                 importationProgressBarValue.setText(importationProgressBar.getProgress() * 100 + "%");
                 importationTextValue.setText("Lecture du fichier ...");
                 if (teenagers != null) {
-                    teenagers = new DataCSV(selectionAdressBarInput.getText()).toTeenagers();
+                    teenagers = new DataCSV(selectionAddressBarInput.getText()).toTeenagers();
                     makeAffectation(Country.FRANCE, Country.GERMANY);
                     importationProgressBar.setProgress(1);
                     importationProgressBarValue.setText(importationProgressBar.getProgress() * 100 + "%");
@@ -266,6 +267,7 @@ public class Platform extends Application {
             }
         });
         viewMainButton.setOnAction(event -> {
+            affectation.clear();
             makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                     Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
             data.clear();
@@ -415,9 +417,9 @@ public class Platform extends Application {
 
     public void save() {
         saveSaveButton.setOnAction(event -> {
-            if (!saveSaveAdressBarInput.getText().isEmpty()) {
-                if (Paths.get(saveSaveAdressBarInput.getText()).toFile().exists()) {
-                    new DataCSV(saveSaveAdressBarInput.getText()).Write(teenagers);
+            if (!saveSaveAddressBarInput.getText().isEmpty()) {
+                if (Paths.get(saveSaveAddressBarInput.getText()).toFile().exists()) {
+                    new DataCSV(saveSaveAddressBarInput.getText()).Write(teenagers);
                     new PopUpWindow("INFORMATION", "Le fichier a bien été sauvagardé");
                 } else {
                     new SavePathsFileNotExistException();
@@ -432,10 +434,10 @@ public class Platform extends Application {
                     new FileChooser.ExtensionFilter("Fichier csv", "*.csv"));
             dialog.setTitle("Choississez un fichier");
             final File directory = dialog.showOpenDialog(saveSaveAsButton.getScene().getWindow());
-            saveSaveAdressBarInput.setText(directory.getAbsolutePath().toString());
-            if (!saveSaveAdressBarInput.getText().isEmpty()) {
-                if (Paths.get(saveSaveAdressBarInput.getText()).toFile().exists()) {
-                    new DataCSV(saveSaveAdressBarInput.getText()).Write(teenagers);
+            saveSaveAddressBarInput.setText(directory.getAbsolutePath().toString());
+            if (!saveSaveAddressBarInput.getText().isEmpty()) {
+                if (Paths.get(saveSaveAddressBarInput.getText()).toFile().exists()) {
+                    new DataCSV(saveSaveAddressBarInput.getText()).Write(teenagers);
                     new PopUpWindow("INFORMATION", "Le fichier a bien été sauvagardé");
                 } else {
                     new SavePathsFileNotExistException();
@@ -632,55 +634,38 @@ public class Platform extends Application {
     }
 
     public void makeAffectation(Country guestCountry, Country hostCountry) {
-        for (int i = 1; i < teenagers.size(); i++) {/// A changer avec le
-            // graphe @Pierre
-            affectation.put(teenagers.get(i), teenagers.get(i - 1));
+        GrapheNonOrienteValue<Teenager> graph = new GrapheNonOrienteValue<>();
+        ArrayList<Teenager> guestCountryTeens = new ArrayList<>(), tmpGuest = new ArrayList<>();
+        ArrayList<Teenager> hostCountryTeens = new ArrayList<>(), tmpHost = new ArrayList<>();
+        for (Teenager teenager : teenagers) {
+            if (teenager.getCountry() == guestCountry) tmpGuest.add(teenager);
+            else if (teenager.getCountry() == hostCountry) tmpHost.add(teenager);
         }
-
-        /*
-         * GrapheNonOrienteValue<Teenager> graph = new GrapheNonOrienteValue<>();
-         * ArrayList<Teenager> guestCountryTeens = new ArrayList<>();
-         * ArrayList<Teenager> hostCountryTeens = new ArrayList<>();
-         * for (Teenager teenager : teenagers) {
-         * if (teenager.getCountry() == guestCountry)
-         * guestCountryTeens.add(teenager);
-         * else if (teenager.getCountry() == hostCountry)
-         * hostCountryTeens.add(teenager);
-         * }
-         * if (guestCountryTeens.size() > hostCountryTeens.size()) {
-         * ArrayList<Teenager> tmp = new ArrayList<>();
-         * for (int i = hostCountryTeens.size() + 1; i < guestCountryTeens.size() -
-         * hostCountryTeens.size(); i++) {
-         * tmp.add(guestCountryTeens.get(i));
-         * }
-         * guestCountryTeens.removeAll(tmp);
-         * } else if (hostCountryTeens.size() > guestCountryTeens.size()) {
-         * ArrayList<Teenager> tmp = new ArrayList<>();
-         * for (int i = guestCountryTeens.size() + 1; i < hostCountryTeens.size() -
-         * guestCountryTeens.size(); i++) {
-         * tmp.add(hostCountryTeens.get(i));
-         * }
-         * hostCountryTeens.removeAll(tmp);
-         * }
-         * for (Teenager teenager : guestCountryTeens) {
-         * graph.ajouterSommet(teenager);
-         * }
-         * for (Teenager teenager : hostCountryTeens) {
-         * graph.ajouterSommet(teenager);
-         * }
-         * for (Teenager guest : guestCountryTeens) {
-         * for (Teenager host : hostCountryTeens) {
-         * graph.ajouterArete(host, guest, AffectationUtil.advancedWeight(host, guest));
-         * }
-         * }
-         * CalculAffectation<Teenager> calculAffectationTeens = new
-         * CalculAffectation<>(graph, guestCountryTeens,
-         * hostCountryTeens);
-         * List<Arete<Teenager>> aretes = calculAffectationTeens.calculerAffectation();
-         * for (Arete<Teenager> arete : aretes) {
-         * affectation.put(arete.getExtremite1(), arete.getExtremite2());
-         * }
-         */
+        if (tmpHost.size() != tmpGuest.size()) {
+            int i = 0;
+            while (i < tmpGuest.size() && i < tmpHost.size()) {
+                guestCountryTeens.add(tmpGuest.get(i));
+                hostCountryTeens.add(tmpHost.get(i));
+                i++;
+            }
+        }
+        for (Teenager teenager : guestCountryTeens) {
+            graph.ajouterSommet(teenager);
+        }
+        for (Teenager teenager : hostCountryTeens) {
+            graph.ajouterSommet(teenager);
+        }
+        for (Teenager guest : guestCountryTeens) {
+            for (Teenager host : hostCountryTeens) {
+                graph.ajouterArete(host, guest, AffectationUtil.advancedWeight(host, guest));
+            }
+        }
+        CalculAffectation<Teenager> calculAffectationTeens = new CalculAffectation<>(graph, guestCountryTeens,
+                hostCountryTeens);
+        List<Arete<Teenager>> aretes = calculAffectationTeens.calculerAffectation();
+        for (Arete<Teenager> arete : aretes) {
+            affectation.put(arete.getExtremite1(), arete.getExtremite2());
+        }
     }
 
     public void editShowInformations(Teenager t) {
@@ -760,5 +745,4 @@ public class Platform extends Application {
     public static void main(String[] args) {
         Application.launch(args);
     }
-    
 }

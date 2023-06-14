@@ -1,5 +1,6 @@
 package graph;
 
+import poo.Criterion;
 import poo.CriterionName;
 import poo.HistoryManager;
 import poo.Teenager;
@@ -24,6 +25,10 @@ public class AffectationUtil {
     }
 
     public static double advancedWeight(Teenager host, Teenager visitor) {
+        for (CriterionName criterionName: CriterionName.values()) {
+            host.addRequirements(criterionName, new Criterion("",  criterionName.name()));
+            visitor.addRequirements(criterionName, new Criterion("",  criterionName.name()));
+        }
         double res = weight(host, visitor);
         ArrayList<String> hostFoods = new ArrayList<>(
                 List.of(host.getCriterionValue(CriterionName.HOST_FOOD).split(",")));
@@ -44,7 +49,7 @@ public class AffectationUtil {
             res += 5;
         }
 
-        if (HistoryManager.Retrieve(host).equals(visitor)) {
+        if (HistoryManager.Retrieve(host) != null && HistoryManager.Retrieve(host).equals(visitor)) {
             if (host.getCriterionValue(CriterionName.HISTORY).equals("same") && visitor.getCriterionValue(CriterionName.HISTORY).equals("same")) {
                 res -= 10;
             } else if (host.getCriterionValue(CriterionName.HISTORY).equals("other") || visitor.getCriterionValue(CriterionName.HISTORY).equals("other")) {

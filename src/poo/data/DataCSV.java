@@ -82,7 +82,7 @@ public class DataCSV {
         for (int i = 0; i < tab.size(); i++) {
             Teenager teen = new Teenager(i, tab.get(i).get(1), tab.get(i).get(0), LocalDate.parse(tab.get(i).get(3)),
                     Country.valueOf(tab.get(i).get(2)));
-            HashMap<CriterionName, Criterion> requirements = new HashMap<CriterionName, Criterion>();
+            HashMap<CriterionName, Criterion> requirements = new HashMap<>();
 
             for (int j = 0; j < tab.get(i).size() - 4; j++) {
                 Criterion c = new Criterion(tab.get(i).get(j + 4), ORDERLIST[j]);
