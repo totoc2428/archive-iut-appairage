@@ -1,7 +1,7 @@
 package poo.exception.data;
 
 public class DataNotFoundException extends Exception {
-    public DataNotFoundException(){
+    public DataNotFoundException() {
         super("Error in Data reading");
     }
 }

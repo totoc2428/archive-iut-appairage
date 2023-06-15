@@ -134,7 +134,7 @@ public class Teenager {
         return requirements;
     }
 
-    public void addRequirements (CriterionName criterionName, Criterion criterion) {
+    public void addRequirements(CriterionName criterionName, Criterion criterion) {
         if (this.requirements.get(criterionName) == null) {
             this.requirements.put(criterionName, criterion);
         }

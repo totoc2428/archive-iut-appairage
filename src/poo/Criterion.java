@@ -15,14 +15,21 @@ public class Criterion {
         this.label = CriterionName.valueOf(label);
     }
 
-    public boolean isValid () {
-        try{
-            if ((this.label == CriterionName.GUEST_ANIMAL_ALLERGY || this.label == CriterionName.HOST_HAS_ANIMAL) && (!this.value.equals("yes") && !this.value.equals("no"))) throw new InvalidAnimalException();
-            else if (this.label == CriterionName.GENDER && !(this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw  new InvalidGenderException();
-            else if (this.label == CriterionName.PAIR_GENDER && !(this.value.equals("") || this.value.equals("male") || this.value.equals("female") || this.value.equals("other"))) throw new InvalidGenderException();
-            else if (this.label == CriterionName.HISTORY && !(this.value.equals("") || this.value.equals("same") || this.value.equals("other"))) throw new InvalidHistoryException();
-        }
-        catch (InvalidAnimalException | InvalidGenderException | InvalidHistoryException e ) {
+    public boolean isValid() {
+        try {
+            if ((this.label == CriterionName.GUEST_ANIMAL_ALLERGY || this.label == CriterionName.HOST_HAS_ANIMAL)
+                    && (!this.value.equals("yes") && !this.value.equals("no")))
+                throw new InvalidAnimalException();
+            else if (this.label == CriterionName.GENDER
+                    && !(this.value.equals("male") || this.value.equals("female") || this.value.equals("other")))
+                throw new InvalidGenderException();
+            else if (this.label == CriterionName.PAIR_GENDER && !(this.value.equals("") || this.value.equals("male")
+                    || this.value.equals("female") || this.value.equals("other")))
+                throw new InvalidGenderException();
+            else if (this.label == CriterionName.HISTORY
+                    && !(this.value.equals("") || this.value.equals("same") || this.value.equals("other")))
+                throw new InvalidHistoryException();
+        } catch (InvalidAnimalException | InvalidGenderException | InvalidHistoryException e) {
             System.out.println(e.getMessage());
             return false;
         }
@@ -32,9 +39,12 @@ public class Criterion {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Criterion criterion)) return false;
-        if (!Objects.equals(value, criterion.value)) return false;
+        if (this == o)
+            return true;
+        if (!(o instanceof Criterion criterion))
+            return false;
+        if (!Objects.equals(value, criterion.value))
+            return false;
         return label == criterion.label;
     }
 
@@ -48,6 +58,7 @@ public class Criterion {
     public String getValue() {
         return value;
     }
+
     public CriterionName getLabel() {
         return label;
     }

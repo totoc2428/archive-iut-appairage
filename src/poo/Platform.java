@@ -700,8 +700,10 @@ public class Platform extends Application {
         ArrayList<Teenager> guestCountryTeens = new ArrayList<>(), tmpGuest = new ArrayList<>();
         ArrayList<Teenager> hostCountryTeens = new ArrayList<>(), tmpHost = new ArrayList<>();
         for (Teenager teenager : teenagers) {
-            if (teenager.getCountry() == guestCountry) tmpGuest.add(teenager);
-            else if (teenager.getCountry() == hostCountry) tmpHost.add(teenager);
+            if (teenager.getCountry() == guestCountry)
+                tmpGuest.add(teenager);
+            else if (teenager.getCountry() == hostCountry)
+                tmpHost.add(teenager);
         }
         if (tmpHost.size() != tmpGuest.size()) {
             int i = 0;

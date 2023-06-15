@@ -1,7 +1,7 @@
 package poo.exception.criterion;
 
 public class InvalidGenderException extends Exception {
-    public InvalidGenderException(){
+    public InvalidGenderException() {
         super("Invalid Gender Value");
     }
 }

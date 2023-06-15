@@ -1,12 +1,10 @@
 FORENAME;NAME;COUNTRY;BIRTH_DATE;HOBBIES;GUEST_ANIMAL_ALLERGY;HOST_HAS_ANIMAL;GUEST_FOOD;HOST_FOOD;GENDER;PAIR_GENDER;HISTORY
 Dalthu;Tanjin;ITALY;2009-06-22;;no;no;vegetarian;vegetarian,nonuts;female;female;same
 Laris;Rex;GERMANY;2006-03-17;;no;no;;vegetarian;male;;
-Seakgu;Esha;SPAIN;2009-12-23;science,culture,reading,sports;no;yes;;vegetarian,nonuts;male;;
 Ulyglet;Okely;SPAIN;2007-06-17;sports,culture;no;no;;nonuts,vegetarian;female;male;
 Estelle;Void;FRANCE;2008-09-09;sports,reading;no;yes;;nonuts,vegetarian;female;female;
 Damek;Crypt;SPAIN;2008-09-13;science;no;no;;nonuts,vegetarian;female;male;
 Lilly;Damon;ITALY;2006-10-23;;no;yes;;nonuts,vegetarian;male;male;same
-Mave;Crane;GERMANY;2007-09-09;sports;no;no;;nonuts,vegetarian;male;male;same
 Jensmebur;Ekey;ITALY;2008-08-19;culture;no;no;nonuts;nonuts,vegetarian;male;;same
 Ipnuball;Duharith;ITALY;2008-09-28;science,sports;no;no;nonuts;;female;;
 Himimtoss;Ozith;ITALY;2007-04-25;culture;no;no;;nonuts,vegetarian;female;;other
@@ -149,3 +147,5 @@ Adonia;Digby;FRANCE;2010-10-11;sports,reading,science;no;yes;nonuts;vegetarian,n
 Mog;Shengis;FRANCE;2007-12-21;;no;yes;;;female;female;
 Gul;Reji;FRANCE;2007-12-12;culture;no;no;;;male;male;other
 Bellatrix;Interfector;GERMANY;2008-01-25;;yes;no;nonuts,vegetarian;;female;other;
+Seakgu;Esha;SPAIN;2009-12-23;science,culture,reading,sports;no;yes;nonuts,vegetarian;;female;other;
+Mave;Crane;GERMANY;2007-09-09;sports;no;no;nonuts,vegetarian;;other;male;
