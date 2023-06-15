@@ -1,4 +1,4 @@
-package poo.exception.save;
+package ihm.exception.save;
 
 import ihm.PopUpWindow;
 

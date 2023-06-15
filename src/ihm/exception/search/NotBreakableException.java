@@ -1,4 +1,4 @@
-package poo.exception.search;
+package ihm.exception.search;
 
 import ihm.PopUpWindow;
 

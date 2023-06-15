@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<TabPane fx:id="windowTab" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@style/style.css" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="poo.Platform">
+<TabPane fx:id="windowTab" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" stylesheets="@style/style.css" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="poo.Platform">
   <tabs>
     <Tab id="selectTab" fx:id="selectionTab" text="📑 Selectionner">
       <content>
@@ -86,17 +86,17 @@
                         <Font size="24.0" />
                      </font>
                   </Button>
-                  <Label layoutX="460.0" layoutY="68.0" text="Raffraîchir" />
+                  <Label layoutX="467.0" layoutY="70.0" text="Raffraîchir" />
                   <Pane layoutY="113.0" prefHeight="255.0" prefWidth="600.0">
                      <children>
                         <TableView fx:id="viewTab" layoutY="1.0" prefHeight="253.0" prefWidth="600.0">
                           <columns>
                             <TableColumn fx:id="viewTabNationality" text="Nationalité" />
-                            <TableColumn fx:id="viewTabName" prefWidth="124.0" text="Nom" />
-                              <TableColumn fx:id="viewTabForeName" prefWidth="115.0" text="Prénom" />
-                              <TableColumn fx:id="viewTabNationality_A" prefWidth="89.0" text="Nationalité_A" />
-                              <TableColumn fx:id="viewTabName_A" prefWidth="74.0" text="Nom_A" />
-                              <TableColumn fx:id="viewTabForeName_A" prefWidth="104.0" text="Pénom_A" />
+                            <TableColumn fx:id="viewTabName" prefWidth="110.0" text="Nom" />
+                              <TableColumn fx:id="viewTabForeName" prefWidth="118.0" text="Prénom" />
+                              <TableColumn fx:id="viewTabNationality_A" prefWidth="85.0" text="Nationalité_A" />
+                              <TableColumn fx:id="viewTabName_A" prefWidth="103.0" text="Nom_A" />
+                              <TableColumn fx:id="viewTabForeName_A" prefWidth="90.0" text="Pénom_A" />
                           </columns>
                         </TableView>
                      </children>
