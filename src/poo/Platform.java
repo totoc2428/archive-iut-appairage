@@ -17,20 +17,22 @@ import poo.exception.platform.choice.IncorectChoiceException;
 import poo.exception.platform.file.CSVNotFoundException;
 import poo.exception.platform.file.NotFileException;
 
+import static graph.AffectationUtil.makeAffectation;
+
 public class Platform {
     public static final String GREEN = "\033[0;32m";
     public static final String BLUE = "\033[0;34m";
     public static final String RED = "\033[0;31m";
     public static final String RESET = "\033[0m";
-    private ArrayList<Teenager> teenagers = new ArrayList<>();
-    private HashMap<Teenager, Teenager> affectation = new HashMap<>();
+    private static ArrayList<Teenager> teenagers = new ArrayList<>();
+    private static HashMap<Teenager, Teenager> affectation = new HashMap<>();
 
     public static void readCsv(File fileName) {
         System.out.println("\n \n \n \n " + BLUE + "[i] Lecture du fichier csv..." + RESET);
         teenagers = new DataCSV(fileName.getAbsolutePath().toString()).toTeenagers();
         System.out.println(GREEN + "[*] Le fichier a bien ete lue." + RESET);
         System.out.println(BLUE + "[i] Lecture du fichier csv..." + RESET);
-        makeAffectation(country, affectedCountry);
+        makeAffectation(teenagers, country, affectedCountry);
         System.out.println(GREEN + "[*] Les affectation ont bien ete realisees." + RESET);
     }
 
