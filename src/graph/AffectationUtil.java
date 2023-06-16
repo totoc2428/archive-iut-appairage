@@ -1,9 +1,9 @@
 package graph;
 
-import poo.Criterion;
-import poo.CriterionName;
-import poo.HistoryManager;
-import poo.Teenager;
+import fr.ulille.but.sae2_02.graphes.Arete;
+import fr.ulille.but.sae2_02.graphes.CalculAffectation;
+import fr.ulille.but.sae2_02.graphes.GrapheNonOrienteValue;
+import poo.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,5 +58,38 @@ public class AffectationUtil {
         }
 
         return res;
+    }
+
+    public static List<Arete<Teenager>> makeAffectation(List<Teenager> teenagers, Country guestCountry, Country hostCountry) {
+        GrapheNonOrienteValue<Teenager> graph = new GrapheNonOrienteValue<>();
+        List<Teenager> guestCountryTeens = new ArrayList<>(), tmpGuest = new ArrayList<>();
+        List<Teenager> hostCountryTeens = new ArrayList<>(), tmpHost = new ArrayList<>();
+        for (Teenager teenager : teenagers) {
+            if (teenager.getCountry() == guestCountry)
+                tmpGuest.add(teenager);
+            else if (teenager.getCountry() == hostCountry)
+                tmpHost.add(teenager);
+        }
+        if (tmpHost.size() != tmpGuest.size()) {
+            int i = 0;
+            while (i < tmpGuest.size() && i < tmpHost.size()) {
+                guestCountryTeens.add(tmpGuest.get(i));
+                hostCountryTeens.add(tmpHost.get(i));
+                i++;
+            }
+        }
+        for (Teenager teenager : guestCountryTeens) {
+            graph.ajouterSommet(teenager);
+        }
+        for (Teenager teenager : hostCountryTeens) {
+            graph.ajouterSommet(teenager);
+        }
+        for (Teenager guest : guestCountryTeens) {
+            for (Teenager host : hostCountryTeens) {
+                graph.ajouterArete(host, guest, AffectationUtil.advancedWeight(host, guest));
+            }
+        }
+        CalculAffectation<Teenager> calculAffectationTeens = new CalculAffectation<>(graph, guestCountryTeens, hostCountryTeens);
+        return calculAffectationTeens.calculerAffectation();
     }
 }

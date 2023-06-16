@@ -9,13 +9,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-//Graph import : 
-import fr.ulille.but.sae2_02.graphes.Arete;
-import fr.ulille.but.sae2_02.graphes.CalculAffectation;
-import fr.ulille.but.sae2_02.graphes.GrapheNonOrienteValue;
-import graph.AffectationUtil;
-
 ///IHM import : 
+import fr.ulille.but.sae2_02.graphes.Arete;
 import ihm.exception.edit.EditAddTeenAlreadyExistException;
 import ihm.exception.edit.EditCancelNoTeenFoundException;
 import ihm.exception.edit.EditDelteNoTeenFoundException;
@@ -61,6 +56,8 @@ import poo.data.DataCSV;
 import poo.Country;
 import poo.Criterion;
 import poo.CriterionName;
+
+import static graph.AffectationUtil.makeAffectation;
 
 public class IhmPlatform extends Application {
     private List<Teenager> teenagers = new ArrayList<>();
@@ -362,14 +359,15 @@ public class IhmPlatform extends Application {
         });
         viewMainButton.setOnAction(event -> {
             affectation.clear();
-            makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+            affectationRefresh(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                     Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
+
             data.clear();
             UpdateTab(viewTable, data);
             viewTable.refresh();
             if (!viewCountrySelection.getValue().toString()
                     .equals(viewCountryAffectedSelection.getValue().toString())) {
-                makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                affectationRefresh(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                         Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
 
                 data.clear();
@@ -462,7 +460,7 @@ public class IhmPlatform extends Application {
                     teenagers.remove(t);
                     affectation.remove(t);
                     affectation.remove(findAffectedTeenager(t.getName(), t.getForename()));
-                    makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                    affectationRefresh(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                             Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
                     new PopUpWindow("INFORMATION", "L'élève à bien été suprimer.");
 
@@ -501,7 +499,7 @@ public class IhmPlatform extends Application {
                     }
                     Teenager newT = makeNewTeenager(id);
                     teenagers.add(newT);
-                    makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                    affectationRefresh(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                             Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
                     ObservableList<TeenRow> data = FXCollections.observableArrayList();
                     UpdateTab(viewTable, data);
@@ -526,7 +524,7 @@ public class IhmPlatform extends Application {
                     affectation.remove(t);
                     teenagers.remove(t);
                     teenagers.add(newT);
-                    makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                    affectationRefresh(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                             Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
 
                     new PopUpWindow("INFORMATION", "Les modifcation ont été aportées.");
@@ -874,6 +872,12 @@ public class IhmPlatform extends Application {
         t.setRequirements(r);
         return t;
 
+    }
+
+    public void affectationRefresh(Country hostCountry, Country guestCountry) {
+        for (Arete<Teenager> arete : makeAffectation(teenagers, hostCountry, guestCountry)) {
+            affectation.put(arete.getExtremite1(), arete.getExtremite2());
+        }
     }
 
     public static void main(String[] args) {
