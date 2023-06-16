@@ -7,12 +7,12 @@ import poo.exception.criterion.InvalidHistoryException;
 import java.util.Objects;
 
 public class Criterion {
-    private String value;
-    private CriterionName label;
+    private final String value;
+    private final CriterionName label;
 
     public Criterion(String value, String label) {
         this.value = value;
-        this.label = CriterionName.valueOf(label);
+        this.label = CriterionName.valueOf(label.toUpperCase());
     }
 
     public boolean isValid() {

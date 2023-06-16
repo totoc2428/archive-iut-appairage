@@ -1,25 +1,7 @@
 package ihm;
 
-import java.io.File;
-import java.net.URL;
-import java.nio.file.Paths;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
-//Graph import : 
 import fr.ulille.but.sae2_02.graphes.Arete;
-import fr.ulille.but.sae2_02.graphes.CalculAffectation;
-import fr.ulille.but.sae2_02.graphes.GrapheNonOrienteValue;
-import graph.AffectationUtil;
-
-///IHM import : 
-import ihm.exception.edit.EditAddTeenAlreadyExistException;
-import ihm.exception.edit.EditCancelNoTeenFoundException;
-import ihm.exception.edit.EditDelteNoTeenFoundException;
-import ihm.exception.edit.EditElementsIsEmptyException;
-import ihm.exception.edit.EditParametersIsEmptyException;
+import ihm.exception.edit.*;
 import ihm.exception.file.FileReadingException;
 import ihm.exception.save.SavePathsFileNotExistException;
 import ihm.exception.save.SavePathsIsEmptyException;
@@ -28,132 +10,168 @@ import ihm.exception.search.NotAssignableException;
 import ihm.exception.search.TeenNotFoundException;
 import ihm.exception.selection.PathsIsEmptyException;
 import ihm.exception.view.CountrySelectionIsSameException;
-
-//javaFx : 
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.ProgressBar;
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseButton;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-
-//POO import : 
-import poo.Teenager;
-import poo.data.DataCSV;
 import poo.Country;
 import poo.Criterion;
 import poo.CriterionName;
+import poo.Teenager;
+import poo.data.DataCSV;
+
+import java.io.File;
+import java.net.URL;
+import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static graph.AffectationUtil.makeAffectation;
 
 public class IhmPlatform extends Application {
-    private ArrayList<Teenager> teenagers = new ArrayList<Teenager>();
-    private HashMap<Teenager, Teenager> affectation = new HashMap<Teenager, Teenager>();
-    Parent root;
+    private final Map<Teenager, Teenager> affectation = new HashMap<>();
+    private final FXMLLoader loader = new FXMLLoader();
+    private final URL fxmlFileUrl = getClass().getResource("IhmPlatform.fxml");
     // Window :
-
-    TabPane windowTab;
+    Parent root;
 
     // Tab Select :
-    TableView selectTab;
-
+    @FXML
+    TabPane windowTab;
+    @FXML
     Button importationOpenFolderButton;
+    @FXML
     TextField selectionAddressBarInput;
+    @FXML
     ProgressBar importationProgressBar;
+    @FXML
     Button importationMainButton;
+    @FXML
     Label importationProgressBarValue;
+    @FXML
     Label importationTextValue;
-
-    TextField makeAdressBarInput;
+    @FXML
+    TextField makeAddressBarInput;
+    @FXML
     Button makeOpenFolderButton;
+    @FXML
     Button makeMainButton;
-
     // Tab view :
-    TableView viewTab;
-
+    @FXML
+    TableView viewTable;
+    @FXML
     Button viewMainButton;
+    @FXML
     Button viewPriorityDefaultInit;
-
+    @FXML
     ChoiceBox viewCountrySelection;
+    @FXML
     ChoiceBox viewCountryAffectedSelection;
-
     // Tab Search :
+    @FXML
     Tab searchTab;
-
+    @FXML
     TextField searchNameInput;
+    @FXML
     TextField searchFirstNameInput;
+    @FXML
     ChoiceBox searchNationalitySelection;
-
+    @FXML
     Button searchMainButton;
+    @FXML
     Button searchBreakButton;
+    @FXML
     Button searchNotAssignable;
+    @FXML
     Button searchEditButton;
-
+    @FXML
     Label searchViewName;
+    @FXML
     Label searchViewForeName;
+    @FXML
     Label searchViewNationality;
-    Label searchViewBirdthDate;
-    Label searchViewAnnimalsCriterions;
+    @FXML
+    Label searchViewBirthDate;
+    @FXML
+    Label searchViewAnimalsCriterions;
+    @FXML
     Label searchViewHobbies;
+    @FXML
     Label searchViewFood;
+    @FXML
     Label searchViewGender;
-
+    @FXML
     Label searchViewNameAffected;
+    @FXML
     Label searchViewForeNameAffected;
+    @FXML
     Label searchViewNationalityAffected;
-    Label searchViewBirdthDateAffected;
-    Label searchViewAnnimalsCriterionsAffected;
+    @FXML
+    Label searchViewBirthDateAffected;
+    @FXML
+    Label searchViewAnimalsCriterionsAffected;
+    @FXML
     Label searchViewHobbiesAffected;
+    @FXML
     Label searchViewFoodAffected;
+    @FXML
     Label searchViewGenderAffected;
-
     // Tab edit :
+    @FXML
     Tab editTab;
+    @FXML
     TextField editNameInput;
+    @FXML
     TextField editFirstNameInput;
+    @FXML
     ChoiceBox editNationalitySelection;
+    @FXML
     DatePicker editBirthDateInput;
-
+    @FXML
     ChoiceBox editAnimalCompatibleSelection;
+    @FXML
     ChoiceBox editGenderCompatibleSelection;
+    @FXML
     ChoiceBox editGenderSelection;
-
+    @FXML
     CheckBox editNoNutsCheckBox;
+    @FXML
     CheckBox editVeganCheckBox;
-
+    @FXML
     TextArea editHobbiesTextArea;
-
+    @FXML
     Button editDeleteButton;
+    @FXML
     Button editCancelButton;
+    @FXML
     Button editAddButton;
+    @FXML
     Button editEditButton;
-
     // Tab Save :
+    @FXML
     Button saveSaveButton;
+    @FXML
     Button saveSaveAsButton;
-
+    @FXML
     TextField saveSaveAddressBarInput;
-
     // Tab Parameters :
     ListView paramaterCriterionPoundListView;
+    private List<Teenager> teenagers = new ArrayList<>();
 
-    private FXMLLoader loader = new FXMLLoader();
-    private URL fxmlFileUrl = getClass().getResource("IhmPlatform.fxml");
+    public static void main(String[] args) {
+        Application.launch(args);
+    }
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -194,13 +212,13 @@ public class IhmPlatform extends Application {
         this.importationProgressBarValue = ((Label) loader.getNamespace().get("importationProgressBarValue"));
         this.importationTextValue = ((Label) loader.getNamespace().get("importationTextValue"));
 
-        this.makeAdressBarInput = (TextField) loader.getNamespace().get("makeAdressBarInput");
+        this.makeAddressBarInput = (TextField) loader.getNamespace().get("makeAddressBarInput");
         this.makeOpenFolderButton = (Button) loader.getNamespace().get("makeOpenFolderButton");
         this.makeMainButton = (Button) loader.getNamespace().get("makeMainButton");
 
         // Tab View :
 
-        this.viewTab = (TableView) loader.getNamespace().get("viewTab");
+        this.viewTable = (TableView) loader.getNamespace().get("viewTable");
 
         this.viewMainButton = (Button) loader.getNamespace().get("viewMainButton");
         this.viewPriorityDefaultInit = (Button) loader.getNamespace().get("viewPriorityDefaultInit");
@@ -224,17 +242,17 @@ public class IhmPlatform extends Application {
         searchViewName = (Label) loader.getNamespace().get("searchViewName");
         searchViewForeName = (Label) loader.getNamespace().get("searchViewForeName");
         searchViewNationality = (Label) loader.getNamespace().get("searchViewNationality");
-        searchViewBirdthDate = (Label) loader.getNamespace().get("searchViewBirdthDate");
-        searchViewAnnimalsCriterions = (Label) loader.getNamespace().get("searchViewAnnimalsCriterions");
+        searchViewBirthDate = (Label) loader.getNamespace().get("searchViewBirthDate");
+        searchViewAnimalsCriterions = (Label) loader.getNamespace().get("searchViewAnimalsCriterions");
         searchViewHobbies = (Label) loader.getNamespace().get("searchViewHobbies");
         searchViewFood = (Label) loader.getNamespace().get("searchViewFood");
         searchViewGender = (Label) loader.getNamespace().get("searchViewGender");
         searchViewNameAffected = (Label) loader.getNamespace().get("searchViewNameAffected");
         searchViewForeNameAffected = (Label) loader.getNamespace().get("searchViewForeNameAffected");
         searchViewNationalityAffected = (Label) loader.getNamespace().get("searchViewNationalityAffected");
-        searchViewBirdthDateAffected = (Label) loader.getNamespace().get("searchViewBirdthDateAffected");
-        searchViewAnnimalsCriterionsAffected = (Label) loader.getNamespace()
-                .get("searchViewAnnimalsCriterionsAffected");
+        searchViewBirthDateAffected = (Label) loader.getNamespace().get("searchViewBirthDateAffected");
+        searchViewAnimalsCriterionsAffected = (Label) loader.getNamespace()
+                .get("searchViewAnimalsCriterionsAffected");
         searchViewHobbiesAffected = (Label) loader.getNamespace().get("searchViewHobbiesAffected");
         searchViewFoodAffected = (Label) loader.getNamespace().get("searchViewFoodAffected");
         searchViewGenderAffected = (Label) loader.getNamespace().get("searchViewGenderAffected");
@@ -275,7 +293,7 @@ public class IhmPlatform extends Application {
             final FileChooser dialog = new FileChooser();
             dialog.getExtensionFilters().addAll(
                     new FileChooser.ExtensionFilter("Fichier csv", "*.csv"));
-            dialog.setTitle("Choississez un fichier");
+            dialog.setTitle("Choisissez un fichier");
             final File directory = dialog.showOpenDialog(importationOpenFolderButton.getScene().getWindow());
             if (directory != null) {
                 selectionAddressBarInput.setText(directory.getAbsolutePath());
@@ -293,8 +311,11 @@ public class IhmPlatform extends Application {
                 importationProgressBarValue.setText(importationProgressBar.getProgress() * 100 + "%");
                 importationTextValue.setText("Lecture du fichier ...");
                 if (teenagers != null) {
+                    importationProgressBar.setStyle("-fx-accent: #00CED1;");
+                    importationTextValue.setText("Création des affactation...");
                     teenagers = new DataCSV(selectionAddressBarInput.getText()).toTeenagers();
-                    makeAffectation(Country.FRANCE, Country.GERMANY);
+                    importationProgressBar.setProgress(0.75);
+                    affectationRefresh(Country.FRANCE, Country.GERMANY);
                     importationProgressBar.setProgress(1);
                     importationProgressBarValue.setText(importationProgressBar.getProgress() * 100 + "%");
                     importationTextValue.setText("Fichier charger.");
@@ -303,7 +324,7 @@ public class IhmPlatform extends Application {
                     view();
                 } else {
                     importationProgressBar.setStyle("-fx-accent: red;");
-                    importationTextValue.setText("Erreur : Une érreur est survenue lors de lecture des données.");
+                    importationTextValue.setText("Erreur : Une erreur est survenue lors de lecture des données.");
                 }
             } else {
                 importationProgressBar.setStyle("-fx-accent: red;");
@@ -318,17 +339,17 @@ public class IhmPlatform extends Application {
             final FileChooser dialog = new FileChooser();
             dialog.getExtensionFilters().addAll(
                     new FileChooser.ExtensionFilter("Fichier csv", "*.csv"));
-            dialog.setTitle("Choississez votre fichier enreigstrement");
+            dialog.setTitle("Choisissez votre fichier enregistrement");
             final File directory = dialog.showOpenDialog(makeOpenFolderButton.getScene().getWindow());
             if (directory != null) {
-                makeAdressBarInput.setText(directory.getAbsolutePath());
+                makeAddressBarInput.setText(directory.getAbsolutePath());
                 saveSaveAddressBarInput.setText(directory.getAbsolutePath());
             }
         });
 
         makeMainButton.setOnAction(event -> {
-            if (!makeAdressBarInput.getText().isEmpty()) {
-                new DataCSV(makeAdressBarInput.getText()).Write(teenagers);
+            if (!makeAddressBarInput.getText().isEmpty()) {
+                new DataCSV(makeAddressBarInput.getText()).Write(teenagers);
             } else {
                 new PathsIsEmptyException();
             }
@@ -338,11 +359,11 @@ public class IhmPlatform extends Application {
     public void view() {
 
         ObservableList<TeenRow> data = FXCollections.observableArrayList();
-        UpdateTab(viewTab, data);
-        viewTab.setOnMouseClicked(event -> {
+        UpdateTab(viewTable, data);
+        viewTable.setOnMouseClicked(event -> {
             if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
-                if (viewTab.getSelectionModel().getSelectedItem() != null) {
-                    TeenRow selectedTeen = (TeenRow) viewTab.getSelectionModel().getSelectedItem();
+                if (viewTable.getSelectionModel().getSelectedItem() != null) {
+                    TeenRow selectedTeen = (TeenRow) viewTable.getSelectionModel().getSelectedItem();
                     if (!selectedTeen.getAffectedName().equals("N/A")
                             && !selectedTeen.getAffectedForeName().equals("N/A")
                             && !selectedTeen.getAffectedCountry().equals("N/A")) {
@@ -358,19 +379,20 @@ public class IhmPlatform extends Application {
         });
         viewMainButton.setOnAction(event -> {
             affectation.clear();
-            makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+            affectationRefresh(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                     Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
+
             data.clear();
-            UpdateTab(viewTab, data);
-            viewTab.refresh();
+            UpdateTab(viewTable, data);
+            viewTable.refresh();
             if (!viewCountrySelection.getValue().toString()
                     .equals(viewCountryAffectedSelection.getValue().toString())) {
-                makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                affectationRefresh(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                         Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
 
                 data.clear();
-                UpdateTab(viewTab, data);
-                viewTab.refresh();
+                UpdateTab(viewTable, data);
+                viewTable.refresh();
             } else {
                 new CountrySelectionIsSameException();
                 if (viewCountrySelection.getValue().toString().equals("France")) {
@@ -392,8 +414,7 @@ public class IhmPlatform extends Application {
         if (name != null && forename != null && country != null) {
             searchNameInput.setText(name);
             searchFirstNameInput.setText(forename);
-            searchNationalitySelection
-                    .setValue(Country.emojiToFrenchValue(country));
+            searchNationalitySelection.setValue(Country.emojiToFrenchValue(country));
             searchUpdate(name, forename, country);
         } else {
             searchNameInput.clear();
@@ -403,7 +424,7 @@ public class IhmPlatform extends Application {
 
         searchMainButton.setOnAction(event -> {
             searchUpdate(searchNameInput.getText(), searchFirstNameInput.getText(),
-                    Country.frenchValueToemoji(searchNationalitySelection.getValue().toString()));
+                    Country.frenchValueToEmoji(searchNationalitySelection.getValue().toString()));
         });
 
         searchBreakButton.setOnAction(event -> {
@@ -412,8 +433,8 @@ public class IhmPlatform extends Application {
                 Teenager affected = findAffectedTeenager(searchNameInput.getText(), searchFirstNameInput.getText());
                 affectation.remove(teenagers);
                 affectation.remove(affected);
-                UpdateTab(viewTab, FXCollections.observableArrayList());
-                viewTab.refresh();
+                UpdateTab(viewTable, FXCollections.observableArrayList());
+                viewTable.refresh();
                 new PopUpWindow("INFORMATION", "Le couple à bien été cassé.");
 
             }
@@ -454,14 +475,14 @@ public class IhmPlatform extends Application {
             Teenager t = findTeenager(editNameInput.getText(), editFirstNameInput.getText());
             if (t != null) {
                 ConfirmationWindow confirmationWindow = new ConfirmationWindow(
-                        "La supréssion d'un élève est définitive.");
+                        "La suppression d'un élève est définitive.");
                 if (confirmationWindow.getIsConfirmed()) {
                     teenagers.remove(t);
                     affectation.remove(t);
                     affectation.remove(findAffectedTeenager(t.getName(), t.getForename()));
-                    makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                    affectationRefresh(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                             Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
-                    new PopUpWindow("INFORMATION", "L'élève à bien été suprimer.");
+                    new PopUpWindow("INFORMATION", "L'élève à bien été supprimer.");
 
                     editNameInput.clear();
                     editFirstNameInput.clear();
@@ -498,11 +519,11 @@ public class IhmPlatform extends Application {
                     }
                     Teenager newT = makeNewTeenager(id);
                     teenagers.add(newT);
-                    makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                    affectationRefresh(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                             Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
                     ObservableList<TeenRow> data = FXCollections.observableArrayList();
-                    UpdateTab(viewTab, data);
-                    viewTab.refresh();
+                    UpdateTab(viewTable, data);
+                    viewTable.refresh();
                     new PopUpWindow("INFORMATION", "L'élève à bien été ajouter.");
                 } else {
                     new EditAddTeenAlreadyExistException();
@@ -523,10 +544,10 @@ public class IhmPlatform extends Application {
                     affectation.remove(t);
                     teenagers.remove(t);
                     teenagers.add(newT);
-                    makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
+                    affectationRefresh(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                             Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
 
-                    new PopUpWindow("INFORMATION", "Les modifcation ont été aportées.");
+                    new PopUpWindow("INFORMATION", "Les modification ont été apportées.");
 
                 }
 
@@ -541,7 +562,7 @@ public class IhmPlatform extends Application {
             if (!saveSaveAddressBarInput.getText().isEmpty()) {
                 if (Paths.get(saveSaveAddressBarInput.getText()).toFile().exists()) {
                     new DataCSV(saveSaveAddressBarInput.getText()).Write(teenagers);
-                    new PopUpWindow("INFORMATION", "Le fichier a bien été sauvagardé");
+                    new PopUpWindow("INFORMATION", "Le fichier a bien été sauvegardé");
                 } else {
                     new SavePathsFileNotExistException();
                 }
@@ -553,13 +574,13 @@ public class IhmPlatform extends Application {
             final FileChooser dialog = new FileChooser();
             dialog.getExtensionFilters().addAll(
                     new FileChooser.ExtensionFilter("Fichier csv", "*.csv"));
-            dialog.setTitle("Choississez un fichier");
+            dialog.setTitle("Choisissez un fichier");
             final File directory = dialog.showOpenDialog(saveSaveAsButton.getScene().getWindow());
-            saveSaveAddressBarInput.setText(directory.getAbsolutePath().toString());
+            saveSaveAddressBarInput.setText(directory.getAbsolutePath());
             if (!saveSaveAddressBarInput.getText().isEmpty()) {
                 if (Paths.get(saveSaveAddressBarInput.getText()).toFile().exists()) {
                     new DataCSV(saveSaveAddressBarInput.getText()).Write(teenagers);
-                    new PopUpWindow("INFORMATION", "Le fichier a bien été sauvagardé");
+                    new PopUpWindow("INFORMATION", "Le fichier a bien été sauvegardé");
                 } else {
                     new SavePathsFileNotExistException();
                 }
@@ -631,57 +652,57 @@ public class IhmPlatform extends Application {
                 searchViewName.setText("Nom : " + teenager.getName());
                 searchViewForeName.setText("Prénom : " + teenager.getForename());
                 searchViewNationality.setText("Nationalité : " + teenager.getCountry().getFrenchValue());
-                searchViewBirdthDate.setText("Né le : " + teenager.getBirthDate());
+                searchViewBirthDate.setText("Né le : " + teenager.getBirthDate());
 
-                searchViewAnnimalsCriterions.setText(teenager.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY)
+                searchViewAnimalsCriterions.setText(teenager.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY)
                         .getValue()
                         .equals(affected.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue())
                         && teenager.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue()
-                                .equals(affected.getRequirements()
-                                        .get(CriterionName.HOST_HAS_ANIMAL).getValue())
-                                                ? "All\u00E9rgie aux animaux :  ✅"
-                                                : " All\u00E9rgie aux animaux : ❌");
-                searchViewAnnimalsCriterionsAffected.setText(teenager.getRequirements()
+                        .equals(affected.getRequirements()
+                                .get(CriterionName.HOST_HAS_ANIMAL).getValue())
+                        ? "Allergie aux animaux :  ✅"
+                        : " Allergie aux animaux : ❌");
+                searchViewAnimalsCriterionsAffected.setText(teenager.getRequirements()
                         .get(CriterionName.GUEST_ANIMAL_ALLERGY)
                         .getValue()
                         .equals(affected.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue())
                         && teenager.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue()
-                                .equals(affected.getRequirements()
-                                        .get(CriterionName.HOST_HAS_ANIMAL).getValue())
-                                                ? "All\u00E9rgie aux animaux :  ✅"
-                                                : " All\u00E9rgie aux animaux : ❌");
+                        .equals(affected.getRequirements()
+                                .get(CriterionName.HOST_HAS_ANIMAL).getValue())
+                        ? "Allergie aux animaux :  ✅"
+                        : " Allergie aux animaux : ❌");
 
                 searchViewHobbies.setText(teenager.getRequirements().get(CriterionName.HOBBIES)
                         .getValue().equals(affected.getRequirements().get(CriterionName.HOBBIES).getValue())
-                                ? "Loisirs :  ✅"
-                                : " Loisirs : ❌");
+                        ? "Loisirs :  ✅"
+                        : " Loisirs : ❌");
                 searchViewHobbiesAffected.setText(teenager.getRequirements().get(CriterionName.HOBBIES)
                         .getValue().equals(affected.getRequirements().get(CriterionName.HOBBIES).getValue())
-                                ? "Loisirs :  ✅"
-                                : " Loisirs : ❌");
+                        ? "Loisirs :  ✅"
+                        : " Loisirs : ❌");
 
                 searchViewFood.setText(teenager.getRequirements().get(CriterionName.GUEST_FOOD)
                         .getValue().equals(affected.getRequirements().get(CriterionName.GUEST_FOOD).getValue())
                         && teenager.getRequirements().get(CriterionName.HOST_FOOD).getValue()
-                                .equals(affected.getRequirements()
-                                        .get(CriterionName.HOST_FOOD).getValue()) ? "Nourriture :  ✅"
-                                                : " Nourriture : ❌");
+                        .equals(affected.getRequirements()
+                                .get(CriterionName.HOST_FOOD).getValue()) ? "Nourriture :  ✅"
+                        : " Nourriture : ❌");
                 searchViewFoodAffected.setText(teenager.getRequirements().get(CriterionName.GUEST_FOOD)
                         .getValue().equals(affected.getRequirements().get(CriterionName.GUEST_FOOD).getValue())
                         && teenager.getRequirements().get(CriterionName.HOST_FOOD).getValue()
-                                .equals(affected.getRequirements()
-                                        .get(CriterionName.HOST_FOOD).getValue()) ? "Nourriture :  ✅"
-                                                : " Nourriture : ❌");
+                        .equals(affected.getRequirements()
+                                .get(CriterionName.HOST_FOOD).getValue()) ? "Nourriture :  ✅"
+                        : " Nourriture : ❌");
 
                 if (teenager.getRequirements().get(CriterionName.PAIR_GENDER) != null) {
                     searchViewGender.setText(teenager.getRequirements().get(CriterionName.PAIR_GENDER).getValue()
                             .equals(affected.getRequirements().get(CriterionName.GENDER).getValue()) ? " Genre : ✅"
-                                    : "Genre : ❌");
+                            : "Genre : ❌");
                     searchViewGenderAffected
                             .setText(teenager.getRequirements().get(CriterionName.PAIR_GENDER).getValue()
                                     .equals(affected.getRequirements().get(CriterionName.GENDER).getValue())
-                                            ? " Genre : ✅"
-                                            : "Genre : ❌");
+                                    ? " Genre : ✅"
+                                    : "Genre : ❌");
                 } else {
                     searchViewGender.setText("Genre : ✅");
                     searchViewGenderAffected.setText("Genre : ✅");
@@ -691,7 +712,7 @@ public class IhmPlatform extends Application {
                 searchViewNameAffected.setText("Nom : " + affected.getName());
                 searchViewForeNameAffected.setText("Prénom : " + affected.getForename());
                 searchViewNationalityAffected.setText("Nationalité : " + affected.getCountry().getFrenchValue());
-                searchViewBirdthDateAffected.setText("Né le : " + affected.getBirthDate());
+                searchViewBirthDateAffected.setText("Né le : " + affected.getBirthDate());
             } else {
                 new AffectedNotFoundException();
             }
@@ -699,7 +720,7 @@ public class IhmPlatform extends Application {
             searchViewName.setText("Nom : ");
             searchViewForeName.setText("Prénom : ");
             searchViewNationality.setText("Nationalité : ");
-            searchViewBirdthDate.setText("Né le : ");
+            searchViewBirthDate.setText("Né le : ");
 
             searchViewGender.setText("Genre : ");
             searchViewGenderAffected.setText("Genre : ");
@@ -710,7 +731,7 @@ public class IhmPlatform extends Application {
             searchViewNameAffected.setText("Nom : ");
             searchViewForeNameAffected.setText("Prénom : ");
             searchViewNationalityAffected.setText("Nationalité : ");
-            searchViewBirdthDateAffected.setText("Né le : ");
+            searchViewBirthDateAffected.setText("Né le : ");
             new TeenNotFoundException();
         }
     }
@@ -755,43 +776,6 @@ public class IhmPlatform extends Application {
 
     }
 
-    public void makeAffectation(Country guestCountry, Country hostCountry) {
-        GrapheNonOrienteValue<Teenager> graph = new GrapheNonOrienteValue<>();
-        ArrayList<Teenager> guestCountryTeens = new ArrayList<>(), tmpGuest = new ArrayList<>();
-        ArrayList<Teenager> hostCountryTeens = new ArrayList<>(), tmpHost = new ArrayList<>();
-        for (Teenager teenager : teenagers) {
-            if (teenager.getCountry() == guestCountry)
-                tmpGuest.add(teenager);
-            else if (teenager.getCountry() == hostCountry)
-                tmpHost.add(teenager);
-        }
-        if (tmpHost.size() != tmpGuest.size()) {
-            int i = 0;
-            while (i < tmpGuest.size() && i < tmpHost.size()) {
-                guestCountryTeens.add(tmpGuest.get(i));
-                hostCountryTeens.add(tmpHost.get(i));
-                i++;
-            }
-        }
-        for (Teenager teenager : guestCountryTeens) {
-            graph.ajouterSommet(teenager);
-        }
-        for (Teenager teenager : hostCountryTeens) {
-            graph.ajouterSommet(teenager);
-        }
-        for (Teenager guest : guestCountryTeens) {
-            for (Teenager host : hostCountryTeens) {
-                graph.ajouterArete(host, guest, AffectationUtil.advancedWeight(host, guest));
-            }
-        }
-        CalculAffectation<Teenager> calculAffectationTeens = new CalculAffectation<>(graph, guestCountryTeens,
-                hostCountryTeens);
-        List<Arete<Teenager>> aretes = calculAffectationTeens.calculerAffectation();
-        for (Arete<Teenager> arete : aretes) {
-            affectation.put(arete.getExtremite1(), arete.getExtremite2());
-        }
-    }
-
     public void editShowInformations(Teenager t) {
         editNameInput.setText(t.getName());
         editFirstNameInput.setText(t.getForename());
@@ -801,28 +785,28 @@ public class IhmPlatform extends Application {
         editAnimalCompatibleSelection.setValue(
                 t.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue().equals("yes") ? "Oui"
                         : t.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue().equals("yes")
-                                ? "Non, j'en ai un"
-                                : "Non");
+                        ? "Non, j'en ai un"
+                        : "Non");
         editGenderSelection.setValue(
                 t.getRequirements().get(CriterionName.GENDER).getValue().equals("male") ? "Homme"
                         : t.getRequirements().get(CriterionName.GENDER).getValue().equals("female") ? "Femme"
-                                : "Neutre");
+                        : "Neutre");
         if (t.getRequirements().get(CriterionName.PAIR_GENDER) != null) {
             editGenderCompatibleSelection.setValue(
                     t.getRequirements().get(CriterionName.PAIR_GENDER).getValue().equals("male") ? "Homme"
                             : t.getRequirements().get(CriterionName.PAIR_GENDER).getValue().equals("female")
-                                    ? "Femme"
-                                    : "Neutre");
+                            ? "Femme"
+                            : "Neutre");
         } else {
             editGenderCompatibleSelection.setValue("Neutre");
         }
         if (t.getRequirements().get(CriterionName.HOST_FOOD) != null) {
             String[] food = t.getRequirements().get(CriterionName.HOST_FOOD).getValue().split(",");
             for (String v : food) {
-                if (v.toLowerCase().equals("nonuts")) {
+                if (v.equalsIgnoreCase("nonuts")) {
                     editNoNutsCheckBox.setSelected(true);
                 }
-                if (v.toLowerCase().equals("vegetarian")) {
+                if (v.equalsIgnoreCase("vegetarian")) {
                     editVeganCheckBox.setSelected(true);
                 }
             }
@@ -849,15 +833,15 @@ public class IhmPlatform extends Application {
                 editGenderSelection.getValue().toString().equals("Homme")
                         ? new Criterion("male", "GENDER")
                         : editGenderSelection.getValue().toString().equals("Femme")
-                                ? new Criterion("female", "GENDER")
-                                : new Criterion("other", "GENDER"));
+                        ? new Criterion("female", "GENDER")
+                        : new Criterion("other", "GENDER"));
 
         r.put(CriterionName.PAIR_GENDER,
                 editGenderCompatibleSelection.getValue().toString().equals("Homme")
                         ? new Criterion("male", "PAIR_GENDER")
                         : editGenderCompatibleSelection.getValue().toString().equals("Femme")
-                                ? new Criterion("female", "PAIR_GENDER")
-                                : new Criterion("other", "PAIR_GENDER"));
+                        ? new Criterion("female", "PAIR_GENDER")
+                        : new Criterion("other", "PAIR_GENDER"));
         if (editNoNutsCheckBox.isSelected() || editVeganCheckBox.isSelected()) {
             String al = editNoNutsCheckBox.isSelected()
                     ? editVeganCheckBox.isSelected() ? "nonuts,vegetarian" : "nonuts"
@@ -873,7 +857,9 @@ public class IhmPlatform extends Application {
 
     }
 
-    public static void main(String[] args) {
-        Application.launch(args);
+    public void affectationRefresh(Country hostCountry, Country guestCountry) {
+        for (Arete<Teenager> arete : makeAffectation(teenagers, hostCountry, guestCountry)) {
+            affectation.put(arete.getExtremite1(), arete.getExtremite2());
+        }
     }
 }

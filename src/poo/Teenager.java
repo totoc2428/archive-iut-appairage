@@ -6,21 +6,21 @@ import java.util.HashMap;
 import java.util.List;
 
 public class Teenager {
-    private int id;
-    private String name;
-    private String forename;
-    private LocalDate birthDate;
+    private final int id;
+    private  String name;
+    private  String forename;
+    private  LocalDate birthDate;
     private HashMap<CriterionName, Criterion> requirements;
-    private Country country;
+    private  Country country;
 
     /**
      * Constructor of type Teenager :
-     * 
-     * @param id
-     * @param name
-     * @param forename
-     * @param birthDate
-     * @param country
+     *
+     * @param id        id du teenager
+     * @param name      le nom de famille du teenager
+     * @param forename  le prénom du teenager
+     * @param birthDate la date de naissance du teenager
+     * @param country   le pays d'origine du teenager
      */
     public Teenager(int id, String name, String forename, LocalDate birthDate, Country country) {
         this.id = id;
@@ -32,32 +32,29 @@ public class Teenager {
     }
 
     /**
-     * Return a boolean : the value of the teenager paramater with the instance of
+     * Return a boolean : the value of the teenager parameter with the instance of
      * the teenager and if the criterion of the two teenager are compatible.
-     * 
-     * @param teenager
-     * @return boolean ? true is compatible with the gest false esle.
+     *
+     * @param teenager un autre teenager pour vérifier la compatibilité
+     * @return boolean ? true is compatible with the guest false else.
      */
     public boolean compatibleWithGuest(Teenager teenager) {
-        boolean res = true;
         ArrayList<String> hostFoods = new ArrayList<>(List.of(this.getCriterionValue("HOST_FOOD").split(",")));
         ArrayList<String> guestFoods = new ArrayList<>(List.of(teenager.getCriterionValue("GUEST_FOOD").split(",")));
-        for (String hostFood : hostFoods) {
-            res = res && !guestFoods.contains(hostFood);
-        }
-        if (this.getCriterionValue("HOST_HAS_ANIMAL").equals("yes")
-                && teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes")) {
-            res = false;
-        }
-        return (res && !equals(teenager));
+
+        boolean res = hostFoods.containsAll(guestFoods);
+
+        boolean hostHasAnimal = this.getCriterionValue("HOST_HAS_ANIMAL").equals("yes");
+        boolean guestHasAnimalAllergy = teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes");
+        res = res && !(hostHasAnimal && guestHasAnimalAllergy);
+
+        return res && !equals(teenager);
     }
 
     /**
-     * Purge invalid requirements of the hasmap requirements. If the specified value
+     * Purge invalid requirements of the hashmap requirements. If the specified value
      * of requirements mismatch with the value of specified type CriterionName the
      * criterion key (Criterion name) and his value is removed.
-     * 
-     * @return void
      */
     public void purgeInvalidRequirements() {
         ArrayList<CriterionName> tmp = new ArrayList<>();
@@ -91,8 +88,6 @@ public class Teenager {
             return false;
         if (!birthDate.equals(teenager.birthDate))
             return false;
-        if (!requirements.equals(teenager.requirements))
-            return false;
         return country == teenager.country;
     }
 
@@ -105,17 +100,6 @@ public class Teenager {
         result = 31 * result + requirements.hashCode();
         result = 31 * result + country.hashCode();
         return result;
-    }
-
-    /**
-     * The methods to set requirements of the Teenager instance. This method will be
-     * automaticlly call the public void method purgeInvalidRequirements()
-     * 
-     * @param requirements
-     */
-    public void setRequirements(HashMap<CriterionName, Criterion> requirements) {
-        this.requirements = requirements;
-        this.purgeInvalidRequirements();
     }
 
     public LocalDate getBirthDate() {
@@ -134,10 +118,19 @@ public class Teenager {
         return requirements;
     }
 
+    /**
+     * The methods to set requirements of the Teenager instance. This method will be
+     * automaticlly call the public void method purgeInvalidRequirements()
+     *
+     * @param requirements les critères à mettre dans le teenager
+     */
+    public void setRequirements(HashMap<CriterionName, Criterion> requirements) {
+        this.requirements = requirements;
+        this.purgeInvalidRequirements();
+    }
+
     public void addRequirements(CriterionName criterionName, Criterion criterion) {
-        if (this.requirements.get(criterionName) == null) {
-            this.requirements.put(criterionName, criterion);
-        }
+        this.requirements.putIfAbsent(criterionName, criterion);
     }
 
     public String getCriterionValue(String criterionString) {
@@ -161,5 +154,21 @@ public class Teenager {
 
     public int getId() {
         return id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setForename(String forename) {
+        this.forename = forename;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public void setCountry(Country country) {
+        this.country = country;
     }
 }

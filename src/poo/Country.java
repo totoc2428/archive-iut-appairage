@@ -21,20 +21,12 @@ public enum Country {
      */
     SPAIN("\uD83C\uDDEA\uD83C\uDDF8", "Espagne");
 
-    private String emoji;
-    private String frenchValue;
+    private final String emoji;
+    private final String frenchValue;
 
-    private Country(String emoji, String frenchValue) {
+    Country(String emoji, String frenchValue) {
         this.emoji = emoji;
         this.frenchValue = frenchValue;
-    }
-
-    public String getEmoji() {
-        return emoji;
-    }
-
-    public String getFrenchValue() {
-        return frenchValue;
     }
 
     public static String emojiToFrenchValue(String emoji) {
@@ -46,7 +38,7 @@ public enum Country {
         return null;
     }
 
-    public static String frenchValueToemoji(String frenchValue) {
+    public static String frenchValueToEmoji(String frenchValue) {
         for (Country c : Country.values()) {
             if (c.getFrenchValue().equals(frenchValue)) {
                 return c.getEmoji();
@@ -62,5 +54,13 @@ public enum Country {
             }
         }
         return null;
+    }
+
+    public String getEmoji() {
+        return emoji;
+    }
+
+    public String getFrenchValue() {
+        return frenchValue;
     }
 }
