@@ -25,9 +25,9 @@ public class AffectationUtil {
     }
 
     public static double advancedWeight(Teenager host, Teenager visitor) {
-        for (CriterionName criterionName: CriterionName.values()) {
-            host.addRequirements(criterionName, new Criterion("",  criterionName.name()));
-            visitor.addRequirements(criterionName, new Criterion("",  criterionName.name()));
+        for (CriterionName criterionName : CriterionName.values()) {
+            host.addRequirements(criterionName, new Criterion("", criterionName.name()));
+            visitor.addRequirements(criterionName, new Criterion("", criterionName.name()));
         }
         double res = weight(host, visitor);
         ArrayList<String> hostFoods = new ArrayList<>(
@@ -43,7 +43,7 @@ public class AffectationUtil {
 
         if (host.getCriterionValue(CriterionName.GENDER).equals(visitor.getCriterionValue(CriterionName.PAIR_GENDER))
                 && host.getCriterionValue(CriterionName.PAIR_GENDER)
-                        .equals(visitor.getCriterionValue(CriterionName.GENDER))) {
+                .equals(visitor.getCriterionValue(CriterionName.GENDER))) {
             res -= 5;
         } else {
             res += 5;
@@ -53,7 +53,7 @@ public class AffectationUtil {
             if (host.getCriterionValue(CriterionName.HISTORY).equals("same") && visitor.getCriterionValue(CriterionName.HISTORY).equals("same")) {
                 res -= 10;
             } else if (host.getCriterionValue(CriterionName.HISTORY).equals("other") || visitor.getCriterionValue(CriterionName.HISTORY).equals("other")) {
-                res +=10;
+                res += 10;
             }
         }
 

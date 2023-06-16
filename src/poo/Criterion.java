@@ -7,8 +7,8 @@ import poo.exception.criterion.InvalidHistoryException;
 import java.util.Objects;
 
 public class Criterion {
-    private String value;
-    private CriterionName label;
+    private final String value;
+    private final CriterionName label;
 
     public Criterion(String value, String label) {
         this.value = value;

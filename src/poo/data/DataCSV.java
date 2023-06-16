@@ -1,31 +1,27 @@
 package poo.data;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-
 import poo.Country;
 import poo.Criterion;
 import poo.CriterionName;
 import poo.Teenager;
 import poo.exception.data.DataNotFoundException;
 
+import java.io.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
 public class DataCSV {
     private final String SEPARATEUR = ";";
-    private final String[] ORDERLIST = new String[] { "HOBBIES", "GUEST_ANIMAL_ALLERGY", "HOST_HAS_ANIMAL",
-            "GUEST_FOOD", "HOST_FOOD", "GENDER", "PAIR_GENDER", "HISTORY" };
-    private String fileName;
-    private ArrayList<ArrayList<String>> tab;
+    private final String[] ORDERLIST = new String[]{"HOBBIES", "GUEST_ANIMAL_ALLERGY", "HOST_HAS_ANIMAL",
+            "GUEST_FOOD", "HOST_FOOD", "GENDER", "PAIR_GENDER", "HISTORY"};
+    private final String fileName;
+    private final ArrayList<ArrayList<String>> tab;
 
     /**
      * the methods of constructor data CSV
-     * 
+     *
      * @param fileName
      */
     public DataCSV(String fileName) {
@@ -75,7 +71,7 @@ public class DataCSV {
 
     /**
      * Transform the string value on type teenager updated with all.
-     * 
+     *
      * @return ArrayList<Teenager>
      */
     public ArrayList<Teenager> toTeenagers() {
@@ -99,7 +95,7 @@ public class DataCSV {
     /**
      * Write in a file the ArrayList<Teenager> paramater in the specified file name.
      * This methods OVERWRITE the file.
-     * 
+     *
      * @param teenagers
      */
     public void Write(List<Teenager> teenagers) {

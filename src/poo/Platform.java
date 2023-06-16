@@ -1,16 +1,16 @@
 package poo;
 
+import poo.data.DataCSV;
+import poo.exception.platform.choice.IncorrectChoiceException;
+import poo.exception.platform.file.CSVNotFoundException;
+import poo.exception.platform.file.NotFileException;
+
 import java.io.File;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Scanner;
-
-import poo.data.DataCSV;
-import poo.exception.platform.choice.IncorrectChoiceException;
-import poo.exception.platform.file.CSVNotFoundException;
-import poo.exception.platform.file.NotFileException;
 
 import static graph.AffectationUtil.makeAffectation;
 
@@ -19,13 +19,13 @@ public class Platform {
     public static final String BLUE = "\033[0;34m";
     public static final String RED = "\033[0;31m";
     public static final String RESET = "\033[0m";
+    private static final HashMap<Teenager, Teenager> affectation = new HashMap<>();
     public static Country country;
     public static Country affectedCountry;
     private static ArrayList<Teenager> teenagers = new ArrayList<>();
-    private static final HashMap<Teenager, Teenager> affectation = new HashMap<>();
 
     public static void readCsv(File fileName) {
-        System.out.println("\n \n \n \n " + BLUE + "[i] Lecture du fichier csv..." + RESET);
+        System.out.println("\n\n\n\n" + BLUE + "[i] Lecture du fichier csv..." + RESET);
         teenagers = new DataCSV(fileName.getAbsolutePath()).toTeenagers();
         System.out.println(GREEN + "[*] Le fichier a bien ete lue." + RESET);
         System.out.println(BLUE + "[i] Lecture du fichier csv..." + RESET);
@@ -34,7 +34,7 @@ public class Platform {
     }
 
     public static void makeCsv(File fileName) {
-        System.out.println("\n \n \n \n " + BLUE + "[i] Creation du fichier csv..." + RESET);
+        System.out.println("\n\n\n\n" + BLUE + "[i] Creation du fichier csv..." + RESET);
 
         if (fileName.isFile()) {
             teenagers.clear();
@@ -70,7 +70,7 @@ public class Platform {
     }
 
     public static void view() {
-        System.out.println("\n \n \n \n " + BLUE + "[i] Affichage des donnees");
+        System.out.println("\n\n\n\n" + BLUE + "[i] Affichage des donnees");
         if (teenagers.size() == 0) {
             System.out.println(RED + "[x] Aucune données à afficher." + RESET);
         } else {
@@ -92,7 +92,7 @@ public class Platform {
     }
 
     public static void search(String name, String foreName) {
-        System.out.println("\n \n \n \n " + BLUE + "[i] Recherche d'un élèves :");
+        System.out.println("\n\n\n\n" + BLUE + "[i] Recherche d'un élèves :");
         Teenager t = findTeenager(name, foreName);
         if (t != null) {
             Teenager a = findAffectedTeenager(name, foreName);
@@ -103,26 +103,26 @@ public class Platform {
                 System.out.println(t.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue()
                         .equals(a.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue())
                         && t.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue()
-                                .equals(a.getRequirements()
-                                        .get(CriterionName.HOST_HAS_ANIMAL).getValue())
-                                                ? "Allergie aux animaux : " + GREEN + " [*]" + RESET
-                                                : " Allergie aux animaux :" + RED + " [x] " + RESET);
+                        .equals(a.getRequirements()
+                                .get(CriterionName.HOST_HAS_ANIMAL).getValue())
+                        ? "Allergie aux animaux : " + GREEN + " [*]" + RESET
+                        : " Allergie aux animaux :" + RED + " [x] " + RESET);
                 System.out.println(t.getRequirements().get(CriterionName.HOBBIES)
                         .getValue().equals(a.getRequirements().get(CriterionName.HOBBIES).getValue())
-                                ? "Loisir :  " + GREEN + " [*]" + RESET
-                                : " Loisir : " + RED + " [x] " + RESET);
+                        ? "Loisir :  " + GREEN + " [*]" + RESET
+                        : " Loisir : " + RED + " [x] " + RESET);
                 System.out.println(t.getRequirements().get(CriterionName.GUEST_FOOD)
                         .getValue().equals(a.getRequirements().get(CriterionName.GUEST_FOOD).getValue())
                         && t.getRequirements().get(CriterionName.HOST_FOOD).getValue()
-                                .equals(a.getRequirements()
-                                        .get(CriterionName.HOST_FOOD).getValue())
-                                                ? "Nourriture : " + GREEN + " [*]" + RESET
-                                                : " Nourriture : " + RED + " [x] " + RESET);
+                        .equals(a.getRequirements()
+                                .get(CriterionName.HOST_FOOD).getValue())
+                        ? "Nourriture : " + GREEN + " [*]" + RESET
+                        : " Nourriture : " + RED + " [x] " + RESET);
                 if (t.getRequirements().get(CriterionName.PAIR_GENDER) != null) {
                     System.out.println(t.getRequirements().get(CriterionName.PAIR_GENDER).getValue()
                             .equals(a.getRequirements().get(CriterionName.GENDER).getValue())
-                                    ? " Genre : " + GREEN + " [*]" + RESET
-                                    : "Genre : " + RED + " [x] " + RESET);
+                            ? " Genre : " + GREEN + " [*]" + RESET
+                            : "Genre : " + RED + " [x] " + RESET);
                 } else {
                     System.out.println("Genre : " + GREEN + " [*]" + RESET);
 
@@ -147,6 +147,14 @@ public class Platform {
 
     public static Teenager findAffectedTeenager(String name, String foreName) {
         return affectation.get(findTeenager(name, foreName));
+    }
+
+    public static void editTeenager(Teenager teenager) {
+
+    }
+
+    public static void deleteTeenager(Teenager teenager) {
+
     }
 
     public static void main(String[] args) {
@@ -175,8 +183,7 @@ public class Platform {
             System.out.println(BLUE + "[i] Aucun Chemin n'a été specifier : " + RESET);
             System.out.println(BLUE + "[i] Aucune option n'a été specifier : " +
                     RESET);
-            int choice = makeChoice(
-                    new ArrayList<String>(Arrays.asList("1. Importer un fichier", "2. Créer un nouveau fichier")));
+            int choice = makeChoice(new ArrayList<>(Arrays.asList("1. Importer un fichier", "2. Créer un nouveau fichier")));
             if (choice == 1) {
                 String r = new Scanner(System.in).nextLine();
                 readCsv(Paths.get(r).toFile());
