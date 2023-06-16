@@ -64,4 +64,51 @@ public class TeenagerTest {
         assertNotEquals(t3, t2);
         assertNotEquals(t1, t6);
     }
+
+    @Test
+    public void testGetBirthDate() {
+        LocalDate expectedDate = LocalDate.now();
+        LocalDate actualDate = t1.getBirthDate();
+        assertEquals(expectedDate, actualDate);
+    }
+
+    @Test
+    public void testIsFrancais() {
+        boolean expectedValue = true;
+        boolean actualValue = t1.IsFrancais();
+        assertEquals(expectedValue, actualValue);
+    }
+
+    @Test
+    public void testCompatibleWithGuest() {
+        Teenager guest = new Teenager(2, "Smith", "Jane", LocalDate.of(2004, 9, 20), Country.SPAIN);
+        HashMap<CriterionName, Criterion> guestRequirements = new HashMap<>(), hostRequirements = new HashMap<>();
+        guestRequirements.put(CriterionName.GUEST_FOOD, new Criterion("nonuts", "GUEST_FOOD"));
+        guestRequirements.put(CriterionName.GUEST_ANIMAL_ALLERGY, new Criterion("yes", "GUEST_ANIMAL_ALLERGY"));
+        hostRequirements.put(CriterionName.HOST_FOOD, new Criterion("nonuts", "HOST_FOOD"));
+        hostRequirements.put(CriterionName.HOST_HAS_ANIMAL, new Criterion("no", "HOST_HAS_ANIMAL"));
+        guest.setRequirements(guestRequirements);
+        t1.setRequirements(hostRequirements);
+
+        boolean expectedValue = true;
+        boolean actualValue = t1.compatibleWithGuest(guest);
+        assertEquals(expectedValue, actualValue);
+    }
+
+    @Test
+    public void testNotCompatibleWithGuest() {
+        Teenager guest = new Teenager(2, "Smith", "Jane", LocalDate.of(2004, 9, 20), Country.SPAIN);
+        HashMap<CriterionName, Criterion> guestRequirements = new HashMap<>(), hostRequirements = new HashMap<>();
+        guestRequirements.put(CriterionName.GUEST_FOOD, new Criterion("nonuts", "GUEST_FOOD"));
+        guestRequirements.put(CriterionName.GUEST_ANIMAL_ALLERGY, new Criterion("yes", "GUEST_ANIMAL_ALLERGY"));
+        hostRequirements.put(CriterionName.HOST_FOOD, new Criterion("", "HOST_FOOD"));
+        hostRequirements.put(CriterionName.HOST_HAS_ANIMAL, new Criterion("yes", "HOST_HAS_ANIMAL"));
+        guest.setRequirements(guestRequirements);
+        t1.setRequirements(hostRequirements);
+
+        boolean expectedValue = false;
+        boolean actualValue = t1.compatibleWithGuest(guest);
+        assertEquals(expectedValue, actualValue);
+    }
 }
+

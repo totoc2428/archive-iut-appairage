@@ -39,17 +39,16 @@ public class Teenager {
      * @return boolean ? true is compatible with the guest false else.
      */
     public boolean compatibleWithGuest(Teenager teenager) {
-        boolean res = true;
         ArrayList<String> hostFoods = new ArrayList<>(List.of(this.getCriterionValue("HOST_FOOD").split(",")));
         ArrayList<String> guestFoods = new ArrayList<>(List.of(teenager.getCriterionValue("GUEST_FOOD").split(",")));
-        for (String hostFood : hostFoods) {
-            res = res && !guestFoods.contains(hostFood);
-        }
-        if (this.getCriterionValue("HOST_HAS_ANIMAL").equals("yes")
-                && teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes")) {
-            res = false;
-        }
-        return (res && !equals(teenager));
+
+        boolean res = hostFoods.containsAll(guestFoods);
+
+        boolean hostHasAnimal = this.getCriterionValue("HOST_HAS_ANIMAL").equals("yes");
+        boolean guestHasAnimalAllergy = teenager.getCriterionValue("GUEST_ANIMAL_ALLERGY").equals("yes");
+        res = res && !(hostHasAnimal && guestHasAnimalAllergy);
+
+        return res && !equals(teenager);
     }
 
     /**
