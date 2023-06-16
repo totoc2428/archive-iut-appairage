@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 public class CriterionTest{
-    Criterion c1, c2, c3, c4, c5,c6,c7,c8, c9, c10, c11,c12, c13, c14, c15, c16, c17,c18, c19 ;
+    Criterion c1, c2, c3, c4, c5,c6,c7,c8, c9, c10, c11,c12, c13, c14, c15, c16, c17,c18, c19, c20, c21;
     @BeforeEach// Lancement avant chaque test
     public void initialization() {
         // Valide
@@ -24,30 +24,32 @@ public class CriterionTest{
         //Genre : 
         c5 = new Criterion("male", "GENDER");
         c6 = new Criterion("female", "GENDER");
+        c7 = new Criterion("other", "GENDER");
         //Préférence de genre : 
-        c7 = new Criterion("male", "PAIR_GENDER");
-        c8 = new Criterion("female", "PAIR_GENDER");
-        c9 = new Criterion(null, "PAIR_GENDER");
+        c8 = new Criterion("male", "PAIR_GENDER");
+        c9 = new Criterion("female", "PAIR_GENDER");
+        c10 = new Criterion("other", "PAIR_GENDER");
+        c11 = new Criterion("", "PAIR_GENDER");
         //Préférence de menu hôte :
-        c10 = new Criterion(null, "HOST_FOOD");
+        c12 = new Criterion("", "HOST_FOOD");
         //Préférence de menu invité : 
-        c11 = new Criterion(null, "GUEST_FOOD");
+        c13 = new Criterion("", "GUEST_FOOD");
 
 
         //Non valide : 
 
         //Allergies :
-        c12 = new Criterion("truc", "GUEST_ANIMAL_ALLERGY");
-        c13 = new Criterion(null, "GUEST_ANIMAL_ALLERGY");
-        c14 = new Criterion(null, "HOST_HAS_ANIMAL");
+        c14 = new Criterion("truc", "GUEST_ANIMAL_ALLERGY");
+        c15 = new Criterion("", "GUEST_ANIMAL_ALLERGY");
+        c16 = new Criterion("", "HOST_HAS_ANIMAL");
         // Animal :
-        c15 = new Criterion("truc", "HOST_HAS_ANIMAL");
-        c16 = new Criterion(null, "HOST_HAS_ANIMAL");
+        c17 = new Criterion("truc", "HOST_HAS_ANIMAL");
+        c18 = new Criterion("", "HOST_HAS_ANIMAL");
         //Genre :  
-        c17 = new Criterion("truc", "GENDER");
-        c18 = new Criterion(null, "GENDER");
+        c19 = new Criterion("truc", "GENDER");
+        c20 = new Criterion("", "GENDER");
         //Préférences de genre : 
-        c19 = new Criterion("truc", "PAIR_GENDER");
+        c21 = new Criterion("truc", "PAIR_GENDER");
 
 
     }
@@ -64,23 +66,34 @@ public class CriterionTest{
         assertTrue(c9.isValid());
         assertTrue(c10.isValid());
         assertTrue(c11.isValid());
-
-
-        
+        assertTrue(c12.isValid());
+        assertTrue(c13.isValid());
     }
+
     @Test
     void testIsNotValid(){
-        assertFalse(c12.isValid());
+        assertFalse(c14.isValid());
         assertFalse(c15.isValid());
+        assertFalse(c16.isValid());
         assertFalse(c17.isValid());
+        assertFalse(c18.isValid());
         assertFalse(c19.isValid());
-
-
+        assertFalse(c20.isValid());
+        assertFalse(c21.isValid());
     }
     @Test
     void testEquals(){
         assertEquals(c1, new Criterion("yes", "GUEST_ANIMAL_ALLERGY"));
         assertNotEquals(c2, new Criterion("yes", "GUEST_ANIMAL_ALLERGY"));
 
+    }
+
+    @Test
+    void testGetValue(){
+        assertEquals("yes", c1.getValue());
+        assertEquals("no", c2.getValue());
+        assertEquals("yes", c3.getValue());
+        assertEquals("no", c4.getValue());
+        assertEquals("male", c5.getValue());
     }
 }

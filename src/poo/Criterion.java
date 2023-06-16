@@ -12,7 +12,7 @@ public class Criterion {
 
     public Criterion(String value, String label) {
         this.value = value;
-        this.label = CriterionName.valueOf(label);
+        this.label = CriterionName.valueOf(label.toUpperCase());
     }
 
     public boolean isValid() {
