@@ -3,18 +3,11 @@ package poo;
 import java.io.File;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Scanner;
 
-import fr.ulille.but.sae2_02.graphes.Arete;
-import fr.ulille.but.sae2_02.graphes.CalculAffectation;
-import fr.ulille.but.sae2_02.graphes.GrapheNonOrienteValue;
-import graph.AffectationUtil;
 import poo.data.DataCSV;
 import poo.exception.platform.choice.IncorectChoiceException;
-import poo.exception.platform.file.CSVNotFoundException;
 import poo.exception.platform.file.NotFileException;
 
 import static graph.AffectationUtil.makeAffectation;
