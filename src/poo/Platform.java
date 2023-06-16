@@ -3,11 +3,13 @@ package poo;
 import java.io.File;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Scanner;
 
 import poo.data.DataCSV;
 import poo.exception.platform.choice.IncorrectChoiceException;
+import poo.exception.platform.file.CSVNotFoundException;
 import poo.exception.platform.file.NotFileException;
 
 import static graph.AffectationUtil.makeAffectation;
@@ -150,46 +152,41 @@ public class Platform {
     public static void main(String[] args) {
         System.out.println(RESET + "IUT-A | Université de Lille");
         System.out.println("sae201-02 | Logiciel d'attribution des pairs :");
-        // if (args.length != 0) {
-        // if (args.length > 0) {
-        // if (args[0].contains("-") && !args[0].contains(".csv")) {
-        // if (args[0].contains("m") && args.length == 1) {
-        // if (args[1].contains(".csv")) {
-        // makeCsv(Paths.get(args[1]).toFile());
-        // }
-        // }
-        // } else if (args[0].contains(".csv")) {
-        // if (Paths.get(args[0]).toFile().exists()) {
-        // readCsv(Paths.get(args[0]).toFile());
-        // } else {
-        // new CSVNotFoundException();
-        // }
-        // } else {
-        // System.out.println(RED + "[x] Les options spécifier sont invalides.");
-        // main(null);
-        // }
-        // }
-        // } else {
-        // System.out.println(BLUE + "[i] Aucun Chemin n'a été specifier : " + RESET);
-        // System.out.println(BLUE + "[i] Aucune option n'a été specifier : " +
-        // RESET);
-        // int choice = makeChoice(
-        // new ArrayList<String>(Arrays.asList("1. Importer un fichier", "2. Créer un
-        // nouveau fichier")));
-        // if (choice == 1) {
-        // String r = new Scanner(System.in).nextLine();
-        // readCsv(Paths.get(r).toFile());
-        // } else if (choice == 2) {
-        // String r = new Scanner(System.in).nextLine();
-        // } else {
-        // new IncorrectChoiceException();
-        // }
-        //
-        // // demander un chemin
-        // }
-        readCsv(Paths.get("C:/Users/Charles/Documents/IUT/SAE/SAE2.01_02/C2/ressources/data/adosAleatoires.csv")
-                .toFile());
-        view();
-        search("Talbot", "Leander");
+        if (args.length != 0) {
+            if (args.length > 0) {
+                if (args[0].contains("-") && !args[0].contains(".csv")) {
+                    if (args[0].contains("m") && args.length == 1) {
+                        if (args[1].contains(".csv")) {
+                            makeCsv(Paths.get(args[1]).toFile());
+                        }
+                    }
+                } else if (args[0].contains(".csv")) {
+                    if (Paths.get(args[0]).toFile().exists()) {
+                        readCsv(Paths.get(args[0]).toFile());
+                    } else {
+                        new CSVNotFoundException();
+                    }
+                } else {
+                    System.out.println(RED + "[x] Les options spécifier sont invalides.");
+                    main(null);
+                }
+            }
+        } else {
+            System.out.println(BLUE + "[i] Aucun Chemin n'a été specifier : " + RESET);
+            System.out.println(BLUE + "[i] Aucune option n'a été specifier : " +
+                    RESET);
+            int choice = makeChoice(
+                    new ArrayList<String>(Arrays.asList("1. Importer un fichier", "2. Créer un nouveau fichier")));
+            if (choice == 1) {
+                String r = new Scanner(System.in).nextLine();
+                readCsv(Paths.get(r).toFile());
+            } else if (choice == 2) {
+                String r = new Scanner(System.in).nextLine();
+            } else {
+                new IncorrectChoiceException();
+            }
+
+            // demander un chemin
+        }
     }
 }
