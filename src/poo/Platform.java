@@ -24,6 +24,8 @@ public class Platform {
     public static final String BLUE = "\033[0;34m";
     public static final String RED = "\033[0;31m";
     public static final String RESET = "\033[0m";
+    public static Country country;
+    public static Country affectedCountry;
     private static ArrayList<Teenager> teenagers = new ArrayList<>();
     private static HashMap<Teenager, Teenager> affectation = new HashMap<>();
 
