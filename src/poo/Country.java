@@ -46,7 +46,7 @@ public enum Country {
         return null;
     }
 
-    public static String frenchValueToemoji(String frenchValue) {
+    public static String frenchValueToEmoji(String frenchValue) {
         for (Country c : Country.values()) {
             if (c.getFrenchValue().equals(frenchValue)) {
                 return c.getEmoji();

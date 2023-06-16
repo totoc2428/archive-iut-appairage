@@ -7,6 +7,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 //Graph import : 
 import fr.ulille.but.sae2_02.graphes.Arete;
@@ -62,8 +63,8 @@ import poo.Criterion;
 import poo.CriterionName;
 
 public class IhmPlatform extends Application {
-    private ArrayList<Teenager> teenagers = new ArrayList<Teenager>();
-    private HashMap<Teenager, Teenager> affectation = new HashMap<Teenager, Teenager>();
+    private List<Teenager> teenagers = new ArrayList<>();
+    private Map<Teenager, Teenager> affectation = new HashMap<>();
     Parent root;
     // Window :
 
@@ -392,8 +393,7 @@ public class IhmPlatform extends Application {
         if (name != null && forename != null && country != null) {
             searchNameInput.setText(name);
             searchFirstNameInput.setText(forename);
-            searchNationalitySelection
-                    .setValue(Country.emojiToFrenchValue(country));
+            searchNationalitySelection.setValue(Country.emojiToFrenchValue(country));
             searchUpdate(name, forename, country);
         } else {
             searchNameInput.clear();
@@ -403,7 +403,7 @@ public class IhmPlatform extends Application {
 
         searchMainButton.setOnAction(event -> {
             searchUpdate(searchNameInput.getText(), searchFirstNameInput.getText(),
-                    Country.frenchValueToemoji(searchNationalitySelection.getValue().toString()));
+                    Country.frenchValueToEmoji(searchNationalitySelection.getValue().toString()));
         });
 
         searchBreakButton.setOnAction(event -> {
@@ -757,8 +757,8 @@ public class IhmPlatform extends Application {
 
     public void makeAffectation(Country guestCountry, Country hostCountry) {
         GrapheNonOrienteValue<Teenager> graph = new GrapheNonOrienteValue<>();
-        ArrayList<Teenager> guestCountryTeens = new ArrayList<>(), tmpGuest = new ArrayList<>();
-        ArrayList<Teenager> hostCountryTeens = new ArrayList<>(), tmpHost = new ArrayList<>();
+        List<Teenager> guestCountryTeens = new ArrayList<>(), tmpGuest = new ArrayList<>();
+        List<Teenager> hostCountryTeens = new ArrayList<>(), tmpHost = new ArrayList<>();
         for (Teenager teenager : teenagers) {
             if (teenager.getCountry() == guestCountry)
                 tmpGuest.add(teenager);
@@ -784,8 +784,7 @@ public class IhmPlatform extends Application {
                 graph.ajouterArete(host, guest, AffectationUtil.advancedWeight(host, guest));
             }
         }
-        CalculAffectation<Teenager> calculAffectationTeens = new CalculAffectation<>(graph, guestCountryTeens,
-                hostCountryTeens);
+        CalculAffectation<Teenager> calculAffectationTeens = new CalculAffectation<>(graph, guestCountryTeens, hostCountryTeens);
         List<Arete<Teenager>> aretes = calculAffectationTeens.calculerAffectation();
         for (Arete<Teenager> arete : aretes) {
             affectation.put(arete.getExtremite1(), arete.getExtremite2());

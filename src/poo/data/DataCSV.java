@@ -8,6 +8,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 
 import poo.Country;
 import poo.Criterion;
@@ -101,7 +102,7 @@ public class DataCSV {
      * 
      * @param teenagers
      */
-    public void Write(ArrayList<Teenager> teenagers) {
+    public void Write(List<Teenager> teenagers) {
         ArrayList<String> linetab = new ArrayList<String>();
         String firstline = "FORENAME;NAME;COUNTRY;BIRTH_DATE;";
         for (String str : this.ORDERLIST) {
