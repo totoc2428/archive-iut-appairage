@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Scanner;
 
 import poo.data.DataCSV;
-import poo.exception.platform.choice.IncorectChoiceException;
+import poo.exception.platform.choice.IncorrectChoiceException;
 import poo.exception.platform.file.NotFileException;
 
 import static graph.AffectationUtil.makeAffectation;
@@ -57,12 +57,12 @@ public class Platform {
         try {
             int choice = Integer.parseInt(r);
             if (choice > choiceList.size() + 1) {
-                new IncorectChoiceException();
+                new IncorrectChoiceException();
             } else {
                 return choice;
             }
         } catch (NumberFormatException e) {
-            new IncorectChoiceException();
+            new IncorrectChoiceException();
         }
         return -1;
     }
