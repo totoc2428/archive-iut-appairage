@@ -21,6 +21,7 @@ public class Platform {
     public static final String RESET = "\033[0m";
     public static Country country;
     public static Country affectedCountry;
+    public static String fileNameSave;
     private static ArrayList<Teenager> teenagers = new ArrayList<>();
     private static final HashMap<Teenager, Teenager> affectation = new HashMap<>();
 
@@ -31,6 +32,8 @@ public class Platform {
         System.out.println(BLUE + "[i] Lecture du fichier csv..." + RESET);
         makeAffectation(teenagers, country, affectedCountry);
         System.out.println(GREEN + "[*] Les affectation ont bien été réalisées." + RESET);
+        fileNameSave = fileName.getAbsolutePath();
+
     }
 
     public static void makeCsv(File fileName) {
@@ -43,6 +46,7 @@ public class Platform {
             d.Write(teenagers);
             teenagers = d.toTeenagers();
             System.out.println(GREEN + "[*] Le fichier a bien ete cree." + RESET);
+            fileNameSave = fileName.getAbsolutePath();
         } else {
             new NotFileException();
         }
@@ -70,7 +74,7 @@ public class Platform {
     }
 
     public static void view() {
-        System.out.println("\n \n \n \n " + BLUE + "[i] Affichage des donnees");
+        System.out.println("_________________________________________________");
         if (teenagers.size() == 0) {
             System.out.println(RED + "[x] Aucune données à afficher." + RESET);
         } else {
@@ -149,27 +153,25 @@ public class Platform {
         return affectation.get(findTeenager(name, foreName));
     }
 
-    public static void main(String[] args) {
-        System.out.println(RESET + "IUT-A | Université de Lille");
-        System.out.println("sae201-02 | Logiciel d'attribution des pairs :");
+    public static void init(String[] args) {
         if (args.length != 0) {
-            if (args.length > 0) {
-                if (args[0].contains("-") && !args[0].contains(".csv")) {
-                    if (args[0].contains("m") && args.length == 1) {
-                        if (args[1].contains(".csv")) {
-                            makeCsv(Paths.get(args[1]).toFile());
-                        }
-                    }
-                } else if (args[0].contains(".csv")) {
-                    if (Paths.get(args[0]).toFile().exists()) {
-                        readCsv(Paths.get(args[0]).toFile());
+            if (args[0].contains("-") && !args[0].contains(".csv")) {
+                if (args[0].contains("m") && args.length == 1) {
+                    if (args[1].contains(".csv")) {
+                        makeCsv(Paths.get(args[1]).toFile());
                     } else {
                         new CSVNotFoundException();
                     }
-                } else {
-                    System.out.println(RED + "[x] Les options spécifier sont invalides.");
-                    main(null);
                 }
+            } else if (args[0].contains(".csv")) {
+                if (Paths.get(args[0]).toFile().exists()) {
+                    readCsv(Paths.get(args[0]).toFile());
+                } else {
+                    new CSVNotFoundException();
+                }
+            } else {
+                System.out.println(RED + "[x] Les options spécifier sont invalides.");
+                init(null);
             }
         } else {
             System.out.println(BLUE + "[i] Aucun Chemin n'a été specifier : " + RESET);
@@ -182,11 +184,97 @@ public class Platform {
                 readCsv(Paths.get(r).toFile());
             } else if (choice == 2) {
                 String r = new Scanner(System.in).nextLine();
+                makeCsv(Paths.get(r).toFile());
             } else {
                 new IncorrectChoiceException();
             }
 
-            // demander un chemin
         }
+    }
+
+    public static void save() {
+        int savechoice = makeChoice(new ArrayList<String>(Arrays.asList("1. enregistrer", "2. enregistrer sous")));
+        if (savechoice == 2) {
+            String file = new Scanner(System.in).nextLine();
+            if (Paths.get(file).toFile().isFile()) {
+                new DataCSV(file).Write(teenagers);
+                System.out.println(GREEN + "[*] Modifications sauvegarder.");
+            } else {
+                new CSVNotFoundException();
+            }
+        } else {
+            new DataCSV(fileNameSave).Write(teenagers);
+            System.out.println(GREEN + "[*] Modifications sauvegarder.");
+        }
+    }
+
+    public static void editCountry() {
+        System.out.print("Selectionez le pays d'acceuil :  ");
+        String c1 = new Scanner(System.in).nextLine();
+        System.out.print("Selectionez le hote :  ");
+        String c2 = new Scanner(System.in).nextLine();
+        country = Country.valueOf(c1);
+        affectedCountry = country.valueOf(c2);
+    }
+
+    public static void programloop() {
+        ArrayList<String> ChoiceList = new ArrayList<String>(
+                Arrays.asList("1. Importer un fichier", "2. Créer un fichier", "3. Visualiser les donnèes",
+                        "4. Editer les apairements ", "5 voirs les information spécifique", "6. sauvegarder",
+                        "7. quitter le programe"));
+        int choice = makeChoice(ChoiceList);
+        while (choice != 6) {
+            if (choice == 1) {
+                String r = new Scanner(System.in).nextLine();
+                readCsv(Paths.get(r).toFile());
+
+            } else if (choice == 2) {
+                String r = new Scanner(System.in).nextLine();
+                makeCsv(Paths.get(r).toFile());
+
+            } else if (choice == 3) {
+                view();
+
+            } else if (choice == 4) {
+                editCountry();
+            } else if (choice == 5) {
+                System.out.println("\n \n \n \n " + BLUE + "[i] Affichage des donnees" + RESET);
+                int choice5 = makeChoice(
+                        new ArrayList<String>(Arrays.asList("1. Afficher tous", "2. Selectioner un nom spécifique")));
+                if (choice5 == 1) {
+                    for (Teenager t : teenagers) {
+                        search(t.getName(), t.getForename());
+                    }
+                } else {
+                    System.out.print("Selectionez le nom :  ");
+                    String name = new Scanner(System.in).nextLine();
+                    System.out.print("Selectionez le prenom :  ");
+                    String foreName = new Scanner(System.in).nextLine();
+                    search(name, foreName);
+                }
+
+            } else if (choice == 6) {
+                save();
+            }
+            makeChoice(ChoiceList);
+
+        }
+        if (choice == 7) {
+            System.out.println(BLUE + "[i] Votre travail n'est pas enregistrer voulez vous sauvgarder ?" + RESET);
+            int savechoice = makeChoice(new ArrayList<String>(Arrays.asList("1. oui", "2. non")));
+            if (savechoice == 1) {
+                save();
+            }
+
+        }
+
+    }
+
+    public static void main(String[] args) {
+        System.out.println(RESET + "IUT-A | Université de Lille");
+        System.out.println("sae201-02 | Logiciel d'attribution des pairs :");
+        init(args);
+        programloop();
+
     }
 }
