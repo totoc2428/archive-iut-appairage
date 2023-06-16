@@ -89,7 +89,7 @@
                   <Label layoutX="467.0" layoutY="70.0" text="Rafraîchir" />
                   <Pane layoutY="113.0" prefHeight="255.0" prefWidth="600.0">
                      <children>
-                        <TableView fx:id="viewTab" layoutY="1.0" prefHeight="253.0" prefWidth="600.0">
+                        <TableView fx:id="viewTable" layoutY="1.0" prefHeight="253.0" prefWidth="600.0">
                           <columns>
                             <TableColumn fx:id="viewTabNationality" text="Nationalité" />
                             <TableColumn fx:id="viewTabName" prefWidth="110.0" text="Nom" />
