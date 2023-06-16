@@ -31,7 +31,7 @@ public class Platform {
         System.out.println(GREEN + "[*] Le fichier a bien ete lue." + RESET);
         System.out.println(BLUE + "[i] Lecture du fichier csv..." + RESET);
         makeAffectation(teenagers, country, affectedCountry);
-        System.out.println(GREEN + "[*] Les affectation ont bien été réalisées." + RESET);
+        System.out.println(GREEN + "[*] Les affectation ont bien ete realisees." + RESET);
         fileNameSave = fileName.getAbsolutePath();
 
     }
@@ -42,7 +42,7 @@ public class Platform {
         if (fileName.isFile()) {
             teenagers.clear();
             DataCSV d = new DataCSV(fileName.getAbsolutePath());
-            System.out.println(BLUE + "[i] Écriture du fichier csv..." + RESET);
+            System.out.println(BLUE + "[i] ecriture du fichier csv..." + RESET);
             d.Write(teenagers);
             teenagers = d.toTeenagers();
             System.out.println(GREEN + "[*] Le fichier a bien ete cree." + RESET);
@@ -56,7 +56,7 @@ public class Platform {
         System.out.println(BLUE + "[i] Veuillez choisir une option : ");
         int i = 1;
         for (String choice : choiceList) {
-            System.out.println("[" + i + "]" + choice);
+            System.out.println(choice);
             i += 1;
         }
         String r = new Scanner(System.in).nextLine();
@@ -76,9 +76,9 @@ public class Platform {
     public static void view() {
         System.out.println("_________________________________________________");
         if (teenagers.size() == 0) {
-            System.out.println(RED + "[x] Aucune données à afficher." + RESET);
+            System.out.println(RED + "[x] Aucune donnees a afficher." + RESET);
         } else {
-            System.out.println("| Nationalité | Nom  | Prénom | Nationalité_A | Nom_A | Prénom_A |");
+            System.out.println("| Nationalite | Nom  | Prenom | Nationalite_A | Nom_A | Prenom_A |");
             for (Teenager t : teenagers) {
                 Teenager a = findAffectedTeenager(t.getName(), t.getForename());
                 if (t.getCountry() == country || t.getCountry() == affectedCountry) {
@@ -96,13 +96,13 @@ public class Platform {
     }
 
     public static void search(String name, String foreName) {
-        System.out.println("\n\n\n\n" + BLUE + "[i] Recherche d'un élèves :");
+        System.out.println("\n\n\n\n" + BLUE + "[i] Recherche d'un eleves :");
         Teenager t = findTeenager(name, foreName);
         if (t != null) {
             Teenager a = findAffectedTeenager(name, foreName);
             if (a != null) {
                 System.out.println("Nom : " + t.getName() + "           Nom : " + a.getName());
-                System.out.println("Prénom : " + t.getName() + "        Prénom :" + a.getForename());
+                System.out.println("Prenom : " + t.getName() + "        Prenom :" + a.getForename());
                 System.out.println("Ne le : " + t.getBirthDate() + "     Ne le : " + a.getBirthDate());
                 System.out.println(t.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue()
                         .equals(a.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue())
@@ -135,7 +135,7 @@ public class Platform {
                 System.out.println(RED + "[x] Pas d'appariements trouver !" + RESET);
             }
         } else {
-            System.out.println(RED + "[x] Pas d'étudiants trouver dans la liste fournie !" + RESET);
+            System.out.println(RED + "[x] Pas d'etudiants trouver dans la liste fournie !" + RESET);
 
         }
     }
@@ -153,9 +153,7 @@ public class Platform {
         return affectation.get(findTeenager(name, foreName));
     }
 
-    public static void main(String[] args) {
-        System.out.println(RESET + "IUT-A | Université de Lille");
-        System.out.println("sae201-02 | Logiciel d'attribution des pairs :");
+    public static void init(String[] args) {
         if (args.length != 0) {
             if (args[0].contains("-") && !args[0].contains(".csv")) {
                 if (args[0].contains("m") && args.length == 1) {
@@ -172,15 +170,15 @@ public class Platform {
                     new CSVNotFoundException();
                 }
             } else {
-                System.out.println(RED + "[x] Les options spécifier sont invalides.");
+                System.out.println(RED + "[x] Les options specifier sont invalides.");
                 init(null);
             }
         } else {
-            System.out.println(BLUE + "[i] Aucun Chemin n'a été specifier : " + RESET);
-            System.out.println(BLUE + "[i] Aucune option n'a été specifier : " +
+            System.out.println(BLUE + "[i] Aucun Chemin n'a ete specifier : " + RESET);
+            System.out.println(BLUE + "[i] Aucune option n'a ete specifier : " +
                     RESET);
             int choice = makeChoice(
-                    new ArrayList<>(Arrays.asList("1. Importer un fichier", "2. Créer un nouveau fichier")));
+                    new ArrayList<>(Arrays.asList("1. Importer un fichier", "2. Creer un nouveau fichier")));
             if (choice == 1) {
                 String r = new Scanner(System.in).nextLine();
                 readCsv(Paths.get(r).toFile());
@@ -221,8 +219,8 @@ public class Platform {
 
     public static void programloop() {
         ArrayList<String> ChoiceList = new ArrayList<String>(
-                Arrays.asList("1. Importer un fichier", "2. Créer un fichier", "3. Visualiser les donnèes",
-                        "4. Editer les apairements ", "5 voirs les information spécifique", "6. sauvegarder",
+                Arrays.asList("1. Importer un fichier", "2. Creer un fichier", "3. Visualiser les donnees",
+                        "4. Editer les apairements ", "5 voirs les information specifique", "6. sauvegarder",
                         "7. quitter le programe"));
         int choice = makeChoice(ChoiceList);
         while (choice != 6) {
@@ -242,7 +240,7 @@ public class Platform {
             } else if (choice == 5) {
                 System.out.println("\n \n \n \n " + BLUE + "[i] Affichage des donnees" + RESET);
                 int choice5 = makeChoice(
-                        new ArrayList<String>(Arrays.asList("1. Afficher tous", "2. Selectioner un nom spécifique")));
+                        new ArrayList<String>(Arrays.asList("1. Afficher tous", "2. Selectioner un nom specifique")));
                 if (choice5 == 1) {
                     for (Teenager t : teenagers) {
                         search(t.getName(), t.getForename());
@@ -273,7 +271,7 @@ public class Platform {
     }
 
     public static void main(String[] args) {
-        System.out.println(RESET + "IUT-A | Université de Lille");
+        System.out.println(RESET + "IUT-A | Universite de Lille");
         System.out.println("sae201-02 | Logiciel d'attribution des pairs :");
         init(args);
         programloop();
