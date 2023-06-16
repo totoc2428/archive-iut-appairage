@@ -85,7 +85,7 @@ public class IhmPlatform extends Application {
     Button makeMainButton;
 
     // Tab view :
-    TableView viewTab;
+    TableView viewTable;
 
     Button viewMainButton;
     Button viewPriorityDefaultInit;
@@ -201,7 +201,7 @@ public class IhmPlatform extends Application {
 
         // Tab View :
 
-        this.viewTab = (TableView) loader.getNamespace().get("viewTab");
+        this.viewTable = (TableView) loader.getNamespace().get("viewTable");
 
         this.viewMainButton = (Button) loader.getNamespace().get("viewMainButton");
         this.viewPriorityDefaultInit = (Button) loader.getNamespace().get("viewPriorityDefaultInit");
@@ -294,7 +294,10 @@ public class IhmPlatform extends Application {
                 importationProgressBarValue.setText(importationProgressBar.getProgress() * 100 + "%");
                 importationTextValue.setText("Lecture du fichier ...");
                 if (teenagers != null) {
+                    importationProgressBar.setStyle("-fx-accent: #00CED1;");
+                    importationTextValue.setText("Création des affactation...");
                     teenagers = new DataCSV(selectionAddressBarInput.getText()).toTeenagers();
+                    importationProgressBar.setProgress(0.75);
                     makeAffectation(Country.FRANCE, Country.GERMANY);
                     importationProgressBar.setProgress(1);
                     importationProgressBarValue.setText(importationProgressBar.getProgress() * 100 + "%");
@@ -339,11 +342,11 @@ public class IhmPlatform extends Application {
     public void view() {
 
         ObservableList<TeenRow> data = FXCollections.observableArrayList();
-        UpdateTab(viewTab, data);
-        viewTab.setOnMouseClicked(event -> {
+        UpdateTab(viewTable, data);
+        viewTable.setOnMouseClicked(event -> {
             if (event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 2) {
-                if (viewTab.getSelectionModel().getSelectedItem() != null) {
-                    TeenRow selectedTeen = (TeenRow) viewTab.getSelectionModel().getSelectedItem();
+                if (viewTable.getSelectionModel().getSelectedItem() != null) {
+                    TeenRow selectedTeen = (TeenRow) viewTable.getSelectionModel().getSelectedItem();
                     if (!selectedTeen.getAffectedName().equals("N/A")
                             && !selectedTeen.getAffectedForeName().equals("N/A")
                             && !selectedTeen.getAffectedCountry().equals("N/A")) {
@@ -362,16 +365,16 @@ public class IhmPlatform extends Application {
             makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                     Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
             data.clear();
-            UpdateTab(viewTab, data);
-            viewTab.refresh();
+            UpdateTab(viewTable, data);
+            viewTable.refresh();
             if (!viewCountrySelection.getValue().toString()
                     .equals(viewCountryAffectedSelection.getValue().toString())) {
                 makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                         Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
 
                 data.clear();
-                UpdateTab(viewTab, data);
-                viewTab.refresh();
+                UpdateTab(viewTable, data);
+                viewTable.refresh();
             } else {
                 new CountrySelectionIsSameException();
                 if (viewCountrySelection.getValue().toString().equals("France")) {
@@ -412,8 +415,8 @@ public class IhmPlatform extends Application {
                 Teenager affected = findAffectedTeenager(searchNameInput.getText(), searchFirstNameInput.getText());
                 affectation.remove(teenagers);
                 affectation.remove(affected);
-                UpdateTab(viewTab, FXCollections.observableArrayList());
-                viewTab.refresh();
+                UpdateTab(viewTable, FXCollections.observableArrayList());
+                viewTable.refresh();
                 new PopUpWindow("INFORMATION", "Le couple à bien été cassé.");
 
             }
@@ -501,8 +504,8 @@ public class IhmPlatform extends Application {
                     makeAffectation(Country.frenchValueToCountry(viewCountrySelection.getValue().toString()),
                             Country.frenchValueToCountry(viewCountryAffectedSelection.getValue().toString()));
                     ObservableList<TeenRow> data = FXCollections.observableArrayList();
-                    UpdateTab(viewTab, data);
-                    viewTab.refresh();
+                    UpdateTab(viewTable, data);
+                    viewTable.refresh();
                     new PopUpWindow("INFORMATION", "L'élève à bien été ajouter.");
                 } else {
                     new EditAddTeenAlreadyExistException();
@@ -784,7 +787,8 @@ public class IhmPlatform extends Application {
                 graph.ajouterArete(host, guest, AffectationUtil.advancedWeight(host, guest));
             }
         }
-        CalculAffectation<Teenager> calculAffectationTeens = new CalculAffectation<>(graph, guestCountryTeens, hostCountryTeens);
+        CalculAffectation<Teenager> calculAffectationTeens = new CalculAffectation<>(graph, guestCountryTeens,
+                hostCountryTeens);
         List<Arete<Teenager>> aretes = calculAffectationTeens.calculerAffectation();
         for (Arete<Teenager> arete : aretes) {
             affectation.put(arete.getExtremite1(), arete.getExtremite2());
