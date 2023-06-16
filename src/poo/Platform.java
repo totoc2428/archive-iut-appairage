@@ -16,45 +16,8 @@ public class Platform {
     public static final String BLUE = "\033[0;34m";
     public static final String RED = "\033[0;31mCe";
     public static final String RESET = "\033[0m";
-    private ArrayList<Teenager> teenagers = new ArrayList<Teenager>();
-    private HashMap<Teenager, Teenager> affectation = new HashMap<Teenager, Teenager>();
-
-    public void makeAffectation(Country guestCountry, Country hostCountry) {
-        GrapheNonOrienteValue<Teenager> graph = new GrapheNonOrienteValue<>();
-        ArrayList<Teenager> guestCountryTeens = new ArrayList<>(), tmpGuest = new ArrayList<>();
-        ArrayList<Teenager> hostCountryTeens = new ArrayList<>(), tmpHost = new ArrayList<>();
-        for (Teenager teenager : teenagers) {
-            if (teenager.getCountry() == guestCountry)
-                tmpGuest.add(teenager);
-            else if (teenager.getCountry() == hostCountry)
-                tmpHost.add(teenager);
-        }
-        if (tmpHost.size() != tmpGuest.size()) {
-            int i = 0;
-            while (i < tmpGuest.size() && i < tmpHost.size()) {
-                guestCountryTeens.add(tmpGuest.get(i));
-                hostCountryTeens.add(tmpHost.get(i));
-                i++;
-            }
-        }
-        for (Teenager teenager : guestCountryTeens) {
-            graph.ajouterSommet(teenager);
-        }
-        for (Teenager teenager : hostCountryTeens) {
-            graph.ajouterSommet(teenager);
-        }
-        for (Teenager guest : guestCountryTeens) {
-            for (Teenager host : hostCountryTeens) {
-                graph.ajouterArete(host, guest, AffectationUtil.advancedWeight(host, guest));
-            }
-        }
-        CalculAffectation<Teenager> calculAffectationTeens = new CalculAffectation<>(graph, guestCountryTeens,
-                hostCountryTeens);
-        List<Arete<Teenager>> aretes = calculAffectationTeens.calculerAffectation();
-        for (Arete<Teenager> arete : aretes) {
-            affectation.put(arete.getExtremite1(), arete.getExtremite2());
-        }
-    }
+    private ArrayList<Teenager> teenagers = new ArrayList<>();
+    private HashMap<Teenager, Teenager> affectation = new HashMap<>();
 
     public static void readCsv(File fileName) {
 
