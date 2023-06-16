@@ -1,5 +1,33 @@
 package ihm;
 
+import fr.ulille.but.sae2_02.graphes.Arete;
+import ihm.exception.edit.*;
+import ihm.exception.file.FileReadingException;
+import ihm.exception.save.SavePathsFileNotExistException;
+import ihm.exception.save.SavePathsIsEmptyException;
+import ihm.exception.search.AffectedNotFoundException;
+import ihm.exception.search.NotAssignableException;
+import ihm.exception.search.TeenNotFoundException;
+import ihm.exception.selection.PathsIsEmptyException;
+import ihm.exception.view.CountrySelectionIsSameException;
+import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseButton;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+import poo.Country;
+import poo.Criterion;
+import poo.CriterionName;
+import poo.Teenager;
+import poo.data.DataCSV;
+
 import java.io.File;
 import java.net.URL;
 import java.nio.file.Paths;
@@ -9,63 +37,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-///IHM import : 
-import fr.ulille.but.sae2_02.graphes.Arete;
-import fr.ulille.but.sae2_02.graphes.CalculAffectation;
-import fr.ulille.but.sae2_02.graphes.GrapheNonOrienteValue;
-import graph.AffectationUtil;
-import ihm.exception.edit.EditAddTeenAlreadyExistException;
-import ihm.exception.edit.EditCancelNoTeenFoundException;
-import ihm.exception.edit.EditDelteNoTeenFoundException;
-import ihm.exception.edit.EditElementsIsEmptyException;
-import ihm.exception.edit.EditParametersIsEmptyException;
-import ihm.exception.file.FileReadingException;
-import ihm.exception.save.SavePathsFileNotExistException;
-import ihm.exception.save.SavePathsIsEmptyException;
-import ihm.exception.search.AffectedNotFoundException;
-import ihm.exception.search.NotAssignableException;
-import ihm.exception.search.TeenNotFoundException;
-import ihm.exception.selection.PathsIsEmptyException;
-import ihm.exception.view.CountrySelectionIsSameException;
-
-//javaFx : 
-import javafx.application.Application;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.ProgressBar;
-import javafx.scene.control.Tab;
-import javafx.scene.control.TabPane;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.input.MouseButton;
-import javafx.stage.FileChooser;
-import javafx.stage.Stage;
-
-//POO import : 
-import poo.Teenager;
-import poo.data.DataCSV;
-import poo.Country;
-import poo.Criterion;
-import poo.CriterionName;
-
 import static graph.AffectationUtil.makeAffectation;
 
 public class IhmPlatform extends Application {
     private List<Teenager> teenagers = new ArrayList<>();
-    private Map<Teenager, Teenager> affectation = new HashMap<>();
+    private final Map<Teenager, Teenager> affectation = new HashMap<>();
     Parent root;
     // Window :
 
@@ -95,6 +71,7 @@ public class IhmPlatform extends Application {
     Button makeMainButton;
 
     // Tab view :
+    @FXML
     TableView viewTable;
 
     @FXML
@@ -209,8 +186,8 @@ public class IhmPlatform extends Application {
     // Tab Parameters :
     ListView paramaterCriterionPoundListView;
 
-    private FXMLLoader loader = new FXMLLoader();
-    private URL fxmlFileUrl = getClass().getResource("IhmPlatform.fxml");
+    private final FXMLLoader loader = new FXMLLoader();
+    private final URL fxmlFileUrl = getClass().getResource("IhmPlatform.fxml");
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -897,8 +874,7 @@ public class IhmPlatform extends Application {
     }
 
     public void affectationRefresh(Country hostCountry, Country guestCountry) {
-        makeAffectation(hostCountry, guestCountry);
-        for (Arete<Teenager> arete : teenagers) {
+        for (Arete<Teenager> arete : makeAffectation(teenagers, hostCountry, guestCountry)) {
             affectation.put(arete.getExtremite1(), arete.getExtremite2());
         }
     }
