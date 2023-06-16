@@ -11,6 +11,9 @@ import java.util.Map;
 
 ///IHM import : 
 import fr.ulille.but.sae2_02.graphes.Arete;
+import fr.ulille.but.sae2_02.graphes.CalculAffectation;
+import fr.ulille.but.sae2_02.graphes.GrapheNonOrienteValue;
+import graph.AffectationUtil;
 import ihm.exception.edit.EditAddTeenAlreadyExistException;
 import ihm.exception.edit.EditCancelNoTeenFoundException;
 import ihm.exception.edit.EditDelteNoTeenFoundException;
@@ -875,7 +878,8 @@ public class IhmPlatform extends Application {
     }
 
     public void affectationRefresh(Country hostCountry, Country guestCountry) {
-        for (Arete<Teenager> arete : makeAffectation(teenagers, hostCountry, guestCountry)) {
+        makeAffectation(hostCountry, guestCountry);
+        for (Arete<Teenager> arete : teenagers) {
             affectation.put(arete.getExtremite1(), arete.getExtremite2());
         }
     }
