@@ -1,16 +1,16 @@
 package poo;
 
+import poo.data.DataCSV;
+import poo.exception.platform.choice.IncorrectChoiceException;
+import poo.exception.platform.file.CSVNotFoundException;
+import poo.exception.platform.file.NotFileException;
+
 import java.io.File;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Scanner;
-
-import poo.data.DataCSV;
-import poo.exception.platform.choice.IncorrectChoiceException;
-import poo.exception.platform.file.CSVNotFoundException;
-import poo.exception.platform.file.NotFileException;
 
 import static graph.AffectationUtil.makeAffectation;
 
@@ -19,14 +19,14 @@ public class Platform {
     public static final String BLUE = "\033[0;34m";
     public static final String RED = "\033[0;31m";
     public static final String RESET = "\033[0m";
+    private static final HashMap<Teenager, Teenager> affectation = new HashMap<>();
     public static Country country;
     public static Country affectedCountry;
     public static String fileNameSave;
     private static ArrayList<Teenager> teenagers = new ArrayList<>();
-    private static final HashMap<Teenager, Teenager> affectation = new HashMap<>();
 
     public static void readCsv(File fileName) {
-        System.out.println("\n \n \n \n " + BLUE + "[i] Lecture du fichier csv..." + RESET);
+        System.out.println("\n\n\n\n" + BLUE + "[i] Lecture du fichier csv..." + RESET);
         teenagers = new DataCSV(fileName.getAbsolutePath()).toTeenagers();
         System.out.println(GREEN + "[*] Le fichier a bien ete lue." + RESET);
         System.out.println(BLUE + "[i] Lecture du fichier csv..." + RESET);
@@ -37,7 +37,7 @@ public class Platform {
     }
 
     public static void makeCsv(File fileName) {
-        System.out.println("\n \n \n \n " + BLUE + "[i] Creation du fichier csv..." + RESET);
+        System.out.println("\n\n\n\n" + BLUE + "[i] Creation du fichier csv..." + RESET);
 
         if (fileName.isFile()) {
             teenagers.clear();
@@ -96,7 +96,7 @@ public class Platform {
     }
 
     public static void search(String name, String foreName) {
-        System.out.println("\n \n \n \n " + BLUE + "[i] Recherche d'un élèves :");
+        System.out.println("\n\n\n\n" + BLUE + "[i] Recherche d'un élèves :");
         Teenager t = findTeenager(name, foreName);
         if (t != null) {
             Teenager a = findAffectedTeenager(name, foreName);
@@ -153,7 +153,9 @@ public class Platform {
         return affectation.get(findTeenager(name, foreName));
     }
 
-    public static void init(String[] args) {
+    public static void main(String[] args) {
+        System.out.println(RESET + "IUT-A | Université de Lille");
+        System.out.println("sae201-02 | Logiciel d'attribution des pairs :");
         if (args.length != 0) {
             if (args[0].contains("-") && !args[0].contains(".csv")) {
                 if (args[0].contains("m") && args.length == 1) {
@@ -178,7 +180,7 @@ public class Platform {
             System.out.println(BLUE + "[i] Aucune option n'a été specifier : " +
                     RESET);
             int choice = makeChoice(
-                    new ArrayList<String>(Arrays.asList("1. Importer un fichier", "2. Créer un nouveau fichier")));
+                    new ArrayList<>(Arrays.asList("1. Importer un fichier", "2. Créer un nouveau fichier")));
             if (choice == 1) {
                 String r = new Scanner(System.in).nextLine();
                 readCsv(Paths.get(r).toFile());

@@ -1,15 +1,15 @@
 package ihm;
 
 public class TeenRow {
-    private String name;
-    private String foreName;
-    private String country;
-    private String affectedName;
-    private String affectedForeName;
-    private String affectedCountry;
+    private final String name;
+    private final String foreName;
+    private final String country;
+    private final String affectedName;
+    private final String affectedForeName;
+    private final String affectedCountry;
 
     public TeenRow(String country, String name, String foreName, String affectedCountry, String affectedName,
-            String affectedForeName) {
+                   String affectedForeName) {
         this.name = name;
         this.foreName = foreName;
         this.country = country;

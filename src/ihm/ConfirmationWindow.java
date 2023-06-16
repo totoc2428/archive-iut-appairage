@@ -6,7 +6,7 @@ import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
 public class ConfirmationWindow {
-    private boolean isConfirmed;
+    private final boolean isConfirmed;
 
     public ConfirmationWindow(String message) {
         Alert alert = new Alert(AlertType.CONFIRMATION);

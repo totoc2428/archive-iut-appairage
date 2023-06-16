@@ -40,16 +40,15 @@ import java.util.Map;
 import static graph.AffectationUtil.makeAffectation;
 
 public class IhmPlatform extends Application {
-    private List<Teenager> teenagers = new ArrayList<>();
     private final Map<Teenager, Teenager> affectation = new HashMap<>();
-    Parent root;
+    private final FXMLLoader loader = new FXMLLoader();
+    private final URL fxmlFileUrl = getClass().getResource("IhmPlatform.fxml");
     // Window :
-
-    @FXML
-    TabPane windowTab;
+    Parent root;
 
     // Tab Select :
-
+    @FXML
+    TabPane windowTab;
     @FXML
     Button importationOpenFolderButton;
     @FXML
@@ -62,39 +61,32 @@ public class IhmPlatform extends Application {
     Label importationProgressBarValue;
     @FXML
     Label importationTextValue;
-
     @FXML
     TextField makeAddressBarInput;
     @FXML
     Button makeOpenFolderButton;
     @FXML
     Button makeMainButton;
-
     // Tab view :
     @FXML
     TableView viewTable;
-
     @FXML
     Button viewMainButton;
     @FXML
     Button viewPriorityDefaultInit;
-
     @FXML
     ChoiceBox viewCountrySelection;
     @FXML
     ChoiceBox viewCountryAffectedSelection;
-
     // Tab Search :
     @FXML
     Tab searchTab;
-
     @FXML
     TextField searchNameInput;
     @FXML
     TextField searchFirstNameInput;
     @FXML
     ChoiceBox searchNationalitySelection;
-
     @FXML
     Button searchMainButton;
     @FXML
@@ -103,7 +95,6 @@ public class IhmPlatform extends Application {
     Button searchNotAssignable;
     @FXML
     Button searchEditButton;
-
     @FXML
     Label searchViewName;
     @FXML
@@ -120,7 +111,6 @@ public class IhmPlatform extends Application {
     Label searchViewFood;
     @FXML
     Label searchViewGender;
-
     @FXML
     Label searchViewNameAffected;
     @FXML
@@ -137,7 +127,6 @@ public class IhmPlatform extends Application {
     Label searchViewFoodAffected;
     @FXML
     Label searchViewGenderAffected;
-
     // Tab edit :
     @FXML
     Tab editTab;
@@ -149,22 +138,18 @@ public class IhmPlatform extends Application {
     ChoiceBox editNationalitySelection;
     @FXML
     DatePicker editBirthDateInput;
-
     @FXML
     ChoiceBox editAnimalCompatibleSelection;
     @FXML
     ChoiceBox editGenderCompatibleSelection;
     @FXML
     ChoiceBox editGenderSelection;
-
     @FXML
     CheckBox editNoNutsCheckBox;
     @FXML
     CheckBox editVeganCheckBox;
-
     @FXML
     TextArea editHobbiesTextArea;
-
     @FXML
     Button editDeleteButton;
     @FXML
@@ -173,21 +158,20 @@ public class IhmPlatform extends Application {
     Button editAddButton;
     @FXML
     Button editEditButton;
-
     // Tab Save :
     @FXML
     Button saveSaveButton;
     @FXML
     Button saveSaveAsButton;
-
     @FXML
     TextField saveSaveAddressBarInput;
-
     // Tab Parameters :
     ListView paramaterCriterionPoundListView;
+    private List<Teenager> teenagers = new ArrayList<>();
 
-    private final FXMLLoader loader = new FXMLLoader();
-    private final URL fxmlFileUrl = getClass().getResource("IhmPlatform.fxml");
+    public static void main(String[] args) {
+        Application.launch(args);
+    }
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -592,7 +576,7 @@ public class IhmPlatform extends Application {
                     new FileChooser.ExtensionFilter("Fichier csv", "*.csv"));
             dialog.setTitle("Choisissez un fichier");
             final File directory = dialog.showOpenDialog(saveSaveAsButton.getScene().getWindow());
-            saveSaveAddressBarInput.setText(directory.getAbsolutePath().toString());
+            saveSaveAddressBarInput.setText(directory.getAbsolutePath());
             if (!saveSaveAddressBarInput.getText().isEmpty()) {
                 if (Paths.get(saveSaveAddressBarInput.getText()).toFile().exists()) {
                     new DataCSV(saveSaveAddressBarInput.getText()).Write(teenagers);
@@ -674,51 +658,51 @@ public class IhmPlatform extends Application {
                         .getValue()
                         .equals(affected.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue())
                         && teenager.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue()
-                                .equals(affected.getRequirements()
-                                        .get(CriterionName.HOST_HAS_ANIMAL).getValue())
-                                                ? "Allergie aux animaux :  ✅"
-                                                : " Allergie aux animaux : ❌");
+                        .equals(affected.getRequirements()
+                                .get(CriterionName.HOST_HAS_ANIMAL).getValue())
+                        ? "Allergie aux animaux :  ✅"
+                        : " Allergie aux animaux : ❌");
                 searchViewAnimalsCriterionsAffected.setText(teenager.getRequirements()
                         .get(CriterionName.GUEST_ANIMAL_ALLERGY)
                         .getValue()
                         .equals(affected.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue())
                         && teenager.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue()
-                                .equals(affected.getRequirements()
-                                        .get(CriterionName.HOST_HAS_ANIMAL).getValue())
-                                                ? "Allergie aux animaux :  ✅"
-                                                : " Allergie aux animaux : ❌");
+                        .equals(affected.getRequirements()
+                                .get(CriterionName.HOST_HAS_ANIMAL).getValue())
+                        ? "Allergie aux animaux :  ✅"
+                        : " Allergie aux animaux : ❌");
 
                 searchViewHobbies.setText(teenager.getRequirements().get(CriterionName.HOBBIES)
                         .getValue().equals(affected.getRequirements().get(CriterionName.HOBBIES).getValue())
-                                ? "Loisirs :  ✅"
-                                : " Loisirs : ❌");
+                        ? "Loisirs :  ✅"
+                        : " Loisirs : ❌");
                 searchViewHobbiesAffected.setText(teenager.getRequirements().get(CriterionName.HOBBIES)
                         .getValue().equals(affected.getRequirements().get(CriterionName.HOBBIES).getValue())
-                                ? "Loisirs :  ✅"
-                                : " Loisirs : ❌");
+                        ? "Loisirs :  ✅"
+                        : " Loisirs : ❌");
 
                 searchViewFood.setText(teenager.getRequirements().get(CriterionName.GUEST_FOOD)
                         .getValue().equals(affected.getRequirements().get(CriterionName.GUEST_FOOD).getValue())
                         && teenager.getRequirements().get(CriterionName.HOST_FOOD).getValue()
-                                .equals(affected.getRequirements()
-                                        .get(CriterionName.HOST_FOOD).getValue()) ? "Nourriture :  ✅"
-                                                : " Nourriture : ❌");
+                        .equals(affected.getRequirements()
+                                .get(CriterionName.HOST_FOOD).getValue()) ? "Nourriture :  ✅"
+                        : " Nourriture : ❌");
                 searchViewFoodAffected.setText(teenager.getRequirements().get(CriterionName.GUEST_FOOD)
                         .getValue().equals(affected.getRequirements().get(CriterionName.GUEST_FOOD).getValue())
                         && teenager.getRequirements().get(CriterionName.HOST_FOOD).getValue()
-                                .equals(affected.getRequirements()
-                                        .get(CriterionName.HOST_FOOD).getValue()) ? "Nourriture :  ✅"
-                                                : " Nourriture : ❌");
+                        .equals(affected.getRequirements()
+                                .get(CriterionName.HOST_FOOD).getValue()) ? "Nourriture :  ✅"
+                        : " Nourriture : ❌");
 
                 if (teenager.getRequirements().get(CriterionName.PAIR_GENDER) != null) {
                     searchViewGender.setText(teenager.getRequirements().get(CriterionName.PAIR_GENDER).getValue()
                             .equals(affected.getRequirements().get(CriterionName.GENDER).getValue()) ? " Genre : ✅"
-                                    : "Genre : ❌");
+                            : "Genre : ❌");
                     searchViewGenderAffected
                             .setText(teenager.getRequirements().get(CriterionName.PAIR_GENDER).getValue()
                                     .equals(affected.getRequirements().get(CriterionName.GENDER).getValue())
-                                            ? " Genre : ✅"
-                                            : "Genre : ❌");
+                                    ? " Genre : ✅"
+                                    : "Genre : ❌");
                 } else {
                     searchViewGender.setText("Genre : ✅");
                     searchViewGenderAffected.setText("Genre : ✅");
@@ -801,28 +785,28 @@ public class IhmPlatform extends Application {
         editAnimalCompatibleSelection.setValue(
                 t.getRequirements().get(CriterionName.GUEST_ANIMAL_ALLERGY).getValue().equals("yes") ? "Oui"
                         : t.getRequirements().get(CriterionName.HOST_HAS_ANIMAL).getValue().equals("yes")
-                                ? "Non, j'en ai un"
-                                : "Non");
+                        ? "Non, j'en ai un"
+                        : "Non");
         editGenderSelection.setValue(
                 t.getRequirements().get(CriterionName.GENDER).getValue().equals("male") ? "Homme"
                         : t.getRequirements().get(CriterionName.GENDER).getValue().equals("female") ? "Femme"
-                                : "Neutre");
+                        : "Neutre");
         if (t.getRequirements().get(CriterionName.PAIR_GENDER) != null) {
             editGenderCompatibleSelection.setValue(
                     t.getRequirements().get(CriterionName.PAIR_GENDER).getValue().equals("male") ? "Homme"
                             : t.getRequirements().get(CriterionName.PAIR_GENDER).getValue().equals("female")
-                                    ? "Femme"
-                                    : "Neutre");
+                            ? "Femme"
+                            : "Neutre");
         } else {
             editGenderCompatibleSelection.setValue("Neutre");
         }
         if (t.getRequirements().get(CriterionName.HOST_FOOD) != null) {
             String[] food = t.getRequirements().get(CriterionName.HOST_FOOD).getValue().split(",");
             for (String v : food) {
-                if (v.toLowerCase().equals("nonuts")) {
+                if (v.equalsIgnoreCase("nonuts")) {
                     editNoNutsCheckBox.setSelected(true);
                 }
-                if (v.toLowerCase().equals("vegetarian")) {
+                if (v.equalsIgnoreCase("vegetarian")) {
                     editVeganCheckBox.setSelected(true);
                 }
             }
@@ -849,15 +833,15 @@ public class IhmPlatform extends Application {
                 editGenderSelection.getValue().toString().equals("Homme")
                         ? new Criterion("male", "GENDER")
                         : editGenderSelection.getValue().toString().equals("Femme")
-                                ? new Criterion("female", "GENDER")
-                                : new Criterion("other", "GENDER"));
+                        ? new Criterion("female", "GENDER")
+                        : new Criterion("other", "GENDER"));
 
         r.put(CriterionName.PAIR_GENDER,
                 editGenderCompatibleSelection.getValue().toString().equals("Homme")
                         ? new Criterion("male", "PAIR_GENDER")
                         : editGenderCompatibleSelection.getValue().toString().equals("Femme")
-                                ? new Criterion("female", "PAIR_GENDER")
-                                : new Criterion("other", "PAIR_GENDER"));
+                        ? new Criterion("female", "PAIR_GENDER")
+                        : new Criterion("other", "PAIR_GENDER"));
         if (editNoNutsCheckBox.isSelected() || editVeganCheckBox.isSelected()) {
             String al = editNoNutsCheckBox.isSelected()
                     ? editVeganCheckBox.isSelected() ? "nonuts,vegetarian" : "nonuts"
@@ -877,9 +861,5 @@ public class IhmPlatform extends Application {
         for (Arete<Teenager> arete : makeAffectation(teenagers, hostCountry, guestCountry)) {
             affectation.put(arete.getExtremite1(), arete.getExtremite2());
         }
-    }
-
-    public static void main(String[] args) {
-        Application.launch(args);
     }
 }

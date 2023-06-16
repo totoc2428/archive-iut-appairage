@@ -6,21 +6,21 @@ import java.util.HashMap;
 import java.util.List;
 
 public class Teenager {
-    private int id;
-    private String name;
-    private String forename;
-    private LocalDate birthDate;
+    private final int id;
+    private  String name;
+    private  String forename;
+    private  LocalDate birthDate;
     private HashMap<CriterionName, Criterion> requirements;
-    private Country country;
+    private  Country country;
 
     /**
      * Constructor of type Teenager :
-     * 
-     * @param id id du teenager
-     * @param name le nom de famille du teenager
-     * @param forename le prénom du teenager
+     *
+     * @param id        id du teenager
+     * @param name      le nom de famille du teenager
+     * @param forename  le prénom du teenager
      * @param birthDate la date de naissance du teenager
-     * @param country le pays d'origine du teenager
+     * @param country   le pays d'origine du teenager
      */
     public Teenager(int id, String name, String forename, LocalDate birthDate, Country country) {
         this.id = id;
@@ -34,7 +34,7 @@ public class Teenager {
     /**
      * Return a boolean : the value of the teenager parameter with the instance of
      * the teenager and if the criterion of the two teenager are compatible.
-     * 
+     *
      * @param teenager un autre teenager pour vérifier la compatibilité
      * @return boolean ? true is compatible with the guest false else.
      */
@@ -55,7 +55,6 @@ public class Teenager {
      * Purge invalid requirements of the hashmap requirements. If the specified value
      * of requirements mismatch with the value of specified type CriterionName the
      * criterion key (Criterion name) and his value is removed.
-     *
      */
     public void purgeInvalidRequirements() {
         ArrayList<CriterionName> tmp = new ArrayList<>();
@@ -103,17 +102,6 @@ public class Teenager {
         return result;
     }
 
-    /**
-     * The methods to set requirements of the Teenager instance. This method will be
-     * automaticlly call the public void method purgeInvalidRequirements()
-     * 
-     * @param requirements les critères à mettre dans le teenager
-     */
-    public void setRequirements(HashMap<CriterionName, Criterion> requirements) {
-        this.requirements = requirements;
-        this.purgeInvalidRequirements();
-    }
-
     public LocalDate getBirthDate() {
         return birthDate;
     }
@@ -128,6 +116,17 @@ public class Teenager {
 
     public HashMap<CriterionName, Criterion> getRequirements() {
         return requirements;
+    }
+
+    /**
+     * The methods to set requirements of the Teenager instance. This method will be
+     * automaticlly call the public void method purgeInvalidRequirements()
+     *
+     * @param requirements les critères à mettre dans le teenager
+     */
+    public void setRequirements(HashMap<CriterionName, Criterion> requirements) {
+        this.requirements = requirements;
+        this.purgeInvalidRequirements();
     }
 
     public void addRequirements(CriterionName criterionName, Criterion criterion) {
@@ -155,5 +154,21 @@ public class Teenager {
 
     public int getId() {
         return id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setForename(String forename) {
+        this.forename = forename;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public void setCountry(Country country) {
+        this.country = country;
     }
 }
